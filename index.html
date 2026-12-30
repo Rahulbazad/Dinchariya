@@ -909,9 +909,9 @@
             <div class="min-w-0">
               <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                 <i data-lucide="file-text" class="w-4 h-4 text-rose-600 shrink-0"></i>
-                <span>PDF & Bills Vault</span>
+                <span data-i18n="pdfVaultTitle">PDF & Bills Vault</span>
               </h3>
-              <p class="text-[11px] text-slate-500">Upload shopping/utility PDFs — auto-reads amount, date & notes offline via IndexedDB</p>
+              <p data-i18n="pdfVaultSub" class="text-[11px] text-slate-500">Upload shopping/utility PDFs — auto-reads amount, date & notes offline via IndexedDB</p>
             </div>
             <label class="shrink-0 cursor-pointer bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -1019,8 +1019,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-900">App Color Theme</p>
-                <p class="text-[10px] text-slate-500">Customer Mode theme (Light & Dark)</p>
+                <p data-i18n="appColorTitle" class="text-xs font-bold text-slate-900">App Color Theme</p>
+                <p data-i18n="custColorSub" class="text-[10px] text-slate-500">Customer Mode theme (Light & Dark)</p>
               </div>
               <span data-active-accent-badge class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 shrink-0">
                 <span data-active-accent-dot class="w-2.5 h-2.5 rounded-full" style="background:#0f766e"></span>
@@ -1054,7 +1054,7 @@
               </button>
             </div>
             <button type="button" data-open-color-modal class="w-full py-2 px-3 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>See More Colors (32+) & Search</span>
+              <span data-i18n="seeMoreColors">See More Colors (32+) & Search</span>
               <span>&#9662;</span>
             </button>
           </div>
@@ -1716,9 +1716,9 @@
             <!-- v40: Route / Area Group Filter Chips -->
             <div class="space-y-1">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Route / Area Groups</span>
+                <span data-i18n="routeGroupsLbl" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Route / Area Groups</span>
                 <button type="button" id="vShareRouteBtn" class="text-[10px] font-bold text-sky-700 hover:underline flex items-center gap-1">
-                  <i data-lucide="share-2" class="w-3 h-3"></i><span>Share Route List</span>
+                  <i data-lucide="share-2" class="w-3 h-3"></i><span data-i18n="shareRouteList">Share Route List</span>
                 </button>
               </div>
               <div id="vRouteGroupChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
@@ -1829,8 +1829,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h3 class="text-xs font-bold text-slate-900">Expenses & Net Profit</h3>
-                <p class="text-[10px] text-slate-500">Purchase, petrol, feed vs monthly bills</p>
+                <h3 data-i18n="expTitle" class="text-xs font-bold text-slate-900">Expenses & Net Profit</h3>
+                <p data-i18n="expSub" class="text-[10px] text-slate-500">Purchase, petrol, feed vs monthly bills</p>
               </div>
               <div class="text-right">
                 <p class="text-[9px] text-slate-400 uppercase font-bold">Net Profit</p>
@@ -1871,8 +1871,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-900">App Color Theme</p>
-                <p class="text-[10px] text-slate-500">Vendor Mode theme (Light & Dark)</p>
+                <p data-i18n="appColorTitle" class="text-xs font-bold text-slate-900">App Color Theme</p>
+                <p data-i18n="vendColorSub" class="text-[10px] text-slate-500">Vendor Mode theme (Light & Dark)</p>
               </div>
               <span data-active-accent-badge class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 shrink-0">
                 <span data-active-accent-dot class="w-2.5 h-2.5 rounded-full" style="background:#0f766e"></span>
@@ -1906,7 +1906,7 @@
               </button>
             </div>
             <button type="button" data-open-color-modal class="w-full py-2 px-3 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>See More Colors (32+) & Search</span>
+              <span data-i18n="seeMoreColors">See More Colors (32+) & Search</span>
               <span>&#9662;</span>
             </button>
           </div>
@@ -1965,37 +1965,59 @@
             <button type="button" id="vsSaveBtn" class="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">Save Vendor Settings</button>
           </div>
 
-          <!-- Language & Appearance -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-            <h2 id="vsAppTitle" class="text-sm font-bold text-slate-900">Language & Theme</h2>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label id="vsLangLbl" class="block text-[11px] font-semibold text-slate-600 mb-1">Language</label>
-                <select id="vsLangSelect" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
-                  <option value="en">English</option>
-                  <option value="hi">हिंदी (Hindi)</option>
-                  <option value="hinglish">Hinglish</option>
-                  <option value="te">తెలుగు (Telugu)</option>
-                </select>
-              </div>
-              <div class="flex flex-col justify-end">
-                <button type="button" id="vsThemeBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="moon" class="w-3.5 h-3.5"></i>
-                  <span id="vsThemeLbl">Toggle Dark/Light</span>
-                </button>
-              </div>
+          <!-- Vendor Language Switcher Card (Same design as Customer, separate storage) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div>
+              <h2 id="vsLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language / భాష</h2>
+              <p id="vsLangSub" class="text-[11px] text-slate-500">Vendor Mode language (separate from Customer)</p>
             </div>
+            <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-4 gap-1">
+              <button type="button" id="vsLangHiBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">हिंदी</button>
+              <button type="button" id="vsLangEnBtn" class="py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">English</button>
+              <button type="button" id="vsLangHinglishBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">Hinglish</button>
+              <button type="button" id="vsLangTeBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">తెలుగు</button>
+            </div>
+          </div>
+
+          <!-- Vendor Theme Switcher Card (Same design as Customer: Light / Dark) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 id="vsThemeTitle" class="text-sm font-bold text-slate-900">थीम / Theme</h2>
+              <p id="vsThemeSub" class="text-[11px] text-slate-500">Choose Light or Dark theme</p>
+            </div>
+            <div class="bg-slate-100 p-1 rounded-xl flex gap-1 shrink-0">
+              <button type="button" id="vsThemeLightBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">☀️ Light</button>
+              <button type="button" id="vsThemeDarkBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">🌙 Dark</button>
+            </div>
+          </div>
+
+          <!-- Vendor Onboarding Guide Toggle Card (Same design as Customer, separate ON/OFF) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h2 id="vsOnboardTitle" class="text-sm font-bold text-slate-900">Vendor Guide / कैसे यूज़ करें</h2>
+                <p id="vsOnboardSub" class="text-[11px] text-slate-500">Show 7-step guide on startup (separate ON/OFF)</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="vsShowGuideToggle" type="checkbox" class="sr-only peer">
+                <div class="w-10 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <button type="button" id="vsOpenGuideBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-semibold py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span id="vsOpenGuideLbl">Open Vendor Guide (7 Steps)</span>
+            </button>
           </div>
 
           <!-- v41: Delivery Helpers / Staff Management -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold text-slate-900">Delivery Helpers / Staff</h2>
-                <p class="text-[11px] text-slate-500">Assign route groups & send daily checklist on WhatsApp</p>
+                <h2 data-i18n="helpersTitle" class="text-sm font-bold text-slate-900">Delivery Helpers / Staff</h2>
+                <p data-i18n="helpersSub" class="text-[11px] text-slate-500">Assign route groups & send daily checklist on WhatsApp</p>
               </div>
               <button type="button" id="vsAddHelperBtn" class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
-                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i><span>Helper</span>
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i><span data-i18n="helperAddBtn">Helper</span>
               </button>
             </div>
             <div id="vsHelpersList" class="space-y-2"></div>
@@ -2003,10 +2025,6 @@
 
           <!-- Vendor Data & Backup -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-            <button type="button" id="vsOpenGuideBtn" class="w-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="book-open" class="w-4 h-4"></i>
-              <span id="vsOpenGuideLbl">Open Vendor Guide (7 Steps)</span>
-            </button>
             <h2 id="vsDataTitle" class="text-sm font-bold text-slate-900">Vendor Data & Backup</h2>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="vsExportBtn" class="bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2.5 rounded-xl transition">Export Backup</button>
@@ -3868,6 +3886,201 @@
       } else fallbackCopy(text);
     }
 
+    var EXTRA_I18N_V65 = {
+      en: {
+        appColorTitle: 'App Color Theme',
+        custColorSub: 'Customer Mode theme (Light & Dark)',
+        vendColorSub: 'Vendor Mode theme (Light & Dark)',
+        seeMoreColors: 'See More Colors (32+) & Search',
+        pdfVaultTitle: 'PDF & Bills Vault',
+        pdfVaultSub: 'Upload shopping/utility PDFs — auto-reads amount, date & notes offline via IndexedDB',
+        routeGroupsLbl: 'Route / Area Groups',
+        shareRouteList: 'Share Route List',
+        expTitle: 'Expenses & Net Profit',
+        expSub: 'Purchase, petrol, feed vs monthly bills',
+        helpersTitle: 'Delivery Helpers / Staff',
+        helpersSub: 'Assign route groups & send daily checklist on WhatsApp',
+        helperAddBtn: 'Helper',
+        themeLight: '☀️ Light',
+        themeDark: '🌙 Dark',
+        testPrompt: 'Test Prompt',
+        saveContact: 'Save Contact',
+        cancel: 'Cancel',
+        moreTools: 'More Tools & Manual',
+        freshStart: 'Fresh Start',
+        svcHomeTitle: 'Services & Staff (Maid, Car Wash)',
+        vsBizTitle: 'Dairy / Business Profile',
+        vsBizSub: 'Shown automatically inside every WhatsApp Bill',
+        vsBizNameLbl: 'Dairy / Vendor Name',
+        vsBizPhoneLbl: 'Your Phone',
+        vsBizUpiLbl: 'UPI ID (for Bills)',
+        vsDefTitle: 'Default Customer Settings',
+        vsDefSub: 'Pre-filled when adding a new customer',
+        vsDefRateLbl: 'Rate (₹)',
+        vsDefUnitLbl: 'Unit',
+        vsDefShiftLbl: 'Shift',
+        vsSaveBtn: 'Save Vendor Settings',
+        vsDataTitle: 'Vendor Data & Backup',
+        vsExportBtn: 'Export Backup',
+        vsClearDemoBtn: 'Reset Vendor Data',
+        veAddBtn: '+ Expense',
+        vpLbl: 'Packing Sheet'
+      },
+      hi: {
+        appColorTitle: 'ऐप कलर थीम',
+        custColorSub: 'कस्टमर मोड थीम (Light & Dark)',
+        vendColorSub: 'वेंडर मोड थीम (Light & Dark)',
+        seeMoreColors: 'और रंग देखें (32+) और खोजें',
+        pdfVaultTitle: 'PDF और बिल वॉल्ट',
+        pdfVaultSub: 'शॉपिंग/यूटिलिटी PDF अपलोड करें — अमाउंट, तारीख और नोट्स ऑफलाइन पढ़ता है',
+        routeGroupsLbl: 'रूट / एरिया ग्रुप',
+        shareRouteList: 'रूट लिस्ट शेयर करें',
+        expTitle: 'खर्च और शुद्ध मुनाफ़ा',
+        expSub: 'खरीद, पेट्रोल, चारा बनाम मासिक बिल',
+        helpersTitle: 'डिलीवरी हेल्पर / स्टाफ',
+        helpersSub: 'रूट ग्रुप असाइन करें और WhatsApp पर चेकलिस्ट भेजें',
+        helperAddBtn: 'हेल्पर',
+        themeLight: '☀️ लाइट',
+        themeDark: '🌙 डार्क',
+        testPrompt: 'टेस्ट प्रॉम्प्ट',
+        saveContact: 'कॉन्टैक्ट सेव करें',
+        cancel: 'रद्द करें',
+        moreTools: 'और टूल्स और मैनुअल',
+        freshStart: 'नए सिरे से शुरू',
+        svcHomeTitle: 'सेवाएँ और स्टाफ (कामवाली, कार वॉश)',
+        vsBizTitle: 'डेयरी / बिज़नेस प्रोफ़ाइल',
+        vsBizSub: 'हर WhatsApp बिल में अपने-आप दिखता है',
+        vsBizNameLbl: 'डेयरी / वेंडर का नाम',
+        vsBizPhoneLbl: 'आपका फ़ोन',
+        vsBizUpiLbl: 'UPI ID (बिल के लिए)',
+        vsDefTitle: 'डिफ़ॉल्ट ग्राहक सेटिंग्स',
+        vsDefSub: 'नया ग्राहक जोड़ते समय पहले से भरी रहेंगी',
+        vsDefRateLbl: 'रेट (₹)',
+        vsDefUnitLbl: 'इकाई',
+        vsDefShiftLbl: 'शिफ्ट',
+        vsSaveBtn: 'वेंडर सेटिंग्स सेव करें',
+        vsDataTitle: 'वेंडर डेटा और बैकअप',
+        vsExportBtn: 'बैकअप डाउनलोड',
+        vsClearDemoBtn: 'वेंडर डेटा रीसेट',
+        veAddBtn: '+ खर्च',
+        vpLbl: 'पैकिंग शीट'
+      },
+      hinglish: {
+        appColorTitle: 'App Color Theme',
+        custColorSub: 'Customer Mode theme (Light & Dark)',
+        vendColorSub: 'Vendor Mode theme (Light & Dark)',
+        seeMoreColors: 'Aur Colors Dekhein (32+) & Search',
+        pdfVaultTitle: 'PDF & Bills Vault',
+        pdfVaultSub: 'Shopping/utility PDFs upload karein — amount, date offline padhta hai',
+        routeGroupsLbl: 'Route / Area Groups',
+        shareRouteList: 'Route List Share Karein',
+        expTitle: 'Kharcha & Net Profit',
+        expSub: 'Purchase, petrol, feed vs monthly bills',
+        helpersTitle: 'Delivery Helpers / Staff',
+        helpersSub: 'Route groups assign karein aur WhatsApp checklist bhejein',
+        helperAddBtn: 'Helper',
+        themeLight: '☀️ Light',
+        themeDark: '🌙 Dark',
+        testPrompt: 'Test Prompt',
+        saveContact: 'Contact Save Karein',
+        cancel: 'Cancel',
+        moreTools: 'Aur Tools & Manual',
+        freshStart: 'Fresh Start',
+        svcHomeTitle: 'Services & Staff (Maid, Car Wash)',
+        vsBizTitle: 'Dairy / Business Profile',
+        vsBizSub: 'Har WhatsApp bill me auto dikhta hai',
+        vsBizNameLbl: 'Dairy / Vendor Naam',
+        vsBizPhoneLbl: 'Aapka Phone',
+        vsBizUpiLbl: 'UPI ID (Bills ke liye)',
+        vsDefTitle: 'Default Customer Settings',
+        vsDefSub: 'Naya customer add karte waqt pre-filled',
+        vsDefRateLbl: 'Rate (₹)',
+        vsDefUnitLbl: 'Unit',
+        vsDefShiftLbl: 'Shift',
+        vsSaveBtn: 'Vendor Settings Save Karein',
+        vsDataTitle: 'Vendor Data & Backup',
+        vsExportBtn: 'Backup Download',
+        vsClearDemoBtn: 'Vendor Data Reset',
+        veAddBtn: '+ Kharcha',
+        vpLbl: 'Packing Sheet'
+      },
+      te: {
+        appColorTitle: 'యాప్ రంగు థీమ్',
+        custColorSub: 'కస్టమర్ మోడ్ థీమ్ (లైట్ & డార్క్)',
+        vendColorSub: 'వెండర్ మోడ్ థీమ్ (లైట్ & డార్క్)',
+        seeMoreColors: 'మరిన్ని రంగులు (32+) & సెర్చ్',
+        pdfVaultTitle: 'PDF & బిల్లుల వాల్ట్',
+        pdfVaultSub: 'షాపింగ్/యుటిలిటీ PDFలు అప్‌లోడ్ చేయండి — మొత్తం & తేదీ ఆఫ్‌లైన్‌లో చదువుతుంది',
+        routeGroupsLbl: 'రూట్ / ఏరియా గ్రూపులు',
+        shareRouteList: 'రూట్ జాబితా షేర్ చేయి',
+        expTitle: 'ఖర్చులు & నికర లాభం',
+        expSub: 'కొనుగోలు, పెట్రోల్, మేత vs నెలవారీ బిల్లులు',
+        helpersTitle: 'డెలివరీ హెల్పర్లు / స్టాఫ్',
+        helpersSub: 'రూట్ గ్రూపులను కేటాయించి WhatsApp లో చెక్‌లిస్ట్ పంపండి',
+        helperAddBtn: 'హెల్పర్',
+        themeLight: '☀️ లైట్',
+        themeDark: '🌙 డార్క్',
+        testPrompt: 'టెస్ట్ ప్రాంప్ట్',
+        saveContact: 'కాంటాక్ట్ సేవ్',
+        cancel: 'రద్దు చేయి',
+        moreTools: 'మరిన్ని టూల్స్ & మాన్యువల్',
+        freshStart: 'కొత్తగా ప్రారంభించు',
+        svcHomeTitle: 'సేవలు & స్టాఫ్ (పనిమనిషి, కార్ వాష్)',
+        vsBizTitle: 'డెయిరీ / వ్యాపార ప్రొఫైల్',
+        vsBizSub: 'ప్రతి WhatsApp బిల్లులో ఆటోమేటిక్‌గా కనిపిస్తుంది',
+        vsBizNameLbl: 'డెయిరీ / వెండర్ పేరు',
+        vsBizPhoneLbl: 'మీ ఫోన్',
+        vsBizUpiLbl: 'UPI ID (బిల్లుల కోసం)',
+        vsDefTitle: 'డిఫాల్ట్ కస్టమర్ సెట్టింగ్‌లు',
+        vsDefSub: 'కొత్త కస్టమర్‌ను జోడించేటప్పుడు ముందే నింపబడుతుంది',
+        vsDefRateLbl: 'ధర (₹)',
+        vsDefUnitLbl: 'యూనిట్',
+        vsDefShiftLbl: 'షిఫ్ట్',
+        vsSaveBtn: 'వెండర్ సెట్టింగ్‌లు సేవ్',
+        vsDataTitle: 'వెండర్ డేటా & బ్యాకప్',
+        vsExportBtn: 'బ్యాకప్ డౌన్‌లోడ్',
+        vsClearDemoBtn: 'వెండర్ డేటా రీసెట్',
+        veAddBtn: '+ ఖర్చు',
+        vpLbl: 'ప్యాకింగ్ షీట్'
+      }
+    };
+
+    function applyExtraI18nV65(lang) {
+      if (typeof EXTRA_I18N_V65 === 'undefined') return;
+      const d = EXTRA_I18N_V65[lang] || EXTRA_I18N_V65.en;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k && d[k]) el.textContent = d[k];
+      });
+      setTxt('setThemeLightBtn', d.themeLight);
+      setTxt('setThemeDarkBtn', d.themeDark);
+      setTxt('vsThemeLightBtn', d.themeLight);
+      setTxt('vsThemeDarkBtn', d.themeDark);
+      setTxt('testDailyAskBtn', d.testPrompt);
+      setTxt('saveContactBtn', d.saveContact);
+      setTxt('cancelContactBtn', d.cancel);
+      setTxt('setMorePagesLbl', d.moreTools);
+      setTxt('demoFreshStartBtn', d.freshStart);
+      setTxt('homeServicesTitle', d.svcHomeTitle);
+      setTxt('vsBizTitle', d.vsBizTitle);
+      setTxt('vsBizSub', d.vsBizSub);
+      setTxt('vsBizNameLbl', d.vsBizNameLbl);
+      setTxt('vsBizPhoneLbl', d.vsBizPhoneLbl);
+      setTxt('vsBizUpiLbl', d.vsBizUpiLbl);
+      setTxt('vsDefTitle', d.vsDefTitle);
+      setTxt('vsDefSub', d.vsDefSub);
+      setTxt('vsDefRateLbl', d.vsDefRateLbl);
+      setTxt('vsDefUnitLbl', d.vsDefUnitLbl);
+      setTxt('vsDefShiftLbl', d.vsDefShiftLbl);
+      setTxt('vsSaveBtn', d.vsSaveBtn);
+      setTxt('vsDataTitle', d.vsDataTitle);
+      setTxt('vsExportBtn', d.vsExportBtn);
+      setTxt('vsClearDemoBtn', d.vsClearDemoBtn);
+      setTxt('veAddBtn', d.veAddBtn);
+      setTxt('vpBtnLbl', d.vpLbl);
+    }
+
     var LANG_ORDER = ['hi', 'en', 'hinglish', 'te'];
     var LANG_BADGE = { hi: 'हिं', en: 'EN', hinglish: 'HN', te: 'తె' };
     var LANG_TOAST = {
@@ -4299,6 +4512,7 @@
       document.getElementById('headerMeta').textContent = tr.milkMeta(fmtQty(s.defaultQty), s.unit, s.rate);
       document.getElementById('simulateNotifLabel').textContent = tr.checkInBtn;
       document.getElementById('langToggleBtn').textContent = LANG_BADGE[state.lang] || 'हिं';
+      if (typeof applyExtraI18nV65 === 'function') applyExtraI18nV65(state.lang);
       const setLangStyle = (id, key) => {
         document.getElementById(id).className = state.lang === key
           ? 'py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
@@ -5656,7 +5870,9 @@
       const isDark = theme === 'dark';
       state.theme = isDark ? 'dark' : 'light';
       document.body.classList.toggle('dark', isDark);
-      if (typeof syncRoleSelectModalColors === 'function') syncRoleSelectModalColors();
+      if (typeof syncRoleSelectModalColors === 'function') {
+        try { syncRoleSelectModalColors(); } catch (e) {}
+      }
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f2928' : '#115e59');
@@ -5671,6 +5887,16 @@
           ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
           : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
         dBtn.className = isDark
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      }
+      const vlBtn = document.getElementById('vsThemeLightBtn');
+      const vdBtn = document.getElementById('vsThemeDarkBtn');
+      if (vlBtn && vdBtn) {
+        vlBtn.className = !isDark
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+        vdBtn.className = isDark
           ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
           : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
       }
@@ -5698,7 +5924,9 @@
 
     renderAll();
     composePartnerMessage();
-    if (localStorage.getItem('dincharya_role') === 'customer' && state.settings.showOnboarding) {
+    if (localStorage.getItem('dincharya_role') === 'vendor' && (localStorage.getItem('dincharya_show_onboarding_vendor') !== '0')) {
+      setTimeout(() => { if (typeof openVendorGuide === 'function') openVendorGuide(0); }, 250);
+    } else if (localStorage.getItem('dincharya_role') === 'customer' && state.settings.showOnboarding) {
       openOnboarding(0);
     }
     ensureLucideIcons();
@@ -7409,7 +7637,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['colorThemeModal', 'deleteConfirmModal', 'docViewerModal', 'docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['colorThemeModal', 'deleteConfirmModal', 'confirmModal', 'docViewerModal', 'docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -8539,6 +8767,8 @@
       const langBadgeEl = document.getElementById('langToggleBtn');
       if (langBadgeEl && typeof LANG_BADGE !== 'undefined') langBadgeEl.textContent = LANG_BADGE[state.lang] || 'EN';
 
+      if (typeof applyExtraI18nV65 === 'function') applyExtraI18nV65(state.lang);
+
       // Header role pill
       setTxt('roleSwitchHeaderLbl', isVendor ? rt.badgeVend : rt.badgeCust);
       const pillIcon = document.getElementById('roleSwitchHeaderIcon');
@@ -8787,8 +9017,8 @@
       setVal('vsDefRateInput', prof.defRate || 65);
       setVal('vsDefUnitInput', prof.defUnit || 'L');
       setVal('vsDefShiftInput', prof.defShift || 'AM');
-      setVal('vsLangSelect', typeof getRoleLang === 'function' ? getRoleLang('vendor') : (state.lang || 'en'));
-
+      const _vCurLang = typeof getRoleLang === 'function' ? getRoleLang('vendor') : (state.lang || 'en');
+      if (typeof ROLE_I18N === 'undefined') return;
       const rt = RT();
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setTxt('vsRoleTitle', rt.setTitle);
@@ -8799,6 +9029,87 @@
         sc.textContent = rt.badgeCust;
         sv.textContent = rt.badgeVend;
       }
+      const vLang = _vCurLang;
+      const setVLangBtn = (id, key) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = vLang === key
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      };
+      setVLangBtn('vsLangHiBtn', 'hi');
+      setVLangBtn('vsLangEnBtn', 'en');
+      setVLangBtn('vsLangHinglishBtn', 'hinglish');
+      setVLangBtn('vsLangTeBtn', 'te');
+
+      const isDk = document.body.classList.contains('dark');
+      const vLightBtn = document.getElementById('vsThemeLightBtn');
+      const vDarkBtn = document.getElementById('vsThemeDarkBtn');
+      if (vLightBtn && vDarkBtn) {
+        vLightBtn.className = !isDk
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+        vDarkBtn.className = isDk
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      }
+
+      const vLabels = {
+        en: {
+          lTitle: 'भाषा / Language / భాష',
+          lSub: 'Vendor Mode language (separate from Customer)',
+          tTitle: 'थीम / Theme',
+          tSub: 'Choose Light or Dark theme',
+          oTitle: 'Vendor Guide / कैसे यूज़ करें',
+          oSub: 'Show 7-step guide on startup (separate ON/OFF)',
+          oBtn: 'Open Vendor Guide (7 Steps)'
+        },
+        hi: {
+          lTitle: 'भाषा / Language / భాష',
+          lSub: 'हिंदी, English, Hinglish या తెలుగు चुनें (कस्टमर से अलग)',
+          tTitle: 'थीम / Theme',
+          tSub: 'नॉर्मल (Light) या डार्क थीम चुनें',
+          oTitle: 'वेंडर गाइड / कैसे यूज़ करें',
+          oSub: 'ऐप खुलने पर 7-स्टेप गाइड दिखाएं (अलग ON/OFF)',
+          oBtn: 'वेंडर गाइड खोलें (7 स्टेप)'
+        },
+        hinglish: {
+          lTitle: 'भाषा / Language / భాష',
+          lSub: 'Vendor ke liye alag language chunein (Customer se alag)',
+          tTitle: 'थीम / Theme',
+          tSub: 'Normal (Light) ya Dark theme chunein',
+          oTitle: 'Vendor Guide / Kaise Use Karein',
+          oSub: 'Startup par 7-step guide dikhayein (alag ON/OFF)',
+          oBtn: 'Vendor Guide Kholein (7 Steps)'
+        },
+        te: {
+          lTitle: 'భాష / Language / भाषा',
+          lSub: 'వెండర్ కోసం ప్రత్యేక భాషను ఎంచుకోండి',
+          tTitle: 'థీమ్ / Theme',
+          tSub: 'లైట్ లేదా డార్క్ థీమ్ ఎంచుకోండి',
+          oTitle: 'వెండర్ గైడ్ / ఎలా వాడాలి',
+          oSub: 'స్టార్టప్‌లో 7-స్టెప్ గైడ్ చూపించు (ప్రత్యేక ON/OFF)',
+          oBtn: 'వెండర్ గైడ్ తెరవండి (7 Steps)'
+        }
+      }[vLang] || {
+        lTitle: 'भाषा / Language / భాష',
+        lSub: 'Vendor Mode language (separate from Customer)',
+        tTitle: 'थीम / Theme',
+        tSub: 'Choose Light or Dark theme',
+        oTitle: 'Vendor Guide / कैसे यूज़ करें',
+        oSub: 'Show 7-step guide on startup (separate ON/OFF)',
+        oBtn: 'Open Vendor Guide (7 Steps)'
+      };
+      setTxt('vsLangTitle', vLabels.lTitle);
+      setTxt('vsLangSub', vLabels.lSub);
+      setTxt('vsThemeTitle', vLabels.tTitle);
+      setTxt('vsThemeSub', vLabels.tSub);
+      setTxt('vsOnboardTitle', vLabels.oTitle);
+      setTxt('vsOnboardSub', vLabels.oSub);
+      setTxt('vsOpenGuideLbl', vLabels.oBtn);
+      const vgChk = document.getElementById('vsShowGuideToggle');
+      if (vgChk) vgChk.checked = isVendorOnboardingEnabled();
+      if (typeof applyExtraI18nV65 === 'function') applyExtraI18nV65(vLang);
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
     }
 
@@ -8855,14 +9166,26 @@
         showToast('Vendor settings saved!');
       });
 
-      // Vendor Language selector (separate from Customer language)
-      bind('vsLangSelect', 'change', e => {
-        setLanguage(e.target.value, 'vendor');
+      // Vendor Language buttons (exact same design as Customer, separate storage)
+      bind('vsLangHiBtn', 'click', () => setLanguage('hi', 'vendor'));
+      bind('vsLangEnBtn', 'click', () => setLanguage('en', 'vendor'));
+      bind('vsLangHinglishBtn', 'click', () => setLanguage('hinglish', 'vendor'));
+      bind('vsLangTeBtn', 'click', () => setLanguage('te', 'vendor'));
+
+      // Separate Vendor Guide ON/OFF toggle
+      bind('vsShowGuideToggle', 'change', e => {
+        localStorage.setItem('dincharya_show_onboarding_vendor', e.target.checked ? '1' : '0');
+        showToast(e.target.checked ? 'Vendor Guide startup: ON' : 'Vendor Guide startup: OFF');
       });
 
-      // Vendor Theme toggle
-      bind('vsThemeBtn', 'click', () => {
-        document.getElementById('themeToggleHeaderBtn')?.click();
+      // Vendor Theme Light/Dark buttons (exact same design as Customer)
+      bind('vsThemeLightBtn', 'click', () => {
+        document.getElementById('setThemeLightBtn')?.click();
+        renderVendorSettingsPage();
+      });
+      bind('vsThemeDarkBtn', 'click', () => {
+        document.getElementById('setThemeDarkBtn')?.click();
+        renderVendorSettingsPage();
       });
 
       // Vendor Export Backup
@@ -9517,7 +9840,7 @@
     // ===== v38: 7-Step Vendor Guide (en, hi, hinglish, te) =====
     const VENDOR_GUIDE_STEPS = {
       en: [
-        { icon: 'truck', title: 'Welcome to Vendor Mode', body: '<p>Built specially for milkmen & dairies with 4 clean tabs:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Today’s delivery checklist</li><li><strong>Customers:</strong> Full customer directory</li><li><strong>Bills:</strong> Dues, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID, Helpers, separate language & theme</li></ul>' },
+        { icon: 'truck', title: 'Welcome to Vendor Mode', body: '<p>Built specially for milkmen & dairies with 4 clean tabs:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Today’s delivery checklist</li><li><strong>Customers:</strong> Full customer directory</li><li><strong>Bills:</strong> Dues, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID, Helpers, separate language, theme & guide ON/OFF</li></ul>' },
         { icon: 'user-plus', title: 'Customers, Route Groups & Schedule', body: '<p>Add details with <strong>+ Customer</strong>:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route / Area Group:</strong> Pick from dropdown or choose <strong>+ Create New Route...</strong> (duplicate-proof)</li><li><strong>Milk Type & Stop #:</strong> Buffalo/Cow/Mixed/Toned & delivery order</li><li><strong>Schedule & Prev Bal:</strong> Daily/Alt/MWF, previous due (<code>+</code>) or advance (<code>-</code>)</li></ul>' },
         { icon: 'check-check', title: 'Daily Route, Stop Reorder & Share', body: '<p>Mark deliveries with <strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, or <strong>−/+</strong>. Use <strong>All ✓</strong> and <strong>Share</strong> per route group, and reorder stops anytime with <strong>↑ / ↓</strong> arrows. <em>(Voice Mark is paused for now and planned for the native Android app.)</em></p>' },
         { icon: 'clipboard-list', title: 'Packing Sheet, Stock & Helpers', body: '<p>Open <strong>Packing Sheet</strong> for total litres and live <strong>Stock vs Route Need</strong> (Short / Exact / Extra). Add <strong>Delivery Helpers / Staff</strong> for 1-tap <strong>Send Route (WA)</strong> dispatch, and set <strong>Pause From → To</strong> when customers travel.</p>' },
@@ -9526,7 +9849,7 @@
         { icon: 'palette', title: 'Net Profit, 32+ Themes & Safety', body: '<p>Record <strong>UPI / Cash / Other</strong> payments & expenses under <strong>Bills</strong> for live <strong>Net Profit</strong>. <strong>Vendor Settings</strong> saves its own separate <strong>separate Language, 32+ Color Themes, Search & Custom Picker</strong>. Every delete is guarded by a safe <strong>Confirm Popup</strong>.</p>' }
       ],
       hi: [
-        { icon: 'truck', title: 'वेंडर मोड में स्वागत है', body: '<p>यह मोड दूधवालों और डेयरी वेंडर के लिए 4 आसान टैब्स में बना है:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> आज की डिलीवरी लिस्ट</li><li><strong>Customers:</strong> सभी घरों की डायरेक्टरी</li><li><strong>Bills:</strong> बकाया, Cash/UPI और Net Profit</li><li><strong>Settings:</strong> डेयरी नाम, UPI ID, Helpers, अलग भाषा और कलर थीम</li></ul>' },
+        { icon: 'truck', title: 'वेंडर मोड में स्वागत है', body: '<p>यह मोड दूधवालों और डेयरी वेंडर के लिए 4 आसान टैब्स में बना है:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> आज की डिलीवरी लिस्ट</li><li><strong>Customers:</strong> सभी घरों की डायरेक्टरी</li><li><strong>Bills:</strong> बकाया, Cash/UPI और Net Profit</li><li><strong>Settings:</strong> डेयरी नाम, UPI ID, Helpers, अलग भाषा, कलर थीम और गाइड ON/OFF</li></ul>' },
         { icon: 'user-plus', title: 'ग्राहक, Route Groups & Schedule', body: '<p><strong>+ Customer</strong> में भरें:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route / Area Group:</strong> ड्रॉपडाउन से चुनें या <strong>+ Create New Route...</strong> से नया बनाएँ</li><li><strong>Milk Type & Stop #:</strong> भैंस/गाय/Mixed/Toned और सुबह का क्रम</li><li><strong>Schedule & Prev Bal:</strong> Daily/Alt/MWF, पुराना बकाया (<code>+</code>) या एडवांस (<code>-</code>)</li></ul>' },
         { icon: 'check-check', title: 'Daily Route, Stop Reorder & Share', body: '<p><strong>Delivered ✓</strong>, <strong>Skip (0)</strong> या <strong>−/+</strong> दबाएँ। ग्रुप हेडर से <strong>All ✓</strong> या <strong>Share</strong> करें और <strong>↑ / ↓</strong> बटन से स्टॉप का क्रम बदलें। <em>(Voice Mark अभी हटा दिया गया है—नेटिव Android ऐप में आएगा।)</em></p>' },
         { icon: 'clipboard-list', title: 'Packing Sheet, Stock & Helpers', body: '<p><strong>Packing Sheet</strong> में कुल लीटर और लाइव <strong>Stock vs Route Need</strong> (Short / Exact / Extra) देखें। <strong>Delivery Helpers</strong> जोड़कर 1 टैप में <strong>Send Route (WA)</strong> भेजें और छुट्टी पर <strong>Pause From → To</strong> लगाएँ।</p>' },
@@ -9535,7 +9858,7 @@
         { icon: 'palette', title: 'Net Profit, 32+ कलर थीम & सुरक्षा', body: '<p><strong>Bills</strong> में <strong>UPI/Cash/Other</strong> पेमेंट व खर्च जोड़कर <strong>Net Profit</strong> देखें। <strong>Vendor Settings</strong> में अलग <strong>अलग भाषा, 32+ कलर थीम + Search + Custom Picker</strong> सेव होते हैं। हर डिलीट पर सुरक्षित <strong>Confirm Popup</strong> आता है।</p>' }
       ],
       hinglish: [
-        { icon: 'truck', title: 'Vendor Mode mein swagat hai', body: '<p>Ye mode milkmen aur dairy vendors ke liye 4 clean tabs mein bana hai:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Aaj ki delivery checklist</li><li><strong>Customers:</strong> Saare gharon ki directory</li><li><strong>Bills:</strong> Dues, Cash/UPI aur Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID, Helpers, alag language aur color theme</li></ul>' },
+        { icon: 'truck', title: 'Vendor Mode mein swagat hai', body: '<p>Ye mode milkmen aur dairy vendors ke liye 4 clean tabs mein bana hai:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Aaj ki delivery checklist</li><li><strong>Customers:</strong> Saare gharon ki directory</li><li><strong>Bills:</strong> Dues, Cash/UPI aur Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID, Helpers, alag language, color theme aur guide ON/OFF</li></ul>' },
         { icon: 'user-plus', title: 'Customers, Route Groups & Schedule', body: '<p><strong>+ Customer</strong> se add karein:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route / Area Group:</strong> Dropdown se chunein ya <strong>+ Create New Route...</strong> (duplicate-proof)</li><li><strong>Milk Type & Stop #:</strong> Buffalo/Cow/Mixed/Toned aur route order</li><li><strong>Schedule & Prev Bal:</strong> Daily/Alt/MWF, old due (<code>+</code>) ya advance (<code>-</code>)</li></ul>' },
         { icon: 'check-check', title: 'Daily Route, Stop Reorder & Share', body: '<p>Har ghar par <strong>Delivered ✓</strong>, <strong>Skip (0)</strong> ya <strong>−/+</strong> tap karein. Group me <strong>All ✓</strong> / <strong>Share</strong> karein aur <strong>↑ / ↓</strong> arrows se stop order set karein. <em>(Voice Mark abhi hata diya hai—Android app me aayega.)</em></p>' },
         { icon: 'clipboard-list', title: 'Packing Sheet, Stock & Helpers', body: '<p><strong>Packing Sheet</strong> me total litres aur live <strong>Stock vs Route Need</strong> (Short / Exact / Extra) dekhein. <strong>Delivery Helpers</strong> add karke 1-tap <strong>Send Route (WA)</strong> bhejein aur vacation par <strong>Pause From → To</strong> lagayein.</p>' },
@@ -9544,7 +9867,7 @@
         { icon: 'palette', title: 'Net Profit, 32+ Themes & Safety', body: '<p><strong>Bills</strong> me <strong>UPI/Cash/Other</strong> payments aur expenses se <strong>Net Profit</strong> dekhein. <strong>Vendor Settings</strong> me alag <strong>separate Language, 32+ Color Themes, Search & Custom Picker</strong> save karein. Har delete par safe <strong>Confirm Popup</strong> aata hai.</p>' }
       ],
       te: [
-        { icon: 'truck', title: 'వెండర్ మోడ్‌కు స్వాగతం', body: '<p>పాల వ్యాపారుల కోసం 4 సులభమైన ట్యాబ్‌లు:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> నేటి డెలివరీ చెక్‌లిస్ట్</li><li><strong>Customers:</strong> అన్ని ఇళ్ల జాబితా</li><li><strong>Bills:</strong> బాకీలు, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> డెయిరీ పేరు, UPI ID, Helpers, ప్రత్యేక భాష & థీమ్</li></ul>' },
+        { icon: 'truck', title: 'వెండర్ మోడ్‌కు స్వాగతం', body: '<p>పాల వ్యాపారుల కోసం 4 సులభమైన ట్యాబ్‌లు:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> నేటి డెలివరీ చెక్‌లిస్ట్</li><li><strong>Customers:</strong> అన్ని ఇళ్ల జాబితా</li><li><strong>Bills:</strong> బాకీలు, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> డెయిరీ పేరు, UPI ID, Helpers, ప్రత్యేక భాష, థీమ్ & గైడ్ ON/OFF</li></ul>' },
         { icon: 'user-plus', title: 'Customers, Route Groups & Schedule', body: '<p><strong>+ Customer</strong> లో <strong>Route Group</strong> (డ్రాప్‌డౌన్ / + Create New), <strong>Milk Type</strong>, <strong>Stop #</strong>, <strong>Schedule</strong> మరియు పాత బాకీ/అడ్వాన్స్ నమోదు చేయండి.</p>' },
         { icon: 'check-check', title: 'Daily Route, Stop Reorder & Share', body: '<p><strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, <strong>−/+</strong> తో మార్క్ చేయండి. గ్రూప్‌లో <strong>All ✓</strong> / <strong>Share</strong> చేయండి మరియు <strong>↑ / ↓</strong> తో స్టాప్ క్రమం మార్చండి. <em>(Voice Mark ప్రస్తుతం నిలిపివేయబడింది.)</em></p>' },
         { icon: 'clipboard-list', title: 'Packing Sheet, Stock & Helpers', body: '<p><strong>Packing Sheet</strong> లో <strong>Stock vs Route Need</strong> (Short/Exact/Extra) చూడండి. <strong>Delivery Helpers</strong> తో 1-tap <strong>Send Route (WA)</strong> పంపండి మరియు <strong>Pause From → To</strong> వాడండి.</p>' },
@@ -10594,12 +10917,18 @@
       }
     };
 
-    // Wrap selectAppRole so first-time Vendor selection opens Vendor's OWN 7-Step Guide (once)
+    function isVendorOnboardingEnabled() {
+      const val = localStorage.getItem('dincharya_show_onboarding_vendor');
+      if (val === '0') return false;
+      if (val === '1') return true;
+      return true;
+    }
+
+    // Wrap selectAppRole so Vendor Guide respects its OWN ON/OFF toggle (separate from Customer)
     const _origSelectRoleV44 = selectAppRole;
     selectAppRole = function(role, fromFirstLaunch) {
       _origSelectRoleV44(role, fromFirstLaunch);
-      if (role === 'vendor' && fromFirstLaunch && !localStorage.getItem('dincharya_vendor_guide_seen')) {
-        localStorage.setItem('dincharya_vendor_guide_seen', '1');
+      if (role === 'vendor' && fromFirstLaunch && isVendorOnboardingEnabled()) {
         if (typeof openVendorGuide === 'function') setTimeout(() => openVendorGuide(0), 180);
       }
     };
@@ -11096,6 +11425,7 @@
     }
 
     function syncRoleSelectModalColors() {
+      if (typeof COLOR_THEMES_V52 === 'undefined' || !Array.isArray(COLOR_THEMES_V52)) return;
       if (typeof getActiveThemeObj !== 'function' || typeof getRoleAccentThemeId !== 'function') return;
       const isDark = document.body.classList.contains('dark');
       const paintCard = (btnId, iconId, chevId, role) => {
