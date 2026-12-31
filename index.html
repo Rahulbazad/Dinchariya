@@ -884,6 +884,18 @@
       </div>
     </header>
 
+    <!-- v94: Automatic PWA Update Available Banner -->
+    <div id="pwaUpdateBannerV94" class="hidden shrink-0 bg-amber-500 text-slate-950 px-3 py-2 flex items-center justify-between gap-2 shadow-sm z-20" role="alert" aria-live="polite">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-sm shrink-0">🔄</span>
+        <span id="pwaUpdateMsgV94" class="text-[11.5px] font-bold truncate">New update available!</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="pwaUpdateBtnV94" onclick="applyPwaUpdateV94()" class="px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-[10.5px] font-bold transition">Refresh</button>
+        <button type="button" id="pwaUpdateDismissV94" onclick="dismissPwaUpdateBannerV94()" class="w-6 h-6 rounded-lg bg-slate-950/15 hover:bg-slate-950/25 text-slate-950 text-xs font-black flex items-center justify-center" aria-label="Dismiss">×</button>
+      </div>
+    </div>
+
     <!-- Main Scrollable Content -->
     <main class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-3.5">
 
@@ -6847,7 +6859,7 @@
     try {
       if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          /* v94: handled by initPwaAutoUpdateV94 */
         });
       }
     } catch (e) {}
@@ -15257,6 +15269,133 @@
       if (typeof applyAppRoleUI === 'function') applyAppRoleUI('customer');
       if (typeof syncDrawerForRole === 'function') syncDrawerForRole('customer');
       if (typeof switchTab === 'function') switchTab('home');
+    })();
+
+    /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
+    var APP_SW_VERSION_V94 = 'dincharya-pwa-v94';
+    var _pwaSwRegV94 = null;
+    var _pwaDismissedVerV94 = null;
+    var _pwaLatestDetectedVerV94 = null;
+
+    var PWA_UPD_I18N_V94 = {
+      en: { msg: 'New update available!', btn: 'Refresh' },
+      hi: { msg: 'नया अपडेट उपलब्ध है!', btn: 'रिफ्रेश करें' },
+      hinglish: { msg: 'Naya update aa gaya hai!', btn: 'Refresh karein' },
+      te: { msg: 'కొత్త అప్‌డేట్ అందుబాటులో ఉంది!', btn: 'రిఫ్రెష్' }
+    };
+
+    function _getPwaUpdLangV94() {
+      var l = (typeof state !== 'undefined' && state && state.settings && state.settings.lang) ||
+              localStorage.getItem('dincharya_lang_customer') || 'en';
+      return PWA_UPD_I18N_V94[l] ? l : 'en';
+    }
+
+    function showPwaUpdateBannerV94(detectedVer) {
+      var banner = document.getElementById('pwaUpdateBannerV94');
+      if (!banner) return;
+      if (detectedVer && _pwaDismissedVerV94 === detectedVer) return;
+      if (detectedVer) _pwaLatestDetectedVerV94 = detectedVer;
+      var t = PWA_UPD_I18N_V94[_getPwaUpdLangV94()];
+      var msgEl = document.getElementById('pwaUpdateMsgV94');
+      var btnEl = document.getElementById('pwaUpdateBtnV94');
+      if (msgEl) msgEl.textContent = t.msg;
+      if (btnEl) btnEl.textContent = t.btn;
+      banner.classList.remove('hidden');
+    }
+
+    function dismissPwaUpdateBannerV94() {
+      var banner = document.getElementById('pwaUpdateBannerV94');
+      if (banner) banner.classList.add('hidden');
+      _pwaDismissedVerV94 = _pwaLatestDetectedVerV94 || 'pending';
+    }
+
+    function applyPwaUpdateV94() {
+      var btnEl = document.getElementById('pwaUpdateBtnV94');
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '...'; }
+      var tasks = [];
+      try {
+        if (_pwaSwRegV94 && _pwaSwRegV94.waiting) {
+          _pwaSwRegV94.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }
+      } catch (e) {}
+      try {
+        if (window.caches && caches.keys) {
+          tasks.push(
+            caches.keys().then(function(keys) {
+              return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+            }).catch(function() {})
+          );
+        }
+      } catch (e) {}
+      Promise.all(tasks).finally(function() {
+        window.location.reload();
+      });
+    }
+
+    function checkPwaVersionTextV94(swText) {
+      var m = (swText || '').match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+      if (m && m[1] && m[1] !== APP_SW_VERSION_V94) {
+        showPwaUpdateBannerV94(m[1]);
+        return { updateAvailable: true, detected: m[1] };
+      }
+      return { updateAvailable: false, detected: m ? m[1] : null };
+    }
+
+    function checkPwaUpdateNowV94() {
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+      try {
+        if (_pwaSwRegV94 && _pwaSwRegV94.update) _pwaSwRegV94.update().catch(function() {});
+      } catch (e) {}
+      try {
+        fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.text() : ''; })
+          .then(function(txt) { if (txt) checkPwaVersionTextV94(txt); })
+          .catch(function() {});
+      } catch (e) {}
+    }
+
+    (function initPwaAutoUpdateV94() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function(reg) {
+            _pwaSwRegV94 = reg;
+            if (reg.waiting) showPwaUpdateBannerV94('waiting');
+            reg.addEventListener('updatefound', function() {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function() {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  showPwaUpdateBannerV94('installed');
+                }
+              });
+            });
+            setTimeout(checkPwaUpdateNowV94, 2500);
+          }).catch(function() {});
+
+          navigator.serviceWorker.addEventListener('message', function(ev) {
+            if (ev.data && ev.data.type === 'SW_UPDATED' && ev.data.cacheName && ev.data.cacheName !== APP_SW_VERSION_V94) {
+              showPwaUpdateBannerV94(ev.data.cacheName);
+            }
+          });
+        });
+
+        document.addEventListener('visibilitychange', function() {
+          if (document.visibilityState === 'visible') checkPwaUpdateNowV94();
+        });
+        window.addEventListener('focus', checkPwaUpdateNowV94);
+        setInterval(checkPwaUpdateNowV94, 5 * 60 * 1000);
+      }
+
+      if (typeof setLanguage === 'function' && !setLanguage._v94Wrapped) {
+        var _origL94 = setLanguage;
+        setLanguage = function() {
+          var r = _origL94.apply(this, arguments);
+          var b = document.getElementById('pwaUpdateBannerV94');
+          if (b && !b.classList.contains('hidden')) showPwaUpdateBannerV94();
+          return r;
+        };
+        setLanguage._v94Wrapped = true;
+      }
     })();
   </script>
 </body>
