@@ -1335,6 +1335,18 @@
         </div>
 
 
+        <!-- v66: Upcoming Features (Android / iOS App) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="custUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2>
+              <p id="custUpcomingSub" class="text-[11px] text-slate-500">Planned for the native Android & iOS app</p>
+            </div>
+            <span id="custUpcomingBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-bold uppercase tracking-wide">Soon</span>
+          </div>
+          <div id="custUpcomingList" class="space-y-2"></div>
+        </div>
+
       </section>
 
       <!-- DEDICATED PAGE: FULL APP MANUAL (STEP-BY-STEP) -->
@@ -2030,6 +2042,17 @@
               <button type="button" id="vsExportBtn" class="bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2.5 rounded-xl transition">Export Backup</button>
               <button type="button" id="vsClearDemoBtn" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold py-2.5 rounded-xl transition">Reset Vendor Data</button>
             </div>
+          </div>
+          <!-- v66: Upcoming Features (Android / iOS App) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h2 id="vendUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2>
+                <p id="vendUpcomingSub" class="text-[11px] text-slate-500">Planned for the native Android & iOS app</p>
+              </div>
+              <span id="vendUpcomingBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-bold uppercase tracking-wide">Soon</span>
+            </div>
+            <div id="vendUpcomingList" class="space-y-2"></div>
           </div>
         </section>
 
@@ -3886,6 +3909,119 @@
       } else fallbackCopy(text);
     }
 
+    var UPCOMING_FEATURES_V66 = {
+      en: {
+        title: 'Upcoming Features',
+        sub: 'Planned for the native Android & iOS app',
+        badge: 'Android / iOS',
+        customer: [
+          { icon: 'mic', title: 'Voice Commands & Quick Logging', desc: 'Speak to log milk, notes & expenses hands-free' },
+          { icon: 'bell-ring', title: 'Exact-Time Closed-App Alarms', desc: 'Reliable morning & evening reminders even when the app is closed' },
+          { icon: 'cloud', title: 'Live Customer ↔ Vendor Cloud Sync', desc: 'Instant shared delivery updates, skips & bill sync' },
+          { icon: 'smartphone', title: 'Phone / OTP Login & Cloud Backup', desc: 'Automatic multi-device backup & easy restore' },
+          { icon: 'scan-text', title: 'AI / OCR Bill Scanning', desc: 'Auto-read photo & scanned PDF bills offline/online' },
+          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Separate permissions for family members' }
+        ],
+        vendor: [
+          { icon: 'mic', title: 'Voice Mark on Route', desc: 'Speak to mark Delivered, Skip, or add Curd/Paneer hands-free' },
+          { icon: 'user-check', title: 'Delivery Boy Multi-Device Login', desc: 'Separate staff logins with live delivery status updates' },
+          { icon: 'map-pin', title: 'Live GPS Route Map', desc: 'Visual map of all stops & turn-by-turn navigation' },
+          { icon: 'cloud', title: 'Live Vendor ↔ Customer Cloud Sync', desc: 'Real-time updates when customers pause or add items' },
+          { icon: 'bell-ring', title: 'Exact-Time Shift Alarms', desc: 'Native morning/evening alarms for packing & dispatch' },
+          { icon: 'smartphone', title: 'Phone / OTP Login & Auto-Backup', desc: 'Secure cloud backup across phones for your dairy data' }
+        ]
+      },
+      hi: {
+        title: 'आने वाले नए फीचर्स',
+        sub: 'Android और iOS ऐप में जोड़े जाएंगे',
+        badge: 'Android / iOS',
+        customer: [
+          { icon: 'mic', title: 'बोलकर एंट्री (Voice Commands)', desc: 'आवाज़ से दूध, नोट्स और खर्च तुरंत दर्ज करें' },
+          { icon: 'bell-ring', title: 'बंद ऐप में भी सटीक अलार्म', desc: 'सुबह और शाम के सही समय पर नेटिव अलार्म व रिमाइंडर' },
+          { icon: 'cloud', title: 'लाइव Customer ↔ Vendor क्लाउड सिंक', desc: 'डिलीवरी, छुट्टी और बिल के रियल-टाइम अपडेट' },
+          { icon: 'smartphone', title: 'फ़ोन / OTP लॉगिन और क्लाउड बैकअप', desc: 'कई डिवाइस में सुरक्षित बैकअप और आसान रीस्टोर' },
+          { icon: 'scan-text', title: 'AI / OCR बिल स्कैनिंग', desc: 'फ़ोटो और स्कैन की हुई PDF बिल से अपने-आप अमाउंट पढ़ना' },
+          { icon: 'users', title: 'फैमिली रोल एक्सेस (Admin / Member)', desc: 'परिवार के सदस्यों के लिए अलग-अलग परमिशन' }
+        ],
+        vendor: [
+          { icon: 'mic', title: 'रूट पर बोलकर मार्क (Voice Mark)', desc: 'हाथ लगाए बिना बोलकर Delivered, Skip या Add-on दर्ज करें' },
+          { icon: 'user-check', title: 'डिलीवरी बॉय मल्टी-डिवाइस लॉगिन', desc: 'हर स्टाफ का अलग लॉगिन और लाइव डिलीवरी स्टेटस' },
+          { icon: 'map-pin', title: 'लाइव GPS रूट मैप', desc: 'सभी घरों का मैप और रास्ता दिखाने वाला नेविगेशन' },
+          { icon: 'cloud', title: 'लाइव Vendor ↔ Customer क्लाउड सिंक', desc: 'ग्राहक द्वारा छुट्टी या ऑर्डर बदलने पर तुरंत अपडेट' },
+          { icon: 'bell-ring', title: 'सटीक शिफ्ट अलार्म', desc: 'पैकिंग और डिस्पैच के लिए बंद ऐप में भी सुबह-शाम अलार्म' },
+          { icon: 'smartphone', title: 'फ़ोन / OTP लॉगिन और ऑटो-बैकअप', desc: 'आपकी डेयरी के पूरे डेटा का सुरक्षित क्लाउड बैकअप' }
+        ]
+      },
+      hinglish: {
+        title: 'Upcoming Features',
+        sub: 'Native Android & iOS app me add honge',
+        badge: 'Android / iOS',
+        customer: [
+          { icon: 'mic', title: 'Voice Commands & Quick Log', desc: 'Bolkar doodh, notes aur kharcha bina type kiye add karein' },
+          { icon: 'bell-ring', title: 'Exact-Time Closed-App Alarms', desc: 'App band hone par bhi exact subah-shaam alarm' },
+          { icon: 'cloud', title: 'Live Customer ↔ Vendor Cloud Sync', desc: 'Delivery, skip aur bill ke instant live updates' },
+          { icon: 'smartphone', title: 'Phone / OTP Login & Cloud Backup', desc: 'Multi-device safe backup aur easy restore' },
+          { icon: 'scan-text', title: 'AI / OCR Bill Scanning', desc: 'Photo aur scanned PDF bills auto-read karega' },
+          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Family members ke liye alag permissions' }
+        ],
+        vendor: [
+          { icon: 'mic', title: 'Voice Mark on Route', desc: 'Bolkar Delivered, Skip ya Curd/Paneer add-on mark karein' },
+          { icon: 'user-check', title: 'Delivery Boy Multi-Device Login', desc: 'Har helper ka alag login aur live status sync' },
+          { icon: 'map-pin', title: 'Live GPS Route Map', desc: 'Saare stops ka map aur route navigation' },
+          { icon: 'cloud', title: 'Live Vendor ↔ Customer Cloud Sync', desc: 'Customer pause ya extra order dale to instant update' },
+          { icon: 'bell-ring', title: 'Exact-Time Shift Alarms', desc: 'Packing aur morning dispatch ke exact alarms' },
+          { icon: 'smartphone', title: 'Phone / OTP Login & Auto-Backup', desc: 'Dairy data ka secure cloud backup har phone par' }
+        ]
+      },
+      te: {
+        title: 'రాబోయే కొత్త ఫీచర్లు',
+        sub: 'Android & iOS యాప్‌లో జోడించబడతాయి',
+        badge: 'Android / iOS',
+        customer: [
+          { icon: 'mic', title: 'వాయిస్ కమాండ్స్ & క్విక్ లాగ్', desc: 'మాట్లాడుతూ పాలు, నోట్స్ మరియు ఖర్చులు నమోదు చేయండి' },
+          { icon: 'bell-ring', title: 'ఖచ్చితమైన క్లోజ్డ్-యాప్ అలారాలు', desc: 'యాప్ మూసి ఉన్నా ఉదయం/సాయంత్రం ఖచ్చితమైన రిమైండర్లు' },
+          { icon: 'cloud', title: 'లైవ్ Customer ↔ Vendor క్లౌడ్ సింక్', desc: 'డెలివరీ, స్కిప్ మరియు బిల్లుల తక్షణ అప్‌డేట్లు' },
+          { icon: 'smartphone', title: 'ఫోన్ / OTP లాగిన్ & క్లౌడ్ బ్యాకప్', desc: 'అన్ని ఫోన్లలో సురక్షిత బ్యాకప్ & రీస్టోర్' },
+          { icon: 'scan-text', title: 'AI / OCR బిల్ స్కానింగ్', desc: 'ఫోటో & స్కాన్ చేసిన PDF బిల్లులను ఆటోమేటిక్‌గా చదువుతుంది' },
+          { icon: 'users', title: 'ఫ్యామిలీ రోల్స్ (Admin & Member)', desc: 'కుటుంబ సభ్యులకు వేరు వేరు అనుమతులు' }
+        ],
+        vendor: [
+          { icon: 'mic', title: 'రూట్‌లో వాయిస్ మార్క్', desc: 'మాట్లాడుతూ Delivered, Skip లేదా Add-on మార్క్ చేయండి' },
+          { icon: 'user-check', title: 'డెలివరీ బాయ్ మల్టీ-డివైస్ లాగిన్', desc: 'ప్రతి సిబ్బందికి ప్రత్యేక లాగిన్ & లైవ్ స్టేటస్' },
+          { icon: 'map-pin', title: 'లైవ్ GPS రూట్ మ్యాప్', desc: 'అన్ని స్టాప్‌ల మ్యాప్ & నావిగేషన్' },
+          { icon: 'cloud', title: 'లైవ్ Vendor ↔ Customer క్లౌడ్ సింక్', desc: 'కస్టమర్ పాజ్/ఆర్డర్ చేస్తే వెంటనే అప్‌డేట్' },
+          { icon: 'bell-ring', title: 'ఖచ్చితమైన షిఫ్ట్ అలారాలు', desc: 'ప్యాకింగ్ & డిస్పాచ్ కోసం ఉదయం/సాయంత్రం అలారాలు' },
+          { icon: 'smartphone', title: 'ఫోన్ / OTP లాగిన్ & ఆటో-బ్యాకప్', desc: 'డెయిరీ డేటాకు సురక్షిత క్లౌడ్ బ్యాకప్' }
+        ]
+      }
+    };
+
+    function renderUpcomingFeaturesV66(lang) {
+      if (typeof UPCOMING_FEATURES_V66 === 'undefined') return;
+      const d = UPCOMING_FEATURES_V66[lang] || UPCOMING_FEATURES_V66.en;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const build = list => list.map(it =>
+        `<div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">` +
+        `<div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center shrink-0 mt-0.5">` +
+        `<i data-lucide="${it.icon}" class="w-3.5 h-3.5"></i></div>` +
+        `<div class="min-w-0 flex-1">` +
+        `<p class="text-xs font-bold text-slate-800 leading-snug">${it.title}</p>` +
+        `<p class="text-[10.5px] text-slate-500 leading-snug mt-0.5">${it.desc}</p>` +
+        `</div></div>`
+      ).join('');
+      setTxt('custUpcomingTitle', d.title);
+      setTxt('custUpcomingSub', d.sub);
+      setTxt('custUpcomingBadge', d.badge);
+      setTxt('vendUpcomingTitle', d.title);
+      setTxt('vendUpcomingSub', d.sub);
+      setTxt('vendUpcomingBadge', d.badge);
+      const cl = document.getElementById('custUpcomingList');
+      const vl = document.getElementById('vendUpcomingList');
+      if (cl) cl.innerHTML = build(d.customer);
+      if (vl) vl.innerHTML = build(d.vendor);
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
     var EXTRA_I18N_V65 = {
       en: {
         appColorTitle: 'App Color Theme',
@@ -4079,6 +4215,7 @@
       setTxt('vsClearDemoBtn', d.vsClearDemoBtn);
       setTxt('veAddBtn', d.veAddBtn);
       setTxt('vpBtnLbl', d.vpLbl);
+      if (typeof renderUpcomingFeaturesV66 === 'function') renderUpcomingFeaturesV66(lang);
     }
 
     var LANG_ORDER = ['hi', 'en', 'hinglish', 'te'];
