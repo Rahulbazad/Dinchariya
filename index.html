@@ -12567,7 +12567,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v77</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v78</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -12614,7 +12614,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v77',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v78',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -12699,7 +12699,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v77',
+        modalSub: 'Step-by-step guide for every feature · v78',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -12784,7 +12784,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v77',
+        modalSub: 'Saare features ki step-by-step guide · v78',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -12869,7 +12869,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v77',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v78',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -13692,10 +13692,57 @@
       return null;
     }
 
+    var MULTI_LANG_FIX_V78 = {
+      hi: {
+        'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'डेयरी एक्स्ट्रा (दही/पनीर/घी)',
+        'पिछला बाकी (Carry-forward ₹)': 'पिछला बाकी (कैरी-फ़ॉरवर्ड ₹)',
+        'क्वालिटी अलर्ट (Sour/Short)': 'क्वालिटी अलर्ट (खराब/कम)',
+        'किसे भेजना है (Select Contact)': 'किसे भेजना है (संपर्क चुनें)',
+        'मंथली बिल': 'मंथली बिल'
+      },
+      en: {
+        'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'Dairy Extras (Curd/Paneer/Ghee)',
+        'पिछला बाकी (Carry-forward ₹)': 'Previous Balance (Carry-forward ₹)',
+        'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
+        'किसे भेजना है (Select Contact)': 'Send To (Select Contact)',
+        'मंथली बिल': 'Monthly Bill'
+      },
+      hinglish: {
+        'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'Dairy Extras (Dahi/Paneer/Ghee)',
+        'पिछला बाकी (Carry-forward ₹)': 'Pichla Baki (Carry-forward ₹)',
+        'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
+        'किसे भेजना है (Select Contact)': 'Kise Bhejna Hai (Select Contact)',
+        'मंथली बिल': 'Monthly Bill'
+      },
+      te: {
+        'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'డెయిరీ అదనపు (పెరుగు/పనీర్/నెయ్యి)',
+        'पिछला बाकी (Carry-forward ₹)': 'పాత బాకీ (Carry-forward ₹)',
+        'क्वालिटी अलर्ट (Sour/Short)': 'నాణ్యత అలర్ట్ (Sour/Short)',
+        'किसे भेजना है (Select Contact)': 'ఎవరికి పంపాలి (Select Contact)',
+        'मंथली बिल': 'నెలవారీ బిల్లు'
+      }
+    };
+
+    function applyMultiLangFixV78(lang) {
+      var dict = MULTI_LANG_FIX_V78[lang] || MULTI_LANG_FIX_V78.en;
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var p = node.parentElement;
+        if (!p || ['SCRIPT','STYLE','OPTION','TEXTAREA'].includes(p.tagName)) continue;
+        var base = node._origHiV78 || (node.nodeValue || '').trim();
+        if (dict[base]) {
+          if (!node._origHiV78) node._origHiV78 = base;
+          node.nodeValue = (node.nodeValue || '').replace((node.nodeValue || '').trim(), dict[base]);
+        }
+      }
+    }
+
     function applyFullLangSweepV77(langOverride) {
       var role = (typeof getActiveLangRole === 'function') ? getActiveLangRole() : 'customer';
       var lang = langOverride || ((typeof getRoleLang === 'function') ? getRoleLang(role) : (typeof state !== 'undefined' && state.lang ? state.lang : 'en'));
       var isHi = (lang === 'hi');
+      applyMultiLangFixV78(lang);
 
       // 1) Elements with placeholders
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function(el) {
