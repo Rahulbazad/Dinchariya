@@ -626,6 +626,85 @@
     #tab-vendor.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) {
       margin-top: 1.05rem !important;
     }
+    /* v82: Google Drive Auto-Backup Dark Mode */
+    body.dark #gdriveBackupCard {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark #gdriveBackupCard details {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark #gdriveClientIdInput {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    /* v84: Milk Calendar WhatsApp Sync Dark Mode */
+    body.dark #milkWaSyncCard {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark #milkSyncPasteInput {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    body.dark #mwPasteLbl { color: #e2e8f0 !important; }
+
+    /* v85: Monthly Aggregate Expense Dashboard */
+    #monthlyAggDashCard {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 0.9rem 0.95rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    body.dark #monthlyAggDashCard {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    body.dark #monthlyAggDashCard .agg-muted { color: #94a3b8 !important; }
+    body.dark #monthlyAggDashCard .agg-title { color: #f1f5f9 !important; }
+    body.dark #monthlyAggDashCard .agg-total { color: #ffffff !important; }
+    body.dark #monthlyAggDashCard .agg-bar-track { background: #334155 !important; }
+    body.dark #monthlyAggDashCard .agg-chip {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark #monthlyAggDashCard .agg-chip.agg-active {
+      background: #0f766e !important;
+      border-color: #14b8a6 !important;
+      color: #ffffff !important;
+    }
+    body.dark #aggDetailBox {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    .agg-bar-seg {
+      height: 100%;
+      transition: width 0.35s ease, opacity 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: block;
+    }
+    .agg-bar-seg:hover { opacity: 0.9; }
+    .agg-bar-seg.agg-dim { opacity: 0.32; }
+    .agg-chip {
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .agg-chip.agg-active {
+      border-color: #0d9488 !important;
+      background: #f0fdfa !important;
+      box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.25);
+    }
   </style>
   <link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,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">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
@@ -738,6 +817,43 @@
           </div>
         </div>
 
+        <!-- v85: Monthly Aggregate Expense Dashboard (Grand Total + Interactive Stacked Bar Chart) -->
+        <section id="monthlyAggDashCard" class="space-y-2.5" aria-label="Monthly Total Expenses">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h3 id="aggDashTitle" class="agg-title text-xs font-extrabold text-slate-800 truncate">Monthly Total Expenses</h3>
+                <button type="button" data-settings-info="monthlyExpenseDash" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
+              </div>
+              <p id="aggDashSub" class="agg-muted text-[10.5px] text-slate-500 mt-0.5">Tap any bar to see category share</p>
+            </div>
+            <span id="aggMonthBadge" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Dec 2026</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2">
+            <div id="aggGrandTotal" class="agg-total text-2xl font-black text-slate-900 tracking-tight">₹0</div>
+            <span id="aggActiveHint" class="agg-muted text-[10px] font-semibold text-slate-500"></span>
+          </div>
+
+          <!-- Interactive Proportional Background Bar Chart -->
+          <div id="aggStackedBar" class="agg-bar-track w-full h-5 rounded-xl bg-slate-200/80 overflow-hidden flex shadow-inner" role="img" aria-label="Category expense breakdown chart"></div>
+
+          <!-- Tappable Category Legend Pills -->
+          <div id="aggChipsWrap" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- Expandable Detail Box on Tap -->
+          <div id="aggDetailBox" class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="aggDetailDot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+                <span id="aggDetailName" class="text-xs font-extrabold text-slate-800 truncate"></span>
+              </div>
+              <p id="aggDetailMeta" class="agg-muted text-[11px] font-semibold text-slate-600 mt-0.5"></p>
+            </div>
+            <button type="button" id="aggDetailJumpBtn" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[10.5px] font-bold transition">Open</button>
+          </div>
+        </section>
+
         <!-- v31: Compact 1-Line Voice & Smart Command Bar (Chips collapsed by default!) -->
         <div class="bg-gradient-to-br from-teal-700 to-emerald-800 rounded-2xl p-2.5 text-white shadow-sm space-y-2">
           <div class="flex items-center gap-1.5">
@@ -808,8 +924,8 @@
             <span id="homeMoreChevron" class="text-slate-400 text-xs">▾</span>
           </summary>
           <div class="space-y-4 pt-3.5">
-        <!-- Adaptive Check-in & Quiet Hours Snapshot -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
+        <!-- Adaptive Check-in & Quiet Hours Snapshot (hidden in v83; moved to Upcoming Android/iOS) -->
+        <div id="adaptiveCheckinCardV83" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 items-center justify-between gap-3" style="display:none;">
           <div class="flex items-start gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="clock-4" class="w-4 h-4"></i>
@@ -1387,7 +1503,7 @@
             </div>
           </div>
 
-          <div class="border-t border-slate-100 pt-3 flex items-center justify-between gap-2">
+          <div id="checkInNotifRowV83" class="hidden border-t border-slate-100 pt-3 items-center justify-between gap-2" style="display:none;">
             <div class="min-w-0">
               <p id="setNotifTitle" class="text-xs font-semibold text-slate-900">चेक-इन रिमाइंडर नोटिफिकेशन</p>
               <p id="notifPermStatusText" class="text-[10px] text-slate-500">तय समय पर हिसाब बाकी होने पर हल्का अलर्ट और Pending बैज</p>
@@ -1516,6 +1632,91 @@
             </label>
           </div>
           <button type="button" id="openFamilyFromSettingsBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2 rounded-xl transition">Open Family Hub →</button>
+        </div>
+
+        <!-- v84: Family WhatsApp Milk Calendar Share & Import -->
+        <div id="milkWaSyncCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 id="mwSyncTitle" class="text-sm font-bold text-slate-900">Share / Import Milk Calendar</h2>
+                <button type="button" data-settings-info="milkWaSync" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
+              </div>
+              <p id="mwSyncSub" class="text-[11px] text-slate-500">Sync milk calendar between family phones via WhatsApp</p>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">WhatsApp</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="mwShareWaBtn" onclick="shareMilkCalendarWaV84()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+              <span>💬</span><span id="mwShareWaLbl">Send on WA</span>
+            </button>
+            <button type="button" id="mwCopyCodeBtn" onclick="copyMilkCalendarCodeV84()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>📋</span><span id="mwCopyCodeLbl">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <label for="milkSyncPasteInput" id="mwPasteLbl" class="block text-[11px] font-semibold text-slate-700">Paste WhatsApp Sync Message to Import</label>
+            <textarea id="milkSyncPasteInput" rows="3" placeholder="Paste message starting with DINCHARYA_MILK_SYNC_V1:..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="mwMergeBtn" onclick="importMilkCalendarV84('merge')" class="w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11.5px] font-bold transition">Merge Calendar</button>
+              <button type="button" id="mwReplaceBtn" onclick="importMilkCalendarV84('replace')" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11.5px] font-bold transition">Replace Mine</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- v82: Google Drive Auto-Backup (appDataFolder) -->
+        <div id="gdriveBackupCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 id="gdTitle" class="text-sm font-bold text-slate-900">Google Drive Auto-Backup</h2>
+                <button type="button" data-settings-info="gdriveBackup" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
+              </div>
+              <p id="gdSub" class="text-[11px] text-slate-500">Private hidden app folder • restore after reinstall</p>
+            </div>
+            <span id="gdStatusBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">Not Connected</span>
+          </div>
+
+          <div id="gdriveClientIdWrap" class="hidden space-y-1.5">
+            <label for="gdriveClientIdInput" id="gdClientLbl" class="block text-[10.5px] font-semibold text-slate-600">Google OAuth Client ID (one-time setup)</label>
+            <div class="flex gap-1.5">
+              <input id="gdriveClientIdInput" type="text" placeholder="xxxx.apps.googleusercontent.com" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-[11px] font-mono text-slate-800" />
+              <button type="button" id="gdSaveClientBtn" onclick="saveGDriveClientIdV82()" class="shrink-0 px-3 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">Save</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span id="gdAutoLbl" class="text-[11.5px] font-semibold text-slate-700">Auto daily backup on app open</span>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="gdAutoToggle" type="checkbox" checked onchange="toggleGDriveAutoV82(this.checked)" class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="gdConnectBtn" onclick="connectGDriveV82()" class="col-span-2 w-full py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+              <span>☁️</span><span id="gdConnectLbl">Connect Google Drive</span>
+            </button>
+            <button type="button" id="gdBackupNowBtn" onclick="backupToGDriveNowV82(false)" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11.5px] font-bold transition">Backup Now</button>
+            <button type="button" id="gdRestoreBtn" onclick="restoreFromGDriveV82()" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-[11.5px] font-bold transition">Restore</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-[10.5px] text-slate-500">
+            <span id="gdLastBackupText">Last backup: Never</span>
+            <button type="button" id="gdDisconnectBtn" onclick="disconnectGDriveV82()" class="hidden text-rose-600 font-bold hover:underline">Disconnect</button>
+          </div>
+
+          <details id="gdHelpDetails" class="hidden rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[10.5px] text-slate-600">
+            <summary id="gdHelpSummary" class="font-bold text-slate-700 cursor-pointer">How to get free Google Client ID (2 min)</summary>
+            <ol class="list-decimal list-inside space-y-1 mt-2 leading-relaxed">
+              <li>Open <strong>console.cloud.google.com</strong> → New Project → Enable <strong>Google Drive API</strong>.</li>
+              <li>Go to <strong>Credentials</strong> → Create <strong>OAuth 2.0 Client ID (Web app)</strong>.</li>
+              <li>Add Authorized Origin: <code id="gdOriginHint" class="bg-white px-1 py-0.5 rounded border border-slate-200 text-[10px]"></code></li>
+              <li>Copy the <code>.apps.googleusercontent.com</code> ID, paste above &amp; tap Save.</li>
+            </ol>
+          </details>
         </div>
 
         <!-- v66: Upcoming Features (Android / iOS App) -->
@@ -4358,7 +4559,8 @@
           { icon: 'cloud', title: 'Live Customer ↔ Vendor Cloud Sync', desc: 'Instant shared delivery updates, skips & bill sync' },
           { icon: 'smartphone', title: 'Phone / OTP Login & Cloud Backup', desc: 'Automatic multi-device backup & easy restore' },
           { icon: 'scan-text', title: 'AI / OCR Bill Scanning', desc: 'Auto-read photo & scanned PDF bills offline/online' },
-          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Separate permissions for family members' }
+          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Separate permissions for family members' },
+          { icon: 'clock', title: 'Flexible Check-in Windows & Reminders', desc: 'Smart morning/evening check-in alerts & pending reminder notifications' }
         ],
         vendor: [
           { icon: 'mic', title: 'Voice Mark on Route', desc: 'Speak to mark Delivered, Skip, or add Curd/Paneer hands-free' },
@@ -4379,7 +4581,8 @@
           { icon: 'cloud', title: 'लाइव Customer ↔ Vendor क्लाउड सिंक', desc: 'डिलीवरी, छुट्टी और बिल के रियल-टाइम अपडेट' },
           { icon: 'smartphone', title: 'फ़ोन / OTP लॉगिन और क्लाउड बैकअप', desc: 'कई डिवाइस में सुरक्षित बैकअप और आसान रीस्टोर' },
           { icon: 'scan-text', title: 'AI / OCR बिल स्कैनिंग', desc: 'फ़ोटो और स्कैन की हुई PDF बिल से अपने-आप अमाउंट पढ़ना' },
-          { icon: 'users', title: 'फैमिली रोल एक्सेस (Admin / Member)', desc: 'परिवार के सदस्यों के लिए अलग-अलग परमिशन' }
+          { icon: 'users', title: 'फैमिली रोल एक्सेस (Admin / Member)', desc: 'परिवार के सदस्यों के लिए अलग-अलग परमिशन' },
+          { icon: 'clock', title: 'फ़्लेक्सिबल चेक-इन विंडो व रिमाइंडर', desc: 'स्मार्ट सुबह/शाम चेक-इन अलर्ट और पेंडिंग रिमाइंडर नोटिफिकेशन' }
         ],
         vendor: [
           { icon: 'mic', title: 'रूट पर बोलकर मार्क (Voice Mark)', desc: 'हाथ लगाए बिना बोलकर Delivered, Skip या Add-on दर्ज करें' },
@@ -4400,7 +4603,8 @@
           { icon: 'cloud', title: 'Live Customer ↔ Vendor Cloud Sync', desc: 'Delivery, skip aur bill ke instant live updates' },
           { icon: 'smartphone', title: 'Phone / OTP Login & Cloud Backup', desc: 'Multi-device safe backup aur easy restore' },
           { icon: 'scan-text', title: 'AI / OCR Bill Scanning', desc: 'Photo aur scanned PDF bills auto-read karega' },
-          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Family members ke liye alag permissions' }
+          { icon: 'users', title: 'Family Roles (Admin & Member)', desc: 'Family members ke liye alag permissions' },
+          { icon: 'clock', title: 'Flexible Check-in Windows & Reminders', desc: 'Smart morning/evening check-in alerts & pending reminder notifications' }
         ],
         vendor: [
           { icon: 'mic', title: 'Voice Mark on Route', desc: 'Bolkar Delivered, Skip ya Curd/Paneer add-on mark karein' },
@@ -4421,7 +4625,8 @@
           { icon: 'cloud', title: 'లైవ్ Customer ↔ Vendor క్లౌడ్ సింక్', desc: 'డెలివరీ, స్కిప్ మరియు బిల్లుల తక్షణ అప్‌డేట్లు' },
           { icon: 'smartphone', title: 'ఫోన్ / OTP లాగిన్ & క్లౌడ్ బ్యాకప్', desc: 'అన్ని ఫోన్లలో సురక్షిత బ్యాకప్ & రీస్టోర్' },
           { icon: 'scan-text', title: 'AI / OCR బిల్ స్కానింగ్', desc: 'ఫోటో & స్కాన్ చేసిన PDF బిల్లులను ఆటోమేటిక్‌గా చదువుతుంది' },
-          { icon: 'users', title: 'ఫ్యామిలీ రోల్స్ (Admin & Member)', desc: 'కుటుంబ సభ్యులకు వేరు వేరు అనుమతులు' }
+          { icon: 'users', title: 'ఫ్యామిలీ రోల్స్ (Admin & Member)', desc: 'కుటుంబ సభ్యులకు వేరు వేరు అనుమతులు' },
+          { icon: 'clock', title: 'ఫ్లెక్సిబుల్ చెక్-ఇన్ విండోస్ & రిమైండర్లు', desc: 'స్మార్ట్ ఉదయం/సాయంత్రం చెక్-ఇన్ అలర్ట్‌లు మరియు పెండింగ్ నోటిఫికేషన్లు' }
         ],
         vendor: [
           { icon: 'mic', title: 'రూట్‌లో వాయిస్ మార్క్', desc: 'మాట్లాడుతూ Delivered, Skip లేదా Add-on మార్క్ చేయండి' },
@@ -8180,6 +8385,9 @@
         famKids: { t: 'बच्चों की फीस और साइज़', b: 'स्कूल, ट्यूशन और वैन फीस की तारीख व Paid/Pending स्टेटस ट्रैक करें। नीचे किताबें, यूनिफ़ॉर्म और कपड़ों की साइज़ सेव करें ताकि शॉपिंग में याद रहे।' },
         famHome: { t: 'राशन और गाड़ी/वारंटी', b: 'रीयूज़ेबल राशन लिस्ट पर चेक लगाएँ और 1 क्लिक में Share WA से WhatsApp पर भेजें। नीचे बाइक/कार इंश्योरेंस, RO, AC AMC डेट्स भी ट्रैक होती हैं।' },
         upcoming: { t: 'आने वाले नए फीचर्स', b: 'ये फीचर्स तब जुड़ेंगे जब हम नेटिव Android और iOS ऐप बनाएँगे — जैसे Voice Commands, बंद ऐप में अलार्म, Cloud Sync, OTP लॉगिन और AI बिल स्कैनिंग।' },
+        monthlyExpenseDash: { t: 'मासिक कुल खर्च डैशबोर्ड', b: 'आपके इस महीने के सभी मुख्य खर्च (दूध व डेयरी, घरेलू सर्विसेज़, रोज़ाना बजट, गैस/बिल और बच्चों की फीस) एक जगह जोड़कर Grand Total दिखाता है। रंगीन बार चार्ट के किसी भी हिस्से या कैटेगरी चिप पर टैप करके उसका सटीक ₹ और % हिस्सा देखें।' },
+        milkWaSync: { t: 'WhatsApp पर दूध कैलेंडर शेयर / इम्पोर्ट', b: 'पति-पत्नी या परिवार के दो फ़ोन के बीच दूध कैलेंडर आसानी से मिलाएँ। एक फ़ोन से "Send on WA" दबाकर कोड भेजें, और दूसरे फ़ोन में वही मैसेज पेस्ट करके "Merge" (दोनों डेटा जोड़ें) या "Replace" (बदलें) दबाएँ।' },
+        gdriveBackup: { t: 'Google Drive ऑटो-बैकअप', b: 'एक बार अपने Google अकाउंट से कनेक्ट करें। उसके बाद पूरा डेटा (Customer, Family Hub और Vendor) आपके Google Drive के निजी छिपे फ़ोल्डर (appDataFolder) में रोज़ अपने आप बैकअप हो सकता है — अनइंस्टॉल के बाद भी 1 टैप में रीस्टोर!' },
         homeCustomize: { t: 'मेरा होम पेज कस्टमाइज़ करें', b: 'अपनी ज़रूरत के हिसाब से चुनें कि होम स्क्रीन पर कौन-से कार्ड दिखें — दूध, मंथली बजट, पेरेंट्स की दवाइयाँ, बच्चों का स्कूल, या राशन लिस्ट। कभी भी Customize दबाकर बदलें।' },
         appManual: { t: 'पूरी ऐप मैनुअल', b: 'पूरी दिनचर्या असिस्टेंट ऐप (Customer, Family Hub, Notes & PDF Vault, Vendor Mode) की स्टेप-बाय-स्टेप गाइड यहीं पढ़ें या WhatsApp / Copy के ज़रिए शेयर करें।' },
         exitTitle: 'ऐप बंद करें?', exitSub: 'क्या आप वाकई इस ऐप से बाहर निकलना चाहते हैं?', stay: 'यहीं रहें', leave: 'बाहर निकलें', ok: 'ठीक है'
@@ -8198,6 +8406,9 @@
         famKids: { t: 'Kids Fees & Sizes', b: 'Track School, Tuition & Van fee due dates with Paid/Pending toggles, and save book, uniform, and clothing sizes for quick shopping.' },
         famHome: { t: 'Home Ration & Maintenance', b: 'Maintain a reusable shopping/ration checklist and share pending items via WhatsApp. Track vehicle insurance, PUC, RO & AC AMC dates.' },
         upcoming: { t: 'Upcoming Features (Android / iOS)', b: 'Planned for the native Android & iOS app: Voice Commands, exact closed-app alarms, live Cloud Sync, OTP login, GPS route map, and AI bill OCR.' },
+        monthlyExpenseDash: { t: 'Monthly Total Expenses Dashboard', b: 'Combines all your monthly spending (Milk & Dairy, Home Services, Daily Budget, Bills/Gas, and Kids/Fees) into one Grand Total. Tap any segment of the color bar chart or category pill to inspect its exact ₹ amount and % share.' },
+        milkWaSync: { t: 'Share / Import Milk Calendar (WhatsApp)', b: 'Sync your milk calendar between family phones with zero server. Tap "Send on WA" from one phone, paste that message into the other phone, and choose Merge (keep yours + add new) or Replace.' },
+        gdriveBackup: { t: 'Google Drive Auto-Backup', b: 'Connect your Google account once. Your complete app data (Customer, Family Hub & Vendor) backs up into your private hidden Drive appDataFolder so you can restore anytime even after uninstalling.' },
         homeCustomize: { t: 'Customize Home Screen', b: 'Pick only the cards that matter most to you — Milk, Monthly Budget, Parents\' Meds, Kids & School, or Ration List. Tap Customize anytime to show, hide, or reorder them.' },
         appManual: { t: 'Complete App Manual', b: 'Read the full step-by-step guide for Dincharya Assistant (Customer, Family Hub, Notes & PDF Vault, Vendor Mode) right inside the app or share it via WhatsApp or Copy Text.' },
         exitTitle: 'Exit App?', exitSub: 'Are you sure you want to leave Dincharya Assistant?', stay: 'Stay', leave: 'Exit', ok: 'Got it'
@@ -8216,6 +8427,9 @@
         famKids: { t: 'Kids Fees & Sizes', b: 'School, Tuition aur Van fees ke due dates Paid/Pending mark karein. Neeche books, uniform aur kapdo ki size save rakhein.' },
         famHome: { t: 'Home Ration & Maintenance', b: 'Reusable ration list check karein aur 1 click me Share WA bhejein. Neeche gaadi insurance, RO/AC AMC dates track karein.' },
         upcoming: { t: 'Upcoming Features (Android / iOS)', b: 'Ye features native Android/iOS app me aayenge — Voice Commands, exact closed-app alarms, live Cloud Sync, OTP login aur AI bill OCR.' },
+        monthlyExpenseDash: { t: 'Mahine ka Kul Kharch Dashboard', b: 'Is mahine ke saare kharche (Doodh & Dairy, Home Services, Daily Budget, Bills/Gas aur Kids/Fees) ek jagah jodkar Grand Total dikhata hai. Colored bar chart ke kisi bhi hisse ya category pill par tap karke uska exact ₹ aur % share dekhein.' },
+        milkWaSync: { t: 'WhatsApp Milk Calendar Share / Import', b: 'Apne aur family ke phone ke beech doodh calendar sync karein. Ek phone se "Send on WA" bhejein, dusre phone me paste karke "Merge" ya "Replace" dabayein.' },
+        gdriveBackup: { t: 'Google Drive Auto-Backup', b: 'Ek baar Google account connect karein. Aapka poora data (Customer, Family Hub & Vendor) aapke private Drive appDataFolder me save hota hai — uninstall ke baad bhi 1 tap me restore!' },
         homeCustomize: { t: 'Home Screen Customize Karein', b: 'Apni zaroorat ke hisaab se chunein ki home screen par kaunse card dikhein — Doodh, Budget, Parents ki dawaiyan, Kids & School, ya Ration List. Kabhi bhi Customize dabakar badlein.' },
         appManual: { t: 'Complete App Manual', b: 'Puri Dincharya Assistant app (Customer, Family Hub, Notes & PDF Vault, Vendor Mode) ki step-by-step guide yahin padhein ya WhatsApp / Copy ke zariye share karein.' },
         exitTitle: 'App Band Karein?', exitSub: 'Kya aap waakai app se bahar nikalna chahte hain?', stay: 'Yahi Rahein', leave: 'Exit Karein', ok: 'Theek hai'
@@ -8234,6 +8448,9 @@
         famKids: { t: 'పిల్లల ఫీజులు & సైజులు', b: 'స్కూల్/ట్యూషన్ ఫీజుల గడువు తేదీలు మరియు యూనిఫాం/బట్టల సైజులను ఒకే చోట సేవ్ చేయండి.' },
         famHome: { t: 'రేషన్ & నిర్వహణ', b: 'రేషన్ జాబితాను చెక్ చేసి WhatsApp లో షేర్ చేయండి. వాహన/వారంటీ తేదీలను ట్రాక్ చేయండి.' },
         upcoming: { t: 'రాబోయే ఫీచర్లు (Android / iOS)', b: 'Android/iOS యాప్‌లో Voice Commands, క్లోజ్డ్-యాప్ అలారాలు, Cloud Sync, OTP లాగిన్ & AI బిల్ స్కానింగ్ వస్తాయి.' },
+        monthlyExpenseDash: { t: 'నెలవారీ మొత్తం ఖర్చుల డ్యాష్‌బోర్డ్', b: 'ఈ నెలలోని మీ అన్ని ముఖ్యమైన ఖర్చులను (పాలు & డెయిరీ, ఇంటి సేవలు, రోజువారీ బడ్జెట్, బిల్లులు/గ్యాస్ మరియు పిల్లల ఫీజులు) కలిపి Grand Total చూపిస్తుంది. బార్ చార్ట్‌లోని ఏ భాగాన్నైనా ట్యాప్ చేసి దాని ఖచ్చితమైన ₹ మరియు % వాటా చూడండి.' },
+        milkWaSync: { t: 'WhatsApp పాల క్యాలెండర్ షేర్ / ఇంపోర్ట్', b: 'కుటుంబ సభ్యుల ఫోన్ల మధ్య పాల క్యాలెండర్‌ను సులభంగా సింక్ చేయండి. ఒక ఫోన్ నుండి "Send on WA" పంపి, మరొక ఫోన్‌లో పేస్ట్ చేసి Merge లేదా Replace నొక్కండి.' },
+        gdriveBackup: { t: 'Google Drive ఆటో-బ్యాకప్', b: 'ఒకసారి మీ Google ఖాతాను కనెక్ట్ చేయండి. మీ మొత్తం డేటా (Customer, Family Hub & Vendor) ప్రైవేట్ Drive appDataFolderలో సేవ్ అవుతుంది — అన్‌ఇన్‌స్టాల్ చేసినా 1 ట్యాప్‌లో రీస్టోర్!' },
         homeCustomize: { t: 'హోమ్ స్క్రీన్ కస్టమైజ్ చేయండి', b: 'మీకు ముఖ్యమైన కార్డులను మాత్రమే హోమ్ స్క్రీన్‌పై ఎంచుకోండి — పాలు, బడ్జెట్, తల్లిదండ్రుల మందులు, పిల్లల స్కూల్, లేదా రేషన్ లిస్ట్. ఎప్పుడైనా Customize నొక్కి మార్చవచ్చు.' },
         appManual: { t: 'పూర్తి యాప్ మాన్యువల్', b: 'దినచర్య అసిస్టెంట్ యాప్ (Customer, Family Hub, Notes & PDF Vault, Vendor Mode) యొక్క పూర్తి గైడ్‌ను ఇక్కడే చదవండి లేదా WhatsApp / Copy ద్వారా షేర్ చేయండి.' },
         exitTitle: 'యాప్ మూసివేయాలా?', exitSub: 'మీరు నిజంగా బయటకు వెళ్లాలనుకుంటున్నారా?', stay: 'ఇక్కడే ఉండండి', leave: 'బయటకు వెళ్ళు', ok: 'సరే'
@@ -12631,7 +12848,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v81</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v84</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -12678,7 +12895,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v81',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v84',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -12763,7 +12980,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v81',
+        modalSub: 'Step-by-step guide for every feature · v84',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -12848,7 +13065,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v81',
+        modalSub: 'Saare features ki step-by-step guide · v84',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -12933,7 +13150,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v81',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v84',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -13783,33 +14000,72 @@
         'पिछला बाकी (Carry-forward ₹)': 'पिछला बाकी (कैरी-फ़ॉरवर्ड ₹)',
         'क्वालिटी अलर्ट (Sour/Short)': 'क्वालिटी अलर्ट (खराब/कम)',
         'किसे भेजना है (Select Contact)': 'किसे भेजना है (संपर्क चुनें)',
-        'मंथली बिल': 'मंथली बिल'
+        'मंथली बिल': 'मंथली बिल',
+        'बैकअप और रीस्टोर (JSON Backup)': 'बैकअप और रीस्टोर (JSON बैकअप)',
+        'बैकअप डाउनलोड': 'बैकअप डाउनलोड',
+        'बैकअप रीस्टोर': 'बैकअप रीस्टोर',
+        'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'मिड-मंथ रेट बदलाव',
+        'पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।': 'पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।',
+        'नया रेट जोड़ें': 'नया रेट जोड़ें',
+        'वेकेशन ऑटो-पॉज़ (Vacation Pause)': 'वेकेशन ऑटो-पॉज़',
+        'छुट्टी / पॉज़ लागू करें (Apply Pause)': 'छुट्टी / पॉज़ लागू करें'
       },
       en: {
         'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'Dairy Extras (Curd/Paneer/Ghee)',
         'पिछला बाकी (Carry-forward ₹)': 'Previous Balance (Carry-forward ₹)',
         'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'Send To (Select Contact)',
-        'मंथली बिल': 'Monthly Bill'
+        'मंथली बिल': 'Monthly Bill',
+        'बैकअप और रीस्टोर (JSON Backup)': 'Backup & Restore (JSON Backup)',
+        'बैकअप डाउनलोड': 'Download Backup',
+        'बैकअप रीस्टोर': 'Restore Backup',
+        'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'Mid-Month Rate Revision',
+        'पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।': 'Past dates keep their old rate — the new rate applies from the effective date.',
+        'नया रेट जोड़ें': 'Add New Rate',
+        'वेकेशन ऑटो-पॉज़ (Vacation Pause)': 'Vacation Auto-Pause',
+        'छुट्टी / पॉज़ लागू करें (Apply Pause)': 'Apply Pause'
       },
       hinglish: {
         'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'Dairy Extras (Dahi/Paneer/Ghee)',
         'पिछला बाकी (Carry-forward ₹)': 'Pichla Baki (Carry-forward ₹)',
         'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'Kise Bhejna Hai (Select Contact)',
-        'मंथली बिल': 'Monthly Bill'
+        'मंथली बिल': 'Monthly Bill',
+        'बैकअप और रीस्टोर (JSON Backup)': 'Backup & Restore (JSON Backup)',
+        'बैकअप डाउनलोड': 'Backup Download',
+        'बैकअप रीस्टोर': 'Backup Restore',
+        'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'Mid-Month Rate Revision',
+        'पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।': 'Purani dates ka rate nahi badlega — nayi date se naya rate lagu hoga.',
+        'नया रेट जोड़ें': 'Naya Rate Jodein',
+        'वेकेशन ऑटो-पॉज़ (Vacation Pause)': 'Vacation Auto-Pause',
+        'छुट्टी / पॉज़ लागू करें (Apply Pause)': 'Apply Pause'
       },
       te: {
         'डेयरी एक्स्ट्रा (दही/पनीर/घी)': 'డెయిరీ అదనపు (పెరుగు/పనీర్/నెయ్యి)',
         'पिछला बाकी (Carry-forward ₹)': 'పాత బాకీ (Carry-forward ₹)',
         'क्वालिटी अलर्ट (Sour/Short)': 'నాణ్యత అలర్ట్ (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'ఎవరికి పంపాలి (Select Contact)',
-        'मंथली बिल': 'నెలవారీ బిల్లు'
+        'मंथली बिल': 'నెలవారీ బిల్లు',
+        'बैकअप और रीस्टोर (JSON Backup)': 'బ్యాకప్ & రీస్టోర్ (JSON Backup)',
+        'बैकअप डाउनलोड': 'బ్యాకప్ డౌన్‌లోడ్',
+        'बैकअप रीस्टोर': 'బ్యాకప్ రీస్టోర్',
+        'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'మధ్య-నెల ధర మార్పు',
+        'पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।': 'పాత తేదీల ధర మారదు — కొత్త తేదీ నుండి కొత్త ధర వర్తిస్తుంది.',
+        'नया रेट जोड़ें': 'కొత్త ధర జోడించండి',
+        'वेकेशन ऑटो-पॉज़ (Vacation Pause)': 'సెలవు ఆటో-పాజ్',
+        'छुट्टी / पॉज़ लागू करें (Apply Pause)': 'పాజ్ వర్తింపజేయండి'
       }
     };
 
     function applyMultiLangFixV78(lang) {
       var dict = MULTI_LANG_FIX_V78[lang] || MULTI_LANG_FIX_V78.en;
+      var phNewRate = { hi: 'नया रेट (₹)', en: 'New Rate (₹)', hinglish: 'Naya Rate (₹)', te: 'కొత్త ధర (₹)' };
+      document.querySelectorAll('input[placeholder]').forEach(function(inp) {
+        if (!inp.hasAttribute('data-orig-ph-v83')) inp.setAttribute('data-orig-ph-v83', inp.getAttribute('placeholder') || '');
+        if (inp.getAttribute('data-orig-ph-v83') === 'नया रेट (₹)') {
+          inp.setAttribute('placeholder', phNewRate[lang] || phNewRate.en);
+        }
+      });
       var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       var node;
       while ((node = walker.nextNode())) {
@@ -13908,7 +14164,7 @@
       if (q('setOnboardTitle') || q('setSilentTitle') || q('setSplitTitle') || q('setCheckinTitle') || q('setDailyAskTitle') || q('setNotifTitle') || q('famModTitle')) {
         return 'customize';
       }
-      if (q('openManualPageBtn') || q('openRatesPageBtn') || q('openVacationPageBtn') || q('openBackupPageBtn') || q('custUpcomingTitle') || q('custManualCard')) {
+      if (q('openManualPageBtn') || q('openRatesPageBtn') || q('openVacationPageBtn') || q('openBackupPageBtn') || q('milkWaSyncCard') || q('gdriveBackupCard') || q('custUpcomingTitle') || q('custManualCard')) {
         return 'more';
       }
       return 'basic';
@@ -13991,6 +14247,729 @@
           return r;
         };
         setLanguage._v80Wrapped = true;
+      }
+    })();
+  </script>
+
+  <script>
+    var DEFAULT_GDRIVE_CLIENT_ID_V86 = '154014869404-c8sr03qp8qbbh6ivpq4klbaoa8v2dcu1.apps.googleusercontent.com';
+    var GD_KEYS_V82 = {
+      clientId: 'dincharya_gdrive_client_id',
+      token: 'dincharya_gdrive_access_token',
+      tokenExp: 'dincharya_gdrive_token_exp',
+      auto: 'dincharya_gdrive_auto_enabled',
+      lastDate: 'dincharya_gdrive_last_backup_date',
+      lastTime: 'dincharya_gdrive_last_backup_time',
+      fileId: 'dincharya_gdrive_file_id'
+    };
+    var GD_BACKUP_FILENAME_V82 = 'dincharya-backup.json';
+    var GD_SCOPE_V82 = 'https://www.googleapis.com/auth/drive.appdata';
+
+    var GD_I18N_V82 = {
+      hi: { title: 'Google Drive ऑटो-बैकअप', sub: 'निजी छिपा फ़ोल्डर • अनइंस्टॉल के बाद रीस्टोर', notConn: 'कनेक्ट नहीं', conn: 'कनेक्टेड', doneToday: 'आज बैकअप ✓', clientLbl: 'Google OAuth Client ID (एक बार सेटअप)', save: 'सेव', autoLbl: 'ऐप खुलने पर ऑटो दैनिक बैकअप', connect: 'Google Drive कनेक्ट करें', reconnect: 'दोबारा कनेक्ट करें', backupNow: 'अभी बैकअप लें', restore: 'रीस्टोर करें', disconnect: 'डिस्कनेक्ट', lastNever: 'आखिरी बैकअप: कभी नहीं', lastPrefix: 'आखिरी बैकअप: ', needClient: 'पहले Google OAuth Client ID डालकर Save करें।', savedClient: 'Client ID सेव हो गया!', backupOk: 'Google Drive पर बैकअप सेव हो गया!', restoreOk: 'Google Drive से डेटा रीस्टोर हो गया! ऐप रीलोड हो रही है...', noBackupFound: 'Google Drive में अभी कोई बैकअप नहीं मिला।', disconnected: 'Google Drive डिस्कनेक्ट हो गया।' },
+      en: { title: 'Google Drive Auto-Backup', sub: 'Private hidden app folder • restore after reinstall', notConn: 'Not Connected', conn: 'Connected', doneToday: 'Backed up ✓', clientLbl: 'Google OAuth Client ID (one-time setup)', save: 'Save', autoLbl: 'Auto daily backup on app open', connect: 'Connect Google Drive', reconnect: 'Reconnect Google Drive', backupNow: 'Backup Now', restore: 'Restore', disconnect: 'Disconnect', lastNever: 'Last backup: Never', lastPrefix: 'Last backup: ', needClient: 'Paste your Google OAuth Client ID and tap Save first.', savedClient: 'Client ID saved!', backupOk: 'Backup saved to Google Drive!', restoreOk: 'Data restored from Google Drive! Reloading...', noBackupFound: 'No backup file found in Google Drive yet.', disconnected: 'Google Drive disconnected.' },
+      hinglish: { title: 'Google Drive Auto-Backup', sub: 'Private hidden folder • reinstall ke baad restore', notConn: 'Not Connected', conn: 'Connected', doneToday: 'Aaj Backup ✓', clientLbl: 'Google OAuth Client ID (one-time setup)', save: 'Save', autoLbl: 'App khulne par auto daily backup', connect: 'Connect Google Drive', reconnect: 'Reconnect Google Drive', backupNow: 'Backup Now', restore: 'Restore', disconnect: 'Disconnect', lastNever: 'Last backup: Never', lastPrefix: 'Last backup: ', needClient: 'Pehle Google OAuth Client ID daalkar Save karein.', savedClient: 'Client ID save ho gaya!', backupOk: 'Google Drive par backup save ho gaya!', restoreOk: 'Google Drive se data restore ho gaya! Reload ho raha hai...', noBackupFound: 'Google Drive me koi backup nahi mila.', disconnected: 'Google Drive disconnect ho gaya.' },
+      te: { title: 'Google Drive ఆటో-బ్యాకప్', sub: 'ప్రైవేట్ ఫోల్డర్ • మళ్లీ ఇన్‌స్టాల్ చేసినా రీస్టోర్', notConn: 'కనెక్ట్ కాలేదు', conn: 'కనెక్ట్ అయింది', doneToday: 'ఈరోజు బ్యాకప్ ✓', clientLbl: 'Google OAuth Client ID (ఒకసారి సెటప్)', save: 'సేవ్', autoLbl: 'యాప్ తెరిచినప్పుడు ఆటో డైలీ బ్యాకప్', connect: 'Google Drive కనెక్ట్ చేయండి', reconnect: 'మళ్లీ కనెక్ట్ చేయండి', backupNow: 'ఇప్పుడే బ్యాకప్', restore: 'రీస్టోర్', disconnect: 'డిస్‌కనెక్ట్', lastNever: 'చివరి బ్యాకప్: లేదు', lastPrefix: 'చివరి బ్యాకప్: ', needClient: 'ముందుగా Google OAuth Client ID సేవ్ చేయండి.', savedClient: 'Client ID సేవ్ అయింది!', backupOk: 'Google Driveలో బ్యాకప్ సేవ్ అయింది!', restoreOk: 'Google Drive నుండి డేటా రీస్టోర్ అయింది!', noBackupFound: 'Google Driveలో బ్యాకప్ కనుగొనబడలేదు.', disconnected: 'Google Drive డిస్‌కనెక్ట్ అయింది.' }
+    };
+
+    function _gdT() {
+      var l = (typeof getRoleLang === 'function') ? getRoleLang('customer') : 'en';
+      return GD_I18N_V82[l] || GD_I18N_V82.en;
+    }
+
+    function _gdHasValidToken() {
+      var tok = localStorage.getItem(GD_KEYS_V82.token);
+      var exp = Number(localStorage.getItem(GD_KEYS_V82.tokenExp) || 0);
+      return !!(tok && exp > Date.now() + 30000);
+    }
+
+    function collectFullBackupPayloadV82() {
+      var data = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || !k.startsWith('dincharya_')) continue;
+        if (k === GD_KEYS_V82.token || k === GD_KEYS_V82.tokenExp) continue;
+        data[k] = localStorage.getItem(k);
+      }
+      return {
+        app: 'Dincharya Assistant',
+        version: 'v82',
+        date: (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0, 10)),
+        savedAt: new Date().toISOString(),
+        storage: data
+      };
+    }
+
+    function applyFullBackupPayloadV82(payload) {
+      if (!payload || !payload.storage || typeof payload.storage !== 'object') return 0;
+      var count = 0;
+      Object.keys(payload.storage).forEach(function(k) {
+        if (!k.startsWith('dincharya_')) return;
+        if (k === GD_KEYS_V82.token || k === GD_KEYS_V82.tokenExp) return;
+        if (typeof payload.storage[k] === 'string') {
+          localStorage.setItem(k, payload.storage[k]);
+          count++;
+        }
+      });
+      return count;
+    }
+
+    function renderGDriveCardV82() {
+      var t = _gdT();
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+      setTxt('gdTitle', t.title); setTxt('gdSub', t.sub); setTxt('gdClientLbl', t.clientLbl);
+      setTxt('gdSaveClientBtn', t.save); setTxt('gdAutoLbl', t.autoLbl); setTxt('gdBackupNowBtn', t.backupNow);
+      setTxt('gdRestoreBtn', t.restore); setTxt('gdDisconnectBtn', t.disconnect);
+      var inp = document.getElementById('gdriveClientIdInput');
+      if (inp && !inp.value) inp.value = localStorage.getItem(GD_KEYS_V82.clientId) || DEFAULT_GDRIVE_CLIENT_ID_V86;
+      var originEl = document.getElementById('gdOriginHint');
+      if (originEl) originEl.textContent = (location.origin && location.origin !== 'null') ? location.origin : 'https://your-site.workers.dev';
+      var tog = document.getElementById('gdAutoToggle');
+      if (tog) tog.checked = localStorage.getItem(GD_KEYS_V82.auto) !== '0';
+      var badge = document.getElementById('gdStatusBadge');
+      var disc = document.getElementById('gdDisconnectBtn');
+      var connLbl = document.getElementById('gdConnectLbl');
+      var lastDate = localStorage.getItem(GD_KEYS_V82.lastDate);
+      var lastTime = localStorage.getItem(GD_KEYS_V82.lastTime);
+      var today = (typeof TODAY_STR !== 'undefined') ? TODAY_STR : new Date().toISOString().slice(0, 10);
+      if (_gdHasValidToken()) {
+        if (badge) { badge.textContent = (lastDate === today) ? t.doneToday : t.conn; badge.className = 'shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold'; }
+        if (disc) disc.classList.remove('hidden');
+        if (connLbl) connLbl.textContent = t.reconnect;
+      } else {
+        if (badge) { badge.textContent = t.notConn; badge.className = 'shrink-0 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold'; }
+        if (disc) disc.classList.add('hidden');
+        if (connLbl) connLbl.textContent = t.connect;
+      }
+      setTxt('gdLastBackupText', lastTime ? (t.lastPrefix + lastTime) : t.lastNever);
+    }
+
+    function saveGDriveClientIdV82() {
+      var inp = document.getElementById('gdriveClientIdInput');
+      var val = inp ? inp.value.trim() : '';
+      if (!val) localStorage.removeItem(GD_KEYS_V82.clientId);
+      else localStorage.setItem(GD_KEYS_V82.clientId, val);
+      if (typeof showToast === 'function') showToast(_gdT().savedClient);
+      renderGDriveCardV82();
+    }
+
+    function toggleGDriveAutoV82(on) { localStorage.setItem(GD_KEYS_V82.auto, on ? '1' : '0'); }
+
+    function disconnectGDriveV82() {
+      localStorage.removeItem(GD_KEYS_V82.token);
+      localStorage.removeItem(GD_KEYS_V82.tokenExp);
+      if (typeof showToast === 'function') showToast(_gdT().disconnected);
+      renderGDriveCardV82();
+    }
+
+    function _loadGisScriptV82(cb) {
+      if (window.google && google.accounts && google.accounts.oauth2) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.onload = cb;
+      s.onerror = function() { if (typeof showToast === 'function') showToast('Google Sign-In unavailable offline.'); };
+      document.head.appendChild(s);
+    }
+
+    function connectGDriveV82(onReady) {
+      var clientId = (localStorage.getItem(GD_KEYS_V82.clientId) || DEFAULT_GDRIVE_CLIENT_ID_V86 || '').trim();
+      var inp = document.getElementById('gdriveClientIdInput');
+      if (!clientId && inp && inp.value.trim()) {
+        clientId = inp.value.trim();
+        localStorage.setItem(GD_KEYS_V82.clientId, clientId);
+      }
+      if (!clientId) { if (typeof showToast === 'function') showToast(_gdT().needClient); return; }
+      _loadGisScriptV82(function() {
+        var client = google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: GD_SCOPE_V82,
+          callback: function(resp) {
+            if (resp && resp.access_token) {
+              localStorage.setItem(GD_KEYS_V82.token, resp.access_token);
+              localStorage.setItem(GD_KEYS_V82.tokenExp, String(Date.now() + Number(resp.expires_in || 3500) * 1000));
+              renderGDriveCardV82();
+              if (typeof onReady === 'function') onReady();
+              else backupToGDriveNowV82(true);
+            } else if (typeof showToast === 'function') showToast('Google Sign-In cancelled or failed.');
+          }
+        });
+        client.requestAccessToken();
+      });
+    }
+
+    async function _gdFindBackupFileIdV82(token) {
+      var q = encodeURIComponent("name='" + GD_BACKUP_FILENAME_V82 + "' and trashed=false");
+      var url = 'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)&q=' + q;
+      var res = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+      if (!res.ok) throw new Error('Drive list failed: ' + res.status);
+      var json = await res.json();
+      return (json.files && json.files[0]) ? json.files[0].id : null;
+    }
+
+    async function backupToGDriveNowV82(silent) {
+      if (!_gdHasValidToken()) { if (!silent) connectGDriveV82(function() { backupToGDriveNowV82(false); }); return false; }
+      var token = localStorage.getItem(GD_KEYS_V82.token);
+      try {
+        var fileId = localStorage.getItem(GD_KEYS_V82.fileId) || await _gdFindBackupFileIdV82(token);
+        var payload = JSON.stringify(collectFullBackupPayloadV82());
+        var meta = { name: GD_BACKUP_FILENAME_V82, mimeType: 'application/json' };
+        if (!fileId) meta.parents = ['appDataFolder'];
+        var boundary = 'dincharya_v82_' + Date.now();
+        var body = '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + boundary + '\r\nContent-Type: application/json\r\n\r\n' + payload + '\r\n--' + boundary + '--';
+        var url = fileId ? ('https://www.googleapis.com/upload/drive/v3/files/' + fileId + '?uploadType=multipart') : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+        var res = await fetch(url, { method: fileId ? 'PATCH' : 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'multipart/related; boundary=' + boundary }, body: body });
+        if (!res.ok) throw new Error('Upload failed: ' + res.status);
+        var out = await res.json();
+        if (out && out.id) localStorage.setItem(GD_KEYS_V82.fileId, out.id);
+        var today = (typeof TODAY_STR !== 'undefined') ? TODAY_STR : new Date().toISOString().slice(0, 10);
+        localStorage.setItem(GD_KEYS_V82.lastDate, today);
+        localStorage.setItem(GD_KEYS_V82.lastTime, today + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        renderGDriveCardV82();
+        if (!silent && typeof showToast === 'function') showToast(_gdT().backupOk);
+        return true;
+      } catch (e) {
+        if (!silent && typeof showToast === 'function') showToast('Backup error: ' + (e.message || 'failed'));
+        return false;
+      }
+    }
+
+    async function restoreFromGDriveV82() {
+      if (!_gdHasValidToken()) { connectGDriveV82(function() { restoreFromGDriveV82(); }); return false; }
+      var token = localStorage.getItem(GD_KEYS_V82.token);
+      try {
+        var fileId = await _gdFindBackupFileIdV82(token);
+        if (!fileId) { if (typeof showToast === 'function') showToast(_gdT().noBackupFound); return false; }
+        var res = await fetch('https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media', { headers: { Authorization: 'Bearer ' + token } });
+        if (!res.ok) throw new Error('Download failed: ' + res.status);
+        var payload = await res.json();
+        var n = applyFullBackupPayloadV82(payload);
+        if (n > 0) { if (typeof showToast === 'function') showToast(_gdT().restoreOk); setTimeout(function() { location.reload(); }, 900); return true; }
+        if (typeof showToast === 'function') showToast(_gdT().noBackupFound);
+        return false;
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('Restore error: ' + (e.message || 'failed'));
+        return false;
+      }
+    }
+
+    function maybeAutoBackupDriveV82() {
+      if (localStorage.getItem(GD_KEYS_V82.auto) === '0') return;
+      if (!_gdHasValidToken()) return;
+      var today = (typeof TODAY_STR !== 'undefined') ? TODAY_STR : new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem(GD_KEYS_V82.lastDate) === today) return;
+      backupToGDriveNowV82(true);
+    }
+
+    (function initGDriveV82() {
+      renderGDriveCardV82();
+      setTimeout(maybeAutoBackupDriveV82, 2500);
+      if (typeof setLanguage === 'function' && !setLanguage._v82Wrapped) {
+        var _origLang82 = setLanguage;
+        setLanguage = function() { var r = _origLang82.apply(this, arguments); setTimeout(renderGDriveCardV82, 25); return r; };
+        setLanguage._v82Wrapped = true;
+      }
+    })();
+  </script>
+
+  <script>
+    // v84: Family WhatsApp Milk Calendar Sync (Export Code -> Share on WA -> Paste & Merge/Replace)
+    var MW_START_TAG_V84 = 'DINCHARYA_MILK_SYNC_V1:';
+    var MW_END_TAG_V84 = ':END_MILK_SYNC';
+
+    var MW_I18N_V84 = {
+      hi: {
+        title: 'दूध कैलेंडर शेयर / इम्पोर्ट',
+        sub: 'WhatsApp से परिवार के फ़ोन में दूध कैलेंडर सिंक करें',
+        sendWa: 'WhatsApp भेजें',
+        copyCode: 'कोड कॉपी करें',
+        pasteLbl: 'इम्पोर्ट के लिए WhatsApp सिंक मैसेज पेस्ट करें',
+        ph: 'DINCHARYA_MILK_SYNC_V1:... वाला मैसेज यहाँ पेस्ट करें',
+        merge: 'मर्ज करें (Merge)',
+        replace: 'पूरा बदलें (Replace)',
+        copied: 'कैलेंडर कोड कॉपी हो गया! WhatsApp पर भेज दें।',
+        waOpen: 'WhatsApp खुल रहा है...',
+        emptyErr: 'कृपया पहले सिंक मैसेज पेस्ट करें।',
+        badErr: 'सही सिंक कोड नहीं मिला — पूरा WhatsApp मैसेज पेस्ट करें।',
+        okMsg: function(d, p, mode) { return (mode === 'replace' ? 'बदला गया' : 'मर्ज हुआ') + '! ' + d + ' दिन, ' + p + ' पेमेंट सिंक हुए।'; }
+      },
+      en: {
+        title: 'Share / Import Milk Calendar',
+        sub: 'Sync milk calendar between family phones via WhatsApp',
+        sendWa: 'Send on WA',
+        copyCode: 'Copy Code',
+        pasteLbl: 'Paste WhatsApp Sync Message to Import',
+        ph: 'Paste message containing DINCHARYA_MILK_SYNC_V1:...',
+        merge: 'Merge Calendar',
+        replace: 'Replace Mine',
+        copied: 'Calendar code copied! Send it on WhatsApp.',
+        waOpen: 'Opening WhatsApp...',
+        emptyErr: 'Please paste a sync message first.',
+        badErr: 'Valid sync code not found — paste the full WhatsApp message.',
+        okMsg: function(d, p, mode) { return (mode === 'replace' ? 'Replaced' : 'Merged') + '! ' + d + ' days, ' + p + ' payments synced.'; }
+      },
+      hinglish: {
+        title: 'Share / Import Milk Calendar',
+        sub: 'WhatsApp se family phones me doodh calendar sync karein',
+        sendWa: 'Send on WA',
+        copyCode: 'Copy Code',
+        pasteLbl: 'Import ke liye WhatsApp sync message paste karein',
+        ph: 'DINCHARYA_MILK_SYNC_V1:... wala message yahan paste karein',
+        merge: 'Merge Calendar',
+        replace: 'Replace Mine',
+        copied: 'Calendar code copy ho gaya! WhatsApp par bhej dein.',
+        waOpen: 'WhatsApp open ho raha hai...',
+        emptyErr: 'Pehle sync message paste karein.',
+        badErr: 'Valid sync code nahi mila — poora WhatsApp message paste karein.',
+        okMsg: function(d, p, mode) { return (mode === 'replace' ? 'Replace' : 'Merge') + ' ho gaya! ' + d + ' days, ' + p + ' payments sync hue.'; }
+      },
+      te: {
+        title: 'పాల క్యాలెండర్ షేర్ / ఇంపోర్ట్',
+        sub: 'WhatsApp ద్వారా కుటుంబ ఫోన్లలో పాల క్యాలెండర్ సింక్ చేయండి',
+        sendWa: 'WhatsApp పంపండి',
+        copyCode: 'కోడ్ కాపీ',
+        pasteLbl: 'ఇంపోర్ట్ చేయడానికి WhatsApp మెసేజ్ పేస్ట్ చేయండి',
+        ph: 'DINCHARYA_MILK_SYNC_V1:... మెసేజ్ ఇక్కడ పేస్ట్ చేయండి',
+        merge: 'కలపండి (Merge)',
+        replace: 'భర్తీ చేయండి (Replace)',
+        copied: 'క్యాలెండర్ కోడ్ కాపీ అయింది! WhatsAppలో పంపండి.',
+        waOpen: 'WhatsApp తెరుచుకుంటోంది...',
+        emptyErr: 'ముందుగా సింక్ మెసేజ్ పేస్ట్ చేయండి.',
+        badErr: 'సరైన సింక్ కోడ్ దొరకలేదు — పూర్తి మెసేజ్ పేస్ట్ చేయండి.',
+        okMsg: function(d, p, mode) { return (mode === 'replace' ? 'భర్తీ' : 'సింక్') + ' అయింది! ' + d + ' రోజులు, ' + p + ' చెల్లింపులు.'; }
+      }
+    };
+
+    function _mwT() {
+      var l = (typeof getRoleLang === 'function') ? getRoleLang('customer') : 'en';
+      return MW_I18N_V84[l] || MW_I18N_V84.en;
+    }
+
+    function renderMilkWaSyncCardV84() {
+      var t = _mwT();
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+      setTxt('mwSyncTitle', t.title);
+      setTxt('mwSyncSub', t.sub);
+      setTxt('mwShareWaLbl', t.sendWa);
+      setTxt('mwCopyCodeLbl', t.copyCode);
+      setTxt('mwPasteLbl', t.pasteLbl);
+      setTxt('mwMergeBtn', t.merge);
+      setTxt('mwReplaceBtn', t.replace);
+      var ta = document.getElementById('milkSyncPasteInput');
+      if (ta) ta.setAttribute('placeholder', t.ph);
+    }
+
+    function buildMilkSyncCodeV84() {
+      var payload = {
+        v: 1,
+        date: (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0, 10)),
+        settings: {
+          defaultQty: Number((state && state.settings && state.settings.defaultQty) || 2),
+          unit: (state && state.settings && state.settings.unit) || 'L',
+          rate: Number((state && state.settings && state.settings.rate) || 65)
+        },
+        entries: (state && state.entries) ? state.entries : {},
+        payments: (state && Array.isArray(state.payments)) ? state.payments : [],
+        addons: (state && Array.isArray(state.addons)) ? state.addons : [],
+        rateHistory: (state && Array.isArray(state.rateHistory)) ? state.rateHistory : [],
+        vacations: (state && Array.isArray(state.vacations)) ? state.vacations : []
+      };
+      return MW_START_TAG_V84 + JSON.stringify(payload) + MW_END_TAG_V84;
+    }
+
+    function parseMilkSyncCodeV84(rawText) {
+      if (!rawText || typeof rawText !== 'string') return null;
+      var i = rawText.indexOf(MW_START_TAG_V84);
+      var j = rawText.indexOf(MW_END_TAG_V84, i + MW_START_TAG_V84.length);
+      if (i === -1 || j === -1) return null;
+      var jsonStr = rawText.slice(i + MW_START_TAG_V84.length, j).trim();
+      var obj = JSON.parse(jsonStr);
+      if (!obj || typeof obj !== 'object' || typeof obj.entries !== 'object') return null;
+      return obj;
+    }
+
+    function shareMilkCalendarWaV84() {
+      var code = buildMilkSyncCodeV84();
+      var days = Object.keys((state && state.entries) || {}).length;
+      var msg = '🥛 Dincharya Milk Calendar Sync (' + days + ' days)\n' + code;
+      var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      try {
+        var win = window.open(url, '_blank', 'noopener');
+        if (!win) window.location.href = url;
+      } catch (e) {
+        try { window.location.href = url; } catch (e2) {}
+      }
+      if (typeof showToast === 'function') showToast(_mwT().waOpen);
+      return url;
+    }
+
+    function copyMilkCalendarCodeV84() {
+      var code = buildMilkSyncCodeV84();
+      var okMsg = _mwT().copied;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(code).then(function() {
+          if (typeof showToast === 'function') showToast(okMsg);
+        }).catch(function() {
+          if (typeof _fallbackCopyTextV74 === 'function') _fallbackCopyTextV74(code, okMsg, _mwT().badErr);
+        });
+      } else if (typeof _fallbackCopyTextV74 === 'function') {
+        _fallbackCopyTextV74(code, okMsg, _mwT().badErr);
+      }
+      return code.length;
+    }
+
+    function _dedupeByKeyV84(list, keyFn) {
+      var seen = {};
+      var out = [];
+      (list || []).forEach(function(item) {
+        var k = keyFn(item);
+        if (!seen[k]) { seen[k] = true; out.push(item); }
+      });
+      return out;
+    }
+
+    function importMilkCalendarV84(mode, rawOverride) {
+      var t = _mwT();
+      var ta = document.getElementById('milkSyncPasteInput');
+      var raw = (typeof rawOverride === 'string') ? rawOverride : (ta ? ta.value : '');
+      if (!raw || !raw.trim()) {
+        if (typeof showToast === 'function') showToast(t.emptyErr);
+        return { ok: false, error: 'empty' };
+      }
+      var data;
+      try {
+        data = parseMilkSyncCodeV84(raw);
+      } catch (e) {
+        data = null;
+      }
+      if (!data) {
+        if (typeof showToast === 'function') showToast(t.badErr);
+        return { ok: false, error: 'invalid' };
+      }
+
+      var entryKeys = Object.keys(data.entries || {});
+      var payList = Array.isArray(data.payments) ? data.payments : [];
+      if (mode === 'replace') {
+        state.entries = Object.assign({}, data.entries);
+        state.payments = payList.slice();
+        if (Array.isArray(data.addons)) state.addons = data.addons.slice();
+        if (Array.isArray(data.rateHistory)) state.rateHistory = data.rateHistory.slice();
+        if (Array.isArray(data.vacations)) state.vacations = data.vacations.slice();
+      } else {
+        // Merge: keep existing local dates/payments and add or update imported ones cleanly
+        state.entries = Object.assign({}, state.entries || {}, data.entries || {});
+        state.payments = _dedupeByKeyV84((state.payments || []).concat(payList), function(p) {
+          return (p.id || '') + '|' + (p.date || '') + '|' + (p.amount || p.amt || '');
+        });
+        if (Array.isArray(data.addons)) {
+          state.addons = _dedupeByKeyV84((state.addons || []).concat(data.addons), function(a) {
+            return (a.id || '') + '|' + (a.date || '') + '|' + (a.name || '') + '|' + (a.amount || a.amt || '');
+          });
+        }
+        if (Array.isArray(data.rateHistory)) {
+          state.rateHistory = _dedupeByKeyV84((state.rateHistory || []).concat(data.rateHistory), function(r) {
+            return (r.date || r.from || '') + '|' + (r.rate || '');
+          });
+        }
+        if (Array.isArray(data.vacations)) {
+          state.vacations = _dedupeByKeyV84((state.vacations || []).concat(data.vacations), function(v) {
+            return (v.start || v.from || '') + '|' + (v.end || v.to || '');
+          });
+        }
+      }
+
+      if (data.settings && mode === 'replace') {
+        if (data.settings.defaultQty) state.settings.defaultQty = Number(data.settings.defaultQty);
+        if (data.settings.rate) state.settings.rate = Number(data.settings.rate);
+        if (data.settings.unit) state.settings.unit = data.settings.unit;
+      }
+
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderAll === 'function') renderAll();
+      if (ta && typeof rawOverride !== 'string') ta.value = '';
+      if (typeof showToast === 'function') showToast(t.okMsg(entryKeys.length, payList.length, mode));
+      return { ok: true, mode: mode, days: entryKeys.length, payments: payList.length };
+    }
+
+    (function initMilkWaSyncV84() {
+      renderMilkWaSyncCardV84();
+      if (typeof setLanguage === 'function' && !setLanguage._v84Wrapped) {
+        var _origLang84 = setLanguage;
+        setLanguage = function() {
+          var r = _origLang84.apply(this, arguments);
+          setTimeout(renderMilkWaSyncCardV84, 25);
+          return r;
+        };
+        setLanguage._v84Wrapped = true;
+      }
+    })();
+
+    /* ===== v85: Monthly Aggregate Expense Dashboard ===== */
+    var _aggSelectedCatV85 = null;
+
+    var AGG_I18N_V85 = {
+      en: {
+        title: 'Monthly Total Expenses',
+        sub: 'Tap any bar to see category share',
+        open: 'Open',
+        catsCount: function(n) { return n + ' active categories'; },
+        shareLine: function(amt, pct) { return '₹' + amt.toLocaleString('en-IN') + ' • ' + pct + '% of total'; },
+        empty: 'No expenses recorded for this month yet.',
+        cats: {
+          milk: 'Milk & Dairy',
+          services: 'Home Services',
+          budget: 'Daily Budget',
+          bills: 'Bills & Gas',
+          fees: 'Kids & Fees'
+        }
+      },
+      hi: {
+        title: 'मासिक कुल खर्च',
+        sub: 'किसी भी बार पर टैप करके हिस्सा देखें',
+        open: 'खोलें',
+        catsCount: function(n) { return n + ' सक्रिय कैटेगरी'; },
+        shareLine: function(amt, pct) { return '₹' + amt.toLocaleString('en-IN') + ' • कुल का ' + pct + '%'; },
+        empty: 'इस महीने अभी कोई खर्च दर्ज नहीं है।',
+        cats: {
+          milk: 'दूध व डेयरी',
+          services: 'घरेलू सर्विसेज़',
+          budget: 'रोज़ाना बजट',
+          bills: 'बिल व गैस',
+          fees: 'बच्चों की फीस'
+        }
+      },
+      hinglish: {
+        title: 'Mahine ka Kul Kharch',
+        sub: 'Kisi bhi bar par tap karke share dekhein',
+        open: 'Kholein',
+        catsCount: function(n) { return n + ' active categories'; },
+        shareLine: function(amt, pct) { return '₹' + amt.toLocaleString('en-IN') + ' • Total ka ' + pct + '%'; },
+        empty: 'Is mahine abhi koi kharch darj nahi hai.',
+        cats: {
+          milk: 'Doodh & Dairy',
+          services: 'Home Services',
+          budget: 'Daily Budget',
+          bills: 'Bills & Gas',
+          fees: 'Kids & Fees'
+        }
+      },
+      te: {
+        title: 'నెలవారీ మొత్తం ఖర్చులు',
+        sub: 'వాటా చూడటానికి ఏ బార్‌నైనా ట్యాప్ చేయండి',
+        open: 'తెరవండి',
+        catsCount: function(n) { return n + ' విభాగాలు'; },
+        shareLine: function(amt, pct) { return '₹' + amt.toLocaleString('en-IN') + ' • మొత్తంలో ' + pct + '%'; },
+        empty: 'ఈ నెల ఇంకా ఖర్చులు నమోదు కాలేదు.',
+        cats: {
+          milk: 'పాలు & డెయిరీ',
+          services: 'ఇంటి సేవలు',
+          budget: 'రోజువారీ బడ్జెట్',
+          bills: 'బిల్లులు & గ్యాస్',
+          fees: 'పిల్లల ఫీజులు'
+        }
+      }
+    };
+
+    function _getAggLangV85() {
+      var l = (typeof currentLang !== 'undefined' && currentLang) ? currentLang :
+              (localStorage.getItem('dincharya_lang_customer') || 'en');
+      if (AGG_I18N_V85[l]) return l;
+      return 'en';
+    }
+
+    function computeMonthlyAggregateV85() {
+      var y = (typeof viewYear === 'number') ? viewYear : new Date().getFullYear();
+      var m = (typeof viewMonth === 'number') ? viewMonth : new Date().getMonth();
+      var ym = y + '-' + String(m + 1).padStart(2, '0');
+
+      var milkAmt = 0;
+      if (typeof getMonthStats === 'function') {
+        var ms = getMonthStats(y, m);
+        milkAmt = Math.round((Number(ms.milkBill || 0) + Number(ms.addonsTotal || 0)));
+      }
+
+      var svcAmt = 0;
+      if (typeof state !== 'undefined' && state && Array.isArray(state.services)) {
+        state.services.forEach(function(svc) {
+          if (typeof calcServiceMetrics === 'function') {
+            var sm = calcServiceMetrics(svc);
+            svcAmt += Math.max(0, Math.round(Number(sm.gross || 0) - Number(sm.deduction || 0)));
+          } else {
+            svcAmt += svc.type === 'visit'
+              ? Math.round(Number(svc.rate || 0) * Number(svc.visits || 0))
+              : Math.round(Number(svc.rate || 0));
+          }
+        });
+      }
+
+      var budgetAmt = 0;
+      var billsAmt = 0;
+      var feesAmt = 0;
+      if (typeof state !== 'undefined' && state && state.family) {
+        var fam = state.family;
+        if (Array.isArray(fam.expenses)) {
+          fam.expenses.forEach(function(x) {
+            if ((x.date || '').startsWith(ym)) budgetAmt += Number(x.amt || 0);
+          });
+        }
+        var curYM = (typeof _famCurYM === 'function') ? _famCurYM() : ym;
+        if (ym === curYM && Number(fam.fixedDaily || 0) > 0) {
+          var td = (typeof _famToday === 'function') ? _famToday() : '';
+          var dayNum = Math.max(1, parseInt((td || '').slice(8, 10), 10) || 1);
+          budgetAmt += Number(fam.fixedDaily || 0) * dayNum;
+        }
+        if (Array.isArray(fam.bills)) {
+          fam.bills.forEach(function(b) {
+            if ((b.date || '').startsWith(ym)) billsAmt += Number(b.amt || 0);
+          });
+        }
+        if (Array.isArray(fam.fees)) {
+          fam.fees.forEach(function(f) {
+            if ((f.date || '').startsWith(ym)) feesAmt += Number(f.amt || 0);
+          });
+        }
+      }
+
+      budgetAmt = Math.round(budgetAmt);
+      billsAmt = Math.round(billsAmt);
+      feesAmt = Math.round(feesAmt);
+
+      var cats = [
+        { id: 'milk', amt: milkAmt, color: '#0d9488' },
+        { id: 'services', amt: svcAmt, color: '#6366f1' },
+        { id: 'budget', amt: budgetAmt, color: '#f59e0b' },
+        { id: 'bills', amt: billsAmt, color: '#ef4444' },
+        { id: 'fees', amt: feesAmt, color: '#10b981' }
+      ];
+      var grandTotal = cats.reduce(function(s, c) { return s + c.amt; }, 0);
+      cats.forEach(function(c) {
+        c.pct = grandTotal > 0 ? Math.round((c.amt / grandTotal) * 1000) / 10 : 0;
+      });
+
+      return { y: y, m: m, ym: ym, grandTotal: grandTotal, cats: cats };
+    }
+
+    function jumpAggCatV85(catId) {
+      if (catId === 'milk') {
+        if (typeof switchTab === 'function') switchTab('ledger');
+      } else if (catId === 'services') {
+        if (typeof switchTab === 'function') switchTab('services');
+      } else if (catId === 'budget' || catId === 'bills') {
+        if (typeof switchTab === 'function') switchTab('family');
+        if (typeof setFamilySubTab === 'function') setTimeout(function() { setFamilySubTab('budget'); }, 30);
+      } else if (catId === 'fees') {
+        if (typeof switchTab === 'function') switchTab('family');
+        if (typeof setFamilySubTab === 'function') setTimeout(function() { setFamilySubTab('kids'); }, 30);
+      }
+    }
+
+    function selectAggCatV85(catId) {
+      if (_aggSelectedCatV85 === catId) {
+        _aggSelectedCatV85 = null;
+      } else {
+        _aggSelectedCatV85 = catId;
+      }
+      renderMonthlyAggDashV85();
+    }
+
+    function renderMonthlyAggDashV85() {
+      var card = document.getElementById('monthlyAggDashCard');
+      if (!card) return;
+      var l = _getAggLangV85();
+      var t = AGG_I18N_V85[l] || AGG_I18N_V85.en;
+      var data = computeMonthlyAggregateV85();
+
+      var titleEl = document.getElementById('aggDashTitle');
+      var subEl = document.getElementById('aggDashSub');
+      var badgeEl = document.getElementById('aggMonthBadge');
+      var totalEl = document.getElementById('aggGrandTotal');
+      var hintEl = document.getElementById('aggActiveHint');
+      var barEl = document.getElementById('aggStackedBar');
+      var chipsEl = document.getElementById('aggChipsWrap');
+      var detailBox = document.getElementById('aggDetailBox');
+
+      if (titleEl) titleEl.textContent = t.title;
+      if (subEl) subEl.textContent = t.sub;
+      if (badgeEl) {
+        var mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        badgeEl.textContent = (mNames[data.m] || '') + ' ' + data.y;
+      }
+      if (totalEl) totalEl.textContent = '₹' + data.grandTotal.toLocaleString('en-IN');
+
+      var activeCats = data.cats.filter(function(c) { return c.amt > 0; });
+      if (hintEl) hintEl.textContent = activeCats.length > 0 ? t.catsCount(activeCats.length) : t.empty;
+
+      if (barEl) {
+        barEl.innerHTML = '';
+        if (data.grandTotal > 0) {
+          activeCats.forEach(function(c) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'agg-bar-seg' + (_aggSelectedCatV85 && _aggSelectedCatV85 !== c.id ? ' agg-dim' : '');
+            btn.style.width = Math.max(c.pct, 2) + '%';
+            btn.style.backgroundColor = c.color;
+            btn.setAttribute('data-agg-cat', c.id);
+            btn.setAttribute('aria-label', t.cats[c.id] + ' ' + c.pct + '%');
+            btn.title = t.cats[c.id] + ': ₹' + c.amt.toLocaleString('en-IN') + ' (' + c.pct + '%)';
+            btn.onclick = function() { selectAggCatV85(c.id); };
+            barEl.appendChild(btn);
+          });
+        }
+      }
+
+      if (chipsEl) {
+        chipsEl.innerHTML = '';
+        activeCats.forEach(function(c) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'agg-chip px-2 py-1 rounded-lg border border-slate-200 bg-white text-[10.5px] font-bold text-slate-700 flex items-center gap-1.5' +
+                           (_aggSelectedCatV85 === c.id ? ' agg-active' : '');
+          chip.setAttribute('data-agg-chip', c.id);
+          chip.innerHTML = '<span style="background:' + c.color + '" class="w-2 h-2 rounded-full shrink-0"></span>' +
+                           '<span>' + t.cats[c.id] + '</span>' +
+                           '<span class="opacity-70">' + c.pct + '%</span>';
+          chip.onclick = function() { selectAggCatV85(c.id); };
+          chipsEl.appendChild(chip);
+        });
+      }
+
+      if (detailBox) {
+        var sel = _aggSelectedCatV85 ? data.cats.find(function(c) { return c.id === _aggSelectedCatV85; }) : null;
+        if (sel && sel.amt > 0) {
+          detailBox.classList.remove('hidden');
+          document.getElementById('aggDetailDot').style.backgroundColor = sel.color;
+          document.getElementById('aggDetailName').textContent = t.cats[sel.id];
+          document.getElementById('aggDetailMeta').textContent = t.shareLine(sel.amt, sel.pct);
+          var jb = document.getElementById('aggDetailJumpBtn');
+          if (jb) {
+            jb.textContent = t.open;
+            jb.onclick = function() { jumpAggCatV85(sel.id); };
+          }
+        } else {
+          detailBox.classList.add('hidden');
+        }
+      }
+    }
+
+    (function initMonthlyAggDashV85() {
+      renderMonthlyAggDashV85();
+      if (typeof renderAll === 'function' && !renderAll._v85Wrapped) {
+        var _origRA85 = renderAll;
+        renderAll = function() {
+          var r = _origRA85.apply(this, arguments);
+          renderMonthlyAggDashV85();
+          return r;
+        };
+        renderAll._v85Wrapped = true;
+      }
+      if (typeof setLanguage === 'function' && !setLanguage._v85Wrapped) {
+        var _origLang85 = setLanguage;
+        setLanguage = function() {
+          var r = _origLang85.apply(this, arguments);
+          setTimeout(renderMonthlyAggDashV85, 30);
+          return r;
+        };
+        setLanguage._v85Wrapped = true;
       }
     })();
   </script>
