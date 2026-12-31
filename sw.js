@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dincharya-pwa-v66';
+const CACHE_NAME = 'dincharya-pwa-v69';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -742,6 +742,20 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
         </button>
 
+        <!-- v67: Family Daily-Life Hub Shortcut Card -->
+        <button id="goFamilyShortcut" class="w-full bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-teal-400 active:scale-[0.99] transition flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="homeFamilyTitle" class="text-xs font-bold text-slate-900 truncate">Family Hub: Budget, Parents & Kids</p>
+              <p id="homeFamilySub" class="text-[11px] text-slate-500 truncate">Pocket budget, medicines, fees & home checklist</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
+
         <!-- Recent 5 Days Milk Log -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
@@ -1335,11 +1349,38 @@
         </div>
 
 
+        <!-- v67: Family Hub Module Switches (keep app simple!) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2"><h2 id="famModTitle" class="text-sm font-bold text-slate-900">Family Hub Modules</h2><button type="button" data-settings-info="famModules" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
+            <p id="famModSub" class="text-[11px] text-slate-500">Show only the sections your family needs</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+              <span id="famModBudgetLbl" class="font-semibold text-slate-700 truncate">💰 Budget</span>
+              <input type="checkbox" id="famModBudget" class="w-4 h-4 accent-teal-600 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+              <span id="famModParentsLbl" class="font-semibold text-slate-700 truncate">❤️ Parents</span>
+              <input type="checkbox" id="famModParents" class="w-4 h-4 accent-teal-600 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+              <span id="famModKidsLbl" class="font-semibold text-slate-700 truncate">🎒 Kids</span>
+              <input type="checkbox" id="famModKids" class="w-4 h-4 accent-teal-600 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+              <span id="famModHomeLbl" class="font-semibold text-slate-700 truncate">🛒 Home</span>
+              <input type="checkbox" id="famModHome" class="w-4 h-4 accent-teal-600 shrink-0" />
+            </label>
+          </div>
+          <button type="button" id="openFamilyFromSettingsBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2 rounded-xl transition">Open Family Hub →</button>
+        </div>
+
         <!-- v66: Upcoming Features (Android / iOS App) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <h2 id="custUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2>
+              <div class="flex items-center gap-1.5"><h2 id="custUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2><button type="button" data-settings-info="upcoming" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
               <p id="custUpcomingSub" class="text-[11px] text-slate-500">Planned for the native Android & iOS app</p>
             </div>
             <span id="custUpcomingBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-bold uppercase tracking-wide">Soon</span>
@@ -1537,6 +1578,193 @@
         </div>
       </section>
       <!-- DEDICATED PAGE: HOUSEHOLD SERVICES & STAFF -->
+      <!-- v67: COMPLETE FAMILY DAILY-LIFE HUB (Budget + Parents + Kids + Home) -->
+      <section id="tab-family" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button type="button" id="famBackBtn" class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <div class="min-w-0 flex-1">
+            <h2 id="famPageTitle" class="text-sm font-bold text-slate-900 truncate">Family Daily-Life Hub</h2>
+            <p id="famPageSub" class="text-[11px] text-slate-500 truncate">Budget, Bills, Parents, Kids & Home in one place</p>
+          </div>
+        </div>
+
+        <div id="famSubTabs" class="bg-slate-100 p-1 rounded-xl grid grid-cols-4 gap-1">
+          <button type="button" data-fam-tab="budget" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition truncate">💰 Budget</button>
+          <button type="button" data-fam-tab="parents" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">❤️ Parents</button>
+          <button type="button" data-fam-tab="kids" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">🎒 Kids</button>
+          <button type="button" data-fam-tab="home" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">🛒 Home</button>
+        </div>
+
+        <!-- SUB-TAB 1: PERSONAL MONTHLY BUDGET & RECURRING BILLS -->
+        <div id="famView-budget" class="space-y-3">
+          <div id="famBudgetCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5"><p id="fbHeading" class="text-xs font-bold text-slate-900">Personal Monthly Budget</p><button type="button" data-settings-info="famBudget" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
+                <p id="fbSub" class="text-[10.5px] text-slate-500">Eating out, chai, travel & pocket spend</p>
+              </div>
+              <span id="fbAlertBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">80% Used</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                <p data-fam-i="kBudget" class="text-[10px] text-slate-500 font-semibold">Budget</p>
+                <p id="fbLimitVal" class="text-sm font-extrabold text-slate-900">₹5,000</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                <p data-fam-i="kSpent" class="text-[10px] text-slate-500 font-semibold">Spent</p>
+                <p id="fbSpentVal" class="text-sm font-extrabold text-rose-600">₹0</p>
+              </div>
+              <div class="bg-teal-50 border border-teal-200 rounded-xl p-2">
+                <p data-fam-i="kLeft" class="text-[10px] text-teal-700 font-semibold">Left</p>
+                <p id="fbLeftVal" class="text-sm font-extrabold text-teal-700">₹5,000</p>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="fbProgressBar" class="h-full bg-teal-600 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="fbSafeLimitText" class="text-[11px] font-semibold text-teal-700">Safe daily limit: ₹0 / day</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-1">Monthly Limit (₹)</label>
+                <input type="number" id="fbLimitInput" min="0" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-1">Fixed Daily Auto (₹/day)</label>
+                <input type="number" id="fbFixedInput" min="0" placeholder="0 = off" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
+              </div>
+            </div>
+            <label class="flex items-center justify-between gap-2 text-[11px] text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+              <span>Auto-carry leftover to next month</span>
+              <input type="checkbox" id="fbCarryToggle" class="w-4 h-4 accent-teal-600" />
+            </label>
+
+            <div class="space-y-1.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">1-Tap Quick Add</p>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-fb-quick="20|Chai" class="py-1.5 px-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[10.5px] font-bold">☕ ₹20</button>
+                <button type="button" data-fb-quick="50|Snack" class="py-1.5 px-1 rounded-xl bg-orange-50 border border-orange-200 text-orange-900 text-[10.5px] font-bold">🍔 ₹50</button>
+                <button type="button" data-fb-quick="40|Auto" class="py-1.5 px-1 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-[10.5px] font-bold">🚕 ₹40</button>
+                <button type="button" data-fb-quick="150|Food" class="py-1.5 px-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-[10.5px] font-bold">🍽️ ₹150</button>
+              </div>
+            </div>
+
+            <div class="flex gap-1.5">
+              <input type="number" id="fbExpAmt" min="1" placeholder="₹ Amount" class="w-24 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
+              <input type="text" id="fbExpNote" placeholder="e.g. Chai / Movie / Dinner" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <button type="button" id="fbExpAddBtn" class="h-9 px-3 rounded-xl bg-teal-600 text-white text-xs font-bold shrink-0">+ Add</button>
+            </div>
+
+            <div id="fbExpList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 data-fam-i="billsH" class="text-xs font-bold text-slate-900">Bills & Gas Cylinder Tracker</h3>
+            <div class="flex gap-1.5">
+              <input type="text" id="fBillName" placeholder="Electricity / Wi-Fi / Gas" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <input type="number" id="fBillAmt" placeholder="₹" class="w-20 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs font-bold" />
+              <input type="date" id="fBillDate" class="w-32 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-[11px]" />
+            </div>
+            <button type="button" id="fBillAddBtn" class="w-full h-9 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Bill / Gas Refill</button>
+            <div id="fBillList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: PARENTS & HEALTH CARE HUB -->
+        <div id="famView-parents" class="hidden space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2"><h3 data-fam-i="medsH" class="text-xs font-bold text-slate-900">Parents Daily Medicines & Refill Alert</h3><button type="button" data-settings-info="famParents" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
+              <p class="text-[10.5px] text-slate-500">1-tap daily check-in; warns when ≤ 5 days left</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" id="fpMedName" placeholder="Medicine (e.g. BP Tablet)" class="h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <select id="fpMedSlot" class="h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs font-semibold">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Night">Night</option>
+                <option value="Morning & Night">Morning & Night</option>
+              </select>
+              <input type="number" id="fpMedDays" min="1" placeholder="Days left (e.g. 30)" class="h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
+              <button type="button" id="fpMedAddBtn" class="h-9 rounded-xl bg-teal-600 text-white text-xs font-bold">+ Add Medicine</button>
+            </div>
+            <div id="fpMedList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 data-fam-i="docH" class="text-xs font-bold text-slate-900">Doctor Visits & Checkups</h3>
+            <div class="flex gap-1.5">
+              <input type="text" id="fpDocName" placeholder="Dr. Sharma / Eye Checkup" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <input type="date" id="fpDocDate" class="w-32 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-[11px]" />
+              <button type="button" id="fpDocAddBtn" class="h-9 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
+            </div>
+            <div id="fpDocList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: KIDS & SCHOOL HUB -->
+        <div id="famView-kids" class="hidden space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2"><h3 data-fam-i="feeH" class="text-xs font-bold text-slate-900">School, Tuition & Van Fees</h3><button type="button" data-settings-info="famKids" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
+              <p class="text-[10.5px] text-slate-500">Track due dates & mark Paid/Pending</p>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="text" id="fkFeeName" placeholder="School / Tuition / Van" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <input type="number" id="fkFeeAmt" placeholder="₹" class="w-20 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs font-bold" />
+              <input type="date" id="fkFeeDate" class="w-32 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-[11px]" />
+            </div>
+            <button type="button" id="fkFeeAddBtn" class="w-full h-9 rounded-xl bg-teal-600 text-white text-xs font-bold">+ Add Fee Reminder</button>
+            <div id="fkFeeList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div>
+              <h3 data-fam-i="sizeH" class="text-xs font-bold text-slate-900">Books, Uniforms & Clothing Sizes</h3>
+              <p class="text-[10.5px] text-slate-500">Never forget sizes for kids or parents while shopping</p>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="text" id="fkSizePerson" placeholder="Name (e.g. Aarav / Mom)" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <input type="text" id="fkSizeVal" placeholder="Shirt L, Shoe 6..." class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <button type="button" id="fkSizeAddBtn" class="h-9 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Save</button>
+            </div>
+            <div id="fkSizeList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: HOME RATION & VEHICLE / APPLIANCE MAINTENANCE -->
+        <div id="famView-home" class="hidden space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5"><h3 data-fam-i="shopH" class="text-xs font-bold text-slate-900">Reusable Ration & Shopping List</h3><button type="button" data-settings-info="famHome" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
+                <p class="text-[10.5px] text-slate-500">Check off items & share pending list on WhatsApp</p>
+              </div>
+              <button type="button" id="fhShareListBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[10.5px] font-bold shrink-0">Share WA</button>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="text" id="fhItemInput" placeholder="e.g. Atta 10kg, Dal, Oil, Soap" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <button type="button" id="fhItemAddBtn" class="h-9 px-3 rounded-xl bg-teal-600 text-white text-xs font-bold shrink-0">+ Add</button>
+            </div>
+            <div id="fhItemList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 data-fam-i="maintH" class="text-xs font-bold text-slate-900">Vehicle, Warranty & AMC Dates</h3>
+            <div class="flex gap-1.5">
+              <input type="text" id="fhMaintName" placeholder="Car Insurance / RO Filter / AC" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              <input type="date" id="fhMaintDate" class="w-32 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-[11px]" />
+              <button type="button" id="fhMaintAddBtn" class="h-9 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
+            </div>
+            <div id="fhMaintList" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="tab-services" class="hidden space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -2047,7 +2275,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <h2 id="vendUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2>
+                <div class="flex items-center gap-1.5"><h2 id="vendUpcomingTitle" class="text-sm font-bold text-slate-900">Upcoming Features</h2><button type="button" data-settings-info="upcoming" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
                 <p id="vendUpcomingSub" class="text-[11px] text-slate-500">Planned for the native Android & iOS app</p>
               </div>
               <span id="vendUpcomingBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-bold uppercase tracking-wide">Soon</span>
@@ -2930,6 +3158,10 @@
               <i data-lucide="briefcase-business" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwServices">Services & Staff (Maid, Car Wash)</span>
             </button>
+            <button data-drawer-action="family" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="wallet" class="w-4 h-4 text-teal-600 shrink-0"></i>
+              <span id="drwFamily">Family Hub (Budget, Parents & Kids)</span>
+            </button>
             <button data-drawer-action="vendor" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="truck" class="w-4 h-4 text-sky-600 shrink-0"></i>
               <span id="drwVendor" class="flex-1 truncate">Switch to Vendor Mode</span>
@@ -3157,7 +3389,7 @@
             icon: 'users',
             title: '3. Services & Staff डायरेक्टरी',
             points: [
-              '<strong>☰ Menu → Services & Staff</strong> में बाई, ड्राइवर, धोबी, कार वॉश आदि जोड़ें।',
+              '<strong>☰ Menu → Services & Staff</strong> और <strong>Family Hub</strong> (बजट, बिल/गैस, माता-पिता की दवाई, बच्चों की फीस/साइज़, राशन और ON/OFF स्विच) यूज़ करें।',
               'छुट्टी/हाज़िरी, मासिक सैलरी, एडवांस और पेंडिंग पेमेंट एक ही जगह ट्रैक करें।'
             ]
           },
@@ -3345,7 +3577,7 @@
             icon: 'users',
             title: '3. Services & Staff Directory',
             points: [
-              'Go to <strong>☰ Menu → Services & Staff</strong> to track maid, driver, car wash, and more.',
+              'Use <strong>☰ Menu → Services & Staff</strong> and <strong>Family Hub</strong> (Personal Budget, Bills/Gas, Parents Medicines, Kids Fees & Sizes, Home Ration, with Settings ON/OFF switches).',
               'Log attendance/leaves, monthly salary, advances, and pending balances easily.'
             ]
           },
@@ -3533,7 +3765,7 @@
             icon: 'users',
             title: '3. Services & Staff Directory',
             points: [
-              '<strong>☰ Menu → Services & Staff</strong> me maid, driver, car wash wagairah add karein.',
+              '<strong>☰ Menu → Services & Staff</strong> aur <strong>Family Hub</strong> (Budget, Bills/Gas, Parents Dawai, Kids Fees/Sizes, Ration & ON/OFF switches) use karein.',
               'Chhutti/attendance, monthly salary, advance aur balance ek jagah track karein.'
             ]
           },
@@ -3721,7 +3953,7 @@
             icon: 'users',
             title: '3. Services & Staff డైరెక్టరీ',
             points: [
-              '<strong>☰ Menu → Services & Staff</strong> లో పనిమనిషి, డ్రైవర్, కార్ వాష్ వంటి వాటిని జోడించండి.',
+              '<strong>☰ Menu → Services & Staff</strong> మరియు <strong>Family Hub</strong> (బడ్జెట్, బిల్లులు/గ్యాస్, పేరెంట్స్ మందులు, పిల్లల ఫీజులు/సైజులు, రేషన్ & ON/OFF స్విచ్‌లు) వాడండి.',
               'హాజరు, జీతం, అడ్వాన్స్ మరియు బాకీ ఒకే చోట ట్రాక్ చేయండి.'
             ]
           },
@@ -4216,6 +4448,7 @@
       setTxt('veAddBtn', d.veAddBtn);
       setTxt('vpBtnLbl', d.vpLbl);
       if (typeof renderUpcomingFeaturesV66 === 'function') renderUpcomingFeaturesV66(lang);
+      if (typeof renderFamilyHomeCard === 'function') renderFamilyHomeCard();
     }
 
     var LANG_ORDER = ['hi', 'en', 'hinglish', 'te'];
@@ -4368,6 +4601,24 @@
       const text = (raw || '').trim();
       if (!text) return;
       const lower = text.toLowerCase();
+      // v68: Smart Command -> Personal Budget auto-log (e.g. "chai 30", "dinner 150", "auto 40", "kharcha 200")
+      if (typeof ensureFamilyState === 'function' && /\b(chai|tea|coffee|snack|snacks|food|dinner|lunch|breakfast|auto|cab|bus|metro|petrol|fuel|movie|outing|spent|spend|kharcha|budget)\b|चाय|कॉफी|खाना|नाश्ता|ऑटो|पेट्रोल|खर्च|खर्चा/.test(lower)) {
+        const mAmt = text.match(/(\d+(?:\.\d+)?)/);
+        if (mAmt) {
+          const amt = Math.round(Number(mAmt[1]));
+          if (amt > 0) {
+            ensureFamilyState();
+            const note = text.replace(/₹/g, '').trim();
+            state.family.expenses.push({ id: 'fe' + Date.now(), amt, note, date: _famToday() });
+            saveState();
+            if (typeof renderFamilyHomeCard === 'function') renderFamilyHomeCard();
+            if (typeof renderFamilyHub === 'function') renderFamilyHub();
+            const leftAfter = Number(state.family.budgetLimit || 0) - _famMonthSpent();
+            showToast(`-₹${amt} (${note}) • Budget left: ₹${leftAfter.toLocaleString('en-IN')}`);
+            return;
+          }
+        }
+      }
       if (/पार्टनर|मैसेज|message|partner|bhej|भेजो|పార్ట్నర్|మెసేజ్|పంపు/.test(lower)) {
         switchTab('partner');
         composePartnerMessage();
@@ -4964,8 +5215,8 @@
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
-    const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup','services','manual','vendor','vendorCustomers','vendorBills','vendorSettings'];
-    const SUBPAGE_PARENT = { stock: 'home', services: 'home', vendor: 'home', vendorCustomers: 'home', vendorBills: 'home', vendorSettings: 'home', vacation: 'ledger', rates: 'settings', backup: 'settings', manual: 'settings' };
+    const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup','services','family','manual','vendor','vendorCustomers','vendorBills','vendorSettings'];
+    const SUBPAGE_PARENT = { stock: 'home', services: 'home', family: 'home', vendor: 'home', vendorCustomers: 'home', vendorBills: 'home', vendorSettings: 'home', vacation: 'ledger', rates: 'settings', backup: 'settings', manual: 'settings' };
 
     function switchTab(t) {
       currentTab = t;
@@ -4985,6 +5236,7 @@
       if (t === 'partner') composePartnerMessage();
       if (t === 'stock') renderStockReorder();
       if (t === 'services') renderServicesPage();
+      if (t === 'family' && typeof renderFamilyHub === 'function') renderFamilyHub();
       if (t === 'manual') renderManualPage();
       if (t === 'vendor' && typeof renderVendorPage === 'function') renderVendorPage();
       if (t === 'vendorCustomers' && typeof renderVendorCustomersPage === 'function') renderVendorCustomersPage();
@@ -5512,6 +5764,7 @@
         else if (act === 'stock') { switchTab('stock'); }
         else if (act === 'checkin') { switchTab('home'); showNotificationBanner(); }
         else if (act === 'services') { switchTab('services'); }
+          else if (act === 'family') { switchTab('family'); }
         else if (act === 'vendor') { if (typeof selectAppRole === 'function') selectAppRole('vendor', false); else switchTab('vendor'); }
         else if (act === 'notes') { switchTab('notes'); }
         else if (act === 'pdfvault') { switchTab('notes'); setTimeout(() => document.getElementById('pdfVaultCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }
@@ -7712,6 +7965,12 @@
         checkin: { t: 'चेक-इन, Daily Prompt और DND', b: 'तय समय पर ऐप एक बार पूछेगी कि "क्या आज दूध में कोई बदलाव करना है?"। Do Not Disturb (DND — जैसे रात 22:00 से सुबह 06:00) के दौरान कोई अलर्ट नहीं आएगा।' },
         contacts: { t: 'Dynamic Contacts', b: 'Partner, दूधवाला, Family या किसी भी कस्टम रोल के कितने भी कॉन्टैक्ट्स जोड़ें, एडिट करें या डिलीट करें। यही कॉन्टैक्ट्स Partner मैसेज और Bill WhatsApp में इस्तेमाल होते हैं।' },
         more: { t: 'Additional Tools & Manual', b: 'यहाँ से पूरा Step-by-Step App Manual, Mid-Month Rate Revision, Vacation Auto-Pause और Backup/Restore पेज एक टैप में खुलते हैं।' },
+        famModules: { t: 'Family Hub मॉड्यूल (ON/OFF)', b: 'यहाँ से आप चुन सकते हैं कि Family Hub में कौन-से सेक्शन दिखें — Budget, Parents, Kids या Home। ऐप हमेशा हल्का और साफ़ रहता है।' },
+        famBudget: { t: 'पर्सनल मासिक बजट', b: 'अपना महीने का खर्च (जैसे ₹5,000) सेट करें। Daily Safe Limit, 80% वार्निंग, 1-Tap Quick Chips और Smart Command (जैसे "chai 30") से तुरंत हिसाब कटता है। कुछ नहीं डालने पर पूरा बजट बचा रहता है।' },
+        famParents: { t: 'माता-पिता की दवाई और डॉक्टर', b: 'सुबह/दोपहर/रात की दवाई 1 टैप में Given ✓ मार्क करें। ≤ 5 दिन बाकी होने पर अपने-आप Refill Soon अलर्ट दिखता है। नीचे डॉक्टर विज़िट डेट भी सेव रहती है।' },
+        famKids: { t: 'बच्चों की फीस और साइज़', b: 'स्कूल, ट्यूशन और वैन फीस की तारीख व Paid/Pending स्टेटस ट्रैक करें। नीचे किताबें, यूनिफ़ॉर्म और कपड़ों की साइज़ सेव करें ताकि शॉपिंग में याद रहे।' },
+        famHome: { t: 'राशन और गाड़ी/वारंटी', b: 'रीयूज़ेबल राशन लिस्ट पर चेक लगाएँ और 1 क्लिक में Share WA से WhatsApp पर भेजें। नीचे बाइक/कार इंश्योरेंस, RO, AC AMC डेट्स भी ट्रैक होती हैं।' },
+        upcoming: { t: 'आने वाले नए फीचर्स', b: 'ये फीचर्स तब जुड़ेंगे जब हम नेटिव Android और iOS ऐप बनाएँगे — जैसे Voice Commands, बंद ऐप में अलार्म, Cloud Sync, OTP लॉगिन और AI बिल स्कैनिंग।' },
         exitTitle: 'ऐप बंद करें?', exitSub: 'क्या आप वाकई इस ऐप से बाहर निकलना चाहते हैं?', stay: 'यहीं रहें', leave: 'बाहर निकलें', ok: 'ठीक है'
       },
       en: {
@@ -7722,6 +7981,12 @@
         checkin: { t: 'Check-In, Daily Prompt & DND', b: 'Pick a time for the once-a-day "Any change today?" prompt. During Do Not Disturb (e.g. 22:00–06:00), zero alerts or notifications are shown.' },
         contacts: { t: 'Dynamic Contacts', b: 'Add, edit, or delete multiple contacts (Partner, Milkman, Family, or any custom role). Used across Partner Quick Message and Bill sharing.' },
         more: { t: 'Additional Tools & Manual', b: 'Quickly open the full searchable App Manual, Mid-Month Rate Revision, Vacation Auto-Pause, and Backup/Restore pages.' },
+        famModules: { t: 'Family Hub Modules (ON/OFF)', b: 'Turn individual sections on or off — Budget, Parents, Kids, or Home — so your app only shows what your family actually uses.' },
+        famBudget: { t: 'Personal Monthly Budget', b: 'Set a monthly pocket limit (e.g. ₹5,000). Tracks Spent, Left, Safe Daily Limit, 80% warning, 1-Tap Quick Chips, and Smart Command entries like "chai 30". Nothing is deducted unless you log it (or set a Fixed Daily amount).' },
+        famParents: { t: 'Parents Medicines & Doctors', b: 'Mark Morning/Afternoon/Night medicines Given ✓ in 1 tap. Shows a Refill Soon warning when ≤ 5 days remain, plus upcoming doctor visits.' },
+        famKids: { t: 'Kids Fees & Sizes', b: 'Track School, Tuition & Van fee due dates with Paid/Pending toggles, and save book, uniform, and clothing sizes for quick shopping.' },
+        famHome: { t: 'Home Ration & Maintenance', b: 'Maintain a reusable shopping/ration checklist and share pending items via WhatsApp. Track vehicle insurance, PUC, RO & AC AMC dates.' },
+        upcoming: { t: 'Upcoming Features (Android / iOS)', b: 'Planned for the native Android & iOS app: Voice Commands, exact closed-app alarms, live Cloud Sync, OTP login, GPS route map, and AI bill OCR.' },
         exitTitle: 'Exit App?', exitSub: 'Are you sure you want to leave Dincharya Assistant?', stay: 'Stay', leave: 'Exit', ok: 'Got it'
       },
       hinglish: {
@@ -7732,6 +7997,12 @@
         checkin: { t: 'Check-In, Daily Prompt & DND', b: 'Set kiye time pe app roz ek baar puchti hai: "Kya aaj doodh mein badlav karna hai?". DND hours (e.g. 22:00–06:00) mein koi alert nahi aata.' },
         contacts: { t: 'Dynamic Contacts', b: 'Partner, Doodhwala, Family ya custom role ke multiple contacts add/edit/delete karein. Yahi contacts Partner message aur Bill share mein kaam aate hain.' },
         more: { t: 'Additional Tools & Manual', b: 'Full Step-by-Step App Manual, Mid-Month Rate Revision, Vacation Auto-Pause aur Backup/Restore pages yahan se khulte hain.' },
+        famModules: { t: 'Family Hub Modules (ON/OFF)', b: 'Sirf wahi sections ON rakhein jo aapke ghar ko chahiye — Budget, Parents, Kids ya Home. Isse app bilkul clean rehta hai.' },
+        famBudget: { t: 'Personal Monthly Budget', b: 'Apni monthly limit (jaise ₹5,000) set karein. Safe Daily Limit, 80% warning, Quick Chips aur Smart Command ("chai 30") se turant deduct hota hai. Kuch na dalne par pura budget bacha rehta hai.' },
+        famParents: { t: 'Parents Dawai & Doctor', b: 'Subah/dopahar/raat ki dawai 1 tap me Given ✓ mark karein. ≤ 5 din bache ho to Refill Soon alert milta hai. Neeche Doctor Visits save karein.' },
+        famKids: { t: 'Kids Fees & Sizes', b: 'School, Tuition aur Van fees ke due dates Paid/Pending mark karein. Neeche books, uniform aur kapdo ki size save rakhein.' },
+        famHome: { t: 'Home Ration & Maintenance', b: 'Reusable ration list check karein aur 1 click me Share WA bhejein. Neeche gaadi insurance, RO/AC AMC dates track karein.' },
+        upcoming: { t: 'Upcoming Features (Android / iOS)', b: 'Ye features native Android/iOS app me aayenge — Voice Commands, exact closed-app alarms, live Cloud Sync, OTP login aur AI bill OCR.' },
         exitTitle: 'App Band Karein?', exitSub: 'Kya aap waakai app se bahar nikalna chahte hain?', stay: 'Yahi Rahein', leave: 'Exit Karein', ok: 'Theek hai'
       },
       te: {
@@ -7742,6 +8013,12 @@
         checkin: { t: 'చెక్-ఇన్, Prompt & DND', b: 'రోజుకు ఒకసారి మార్పు అడిగే సమయం మరియు అలర్ట్స్ రాకూడని DND సమయం సెట్ చేయండి.' },
         contacts: { t: 'డైనమిక్ కాంటాక్ట్స్', b: 'పార్ట్‌నర్, పాలవారు లేదా కస్టమ్ రోల్స్‌ను జోడించండి, ఎడిట్ చేయండి లేదా డిలీట్ చేయండి.' },
         more: { t: 'Additional Tools & Manual', b: 'App Manual, Rate Revision, Vacation Pause మరియు Backup పేజీలకు త్వరగా వెళ్ళండి.' },
+        famModules: { t: 'Family Hub మాడ్యూల్స్ (ON/OFF)', b: 'Budget, Parents, Kids లేదా Home — మీ కుటుంబానికి అవసరమైనవి మాత్రమే ఆన్ ఉంచండి.' },
+        famBudget: { t: 'వ్యక్తిగత నెలవారీ బడ్జెట్', b: 'నెలవారీ లిమిట్ (ఉదా. ₹5,000) సెట్ చేయండి. Safe Daily Limit, 80% అలర్ట్, Quick Chips మరియు Smart Command ("chai 30") తో వెంటనే నమోదవుతుంది.' },
+        famParents: { t: 'తల్లిదండ్రుల మందులు & డాక్టర్లు', b: '1 ట్యాప్‌లో మందును Given ✓ మార్క్ చేయండి. ≤ 5 రోజులు మిగిలితే Refill Soon అలర్ట్ చూపుతుంది.' },
+        famKids: { t: 'పిల్లల ఫీజులు & సైజులు', b: 'స్కూల్/ట్యూషన్ ఫీజుల గడువు తేదీలు మరియు యూనిఫాం/బట్టల సైజులను ఒకే చోట సేవ్ చేయండి.' },
+        famHome: { t: 'రేషన్ & నిర్వహణ', b: 'రేషన్ జాబితాను చెక్ చేసి WhatsApp లో షేర్ చేయండి. వాహన/వారంటీ తేదీలను ట్రాక్ చేయండి.' },
+        upcoming: { t: 'రాబోయే ఫీచర్లు (Android / iOS)', b: 'Android/iOS యాప్‌లో Voice Commands, క్లోజ్డ్-యాప్ అలారాలు, Cloud Sync, OTP లాగిన్ & AI బిల్ స్కానింగ్ వస్తాయి.' },
         exitTitle: 'యాప్ మూసివేయాలా?', exitSub: 'మీరు నిజంగా బయటకు వెళ్లాలనుకుంటున్నారా?', stay: 'ఇక్కడే ఉండండి', leave: 'బయటకు వెళ్ళు', ok: 'సరే'
       }
     };
@@ -11696,6 +11973,435 @@
         applyAccentTheme('custom', hex);
         if (typeof showToast === 'function') showToast(`${getActiveAccentRole() === 'vendor' ? 'Vendor' : 'Customer'}: Custom (${hex.toUpperCase()}) applied!`);
       });
+    })();
+
+  
+    // ===== v67: Complete Family Daily-Life Hub Engine =====
+    var FAM_INNER_V68 = {
+      en: { fbH: 'Personal Monthly Budget', fbS: 'Eating out, chai, travel & pocket spend', kBudget: 'Budget', kSpent: 'Spent', kLeft: 'Left', billsH: 'Bills & Gas Cylinder Tracker', medsH: 'Parents Daily Medicines & Refill Alert', docH: 'Doctor Visits & Checkups', feeH: 'School, Tuition & Van Fees', sizeH: 'Books, Uniforms & Clothing Sizes', shopH: 'Reusable Ration & Shopping List', maintH: 'Vehicle, Warranty & AMC Dates', shareWa: 'Share WA' },
+      hi: { fbH: 'पर्सनल मासिक बजट', fbS: 'बाहर खाना, चाय, घूमना और पॉकेट खर्च', kBudget: 'बजट', kSpent: 'खर्च', kLeft: 'बचा', billsH: 'बिल और गैस सिलेंडर ट्रैकर', medsH: 'माता-पिता की दवाई और रीफिल अलर्ट', docH: 'डॉक्टर विज़िट और चेकअप', feeH: 'स्कूल, ट्यूशन और वैन फीस', sizeH: 'किताबें, यूनिफ़ॉर्म और कपड़ों की साइज़', shopH: 'राशन और शॉपिंग लिस्ट', maintH: 'गाड़ी, वारंटी और AMC डेट्स', shareWa: 'WA शेयर' },
+      hinglish: { fbH: 'Personal Monthly Budget', fbS: 'Bahar khana, chai, ghoomna aur pocket spend', kBudget: 'Budget', kSpent: 'Kharcha', kLeft: 'Bacha', billsH: 'Bills & Gas Cylinder Tracker', medsH: 'Parents Daily Dawai & Refill Alert', docH: 'Doctor Visits & Checkups', feeH: 'School, Tuition & Van Fees', sizeH: 'Books, Uniform & Kapdo ki Size', shopH: 'Ration & Shopping List', maintH: 'Gaadi, Warranty & AMC Dates', shareWa: 'Share WA' },
+      te: { fbH: 'వ్యక్తిగత నెలవారీ బడ్జెట్', fbS: 'బయట తినడం, చాయ్, ప్రయాణం & పాకెట్ ఖర్చులు', kBudget: 'బడ్జెట్', kSpent: 'ఖర్చు', kLeft: 'మిగిలినవి', billsH: 'బిల్లులు & గ్యాస్ సిలిండర్ ట్రాకర్', medsH: 'తల్లిదండ్రుల మందులు & రీఫిల్ అలర్ట్', docH: 'డాక్టర్ విజిట్లు & చెకప్‌లు', feeH: 'స్కూల్, ట్యూషన్ & వ్యాన్ ఫీజులు', sizeH: 'పుస్తకాలు, యూనిఫాం & బట్టల సైజులు', shopH: 'రేషన్ & షాపింగ్ జాబితా', maintH: 'వాహనం, వారంటీ & AMC తేదీలు', shareWa: 'WA షేర్' }
+    };
+    var FAM_I18N_V67 = {
+      en: { homeTitle: 'Family Hub: Budget, Parents & Kids', title: 'Family Daily-Life Hub', sub: 'Budget, Bills, Parents, Kids & Home in one place', drw: 'Family Hub (Budget, Parents & Kids)', modTitle: 'Family Hub Modules', modSub: 'Show only the sections your family needs', tBudget: '💰 Budget', tParents: '❤️ Parents', tKids: '🎒 Kids', tHome: '🛒 Home', openBtn: 'Open Family Hub →' },
+      hi: { homeTitle: 'फैमिली हब: बजट, पेरेंट्स और बच्चे', title: 'फैमिली डेली-लाइफ हब', sub: 'बजट, बिल, दवाई, फीस और राशन एक जगह', drw: 'फैमिली हब (बजट, पेरेंट्स, बच्चे)', modTitle: 'फैमिली हब मॉड्यूल', modSub: 'सिर्फ़ वही सेक्शन दिखाएं जो आपको चाहिए', tBudget: '💰 बजट', tParents: '❤️ पेरेंट्स', tKids: '🎒 बच्चे', tHome: '🛒 घर', openBtn: 'फैमिली हब खोलें →' },
+      hinglish: { homeTitle: 'Family Hub: Budget, Parents & Kids', title: 'Family Daily-Life Hub', sub: 'Budget, Bills, Dawai, Fees & Ration ek jagah', drw: 'Family Hub (Budget, Parents & Kids)', modTitle: 'Family Hub Modules', modSub: 'Sirf wahi sections dikhayein jo chahiye', tBudget: '💰 Budget', tParents: '❤️ Parents', tKids: '🎒 Kids', tHome: '🛒 Home', openBtn: 'Family Hub Kholein →' },
+      te: { homeTitle: 'ఫ్యామిలీ హబ్: బడ్జెట్, తల్లిదండ్రులు & పిల్లలు', title: 'ఫ్యామిలీ డైలీ-లైఫ్ హబ్', sub: 'బడ్జెట్, బిల్లులు, మందులు, ఫీజులు & రేషన్ ఒకే చోట', drw: 'ఫ్యామిలీ హబ్ (బడ్జెట్, పేరెంట్స్, పిల్లలు)', modTitle: 'ఫ్యామిలీ హబ్ మాడ్యూల్స్', modSub: 'మీ కుటుంబానికి అవసరమైనవి మాత్రమే చూపించు', tBudget: '💰 బడ్జెట్', tParents: '❤️ పేరెంట్స్', tKids: '🎒 పిల్లలు', tHome: '🛒 ఇల్లు', openBtn: 'ఫ్యామిలీ హబ్ తెరవండి →' }
+    };
+    var _famActiveSub = 'budget';
+
+    function ensureFamilyState() {
+      if (!state.family || typeof state.family !== 'object') {
+        const ym = (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0,10)).slice(0,7);
+        state.family = {
+          modules: { budget: true, parents: true, kids: true, home: true },
+          budgetLimit: 5000,
+          fixedDaily: 0,
+          carryForward: true,
+          expenses: [
+            { id: 'fe1', amt: 30, note: 'Morning Chai (Demo)', date: ym + '-01' },
+            { id: 'fe2', amt: 150, note: 'Snacks Outside (Demo)', date: ym + '-02' }
+          ],
+          bills: [
+            { id: 'fb1', name: 'Gas Cylinder (Demo)', amt: 900, date: ym + '-20', paid: false }
+          ],
+          medicines: [
+            { id: 'fm1', name: 'BP Tablet - Dad (Demo)', slot: 'Morning', daysLeft: 4, takenDate: '' }
+          ],
+          doctors: [
+            { id: 'fd1', name: 'Eye Checkup - Mom (Demo)', date: ym + '-28' }
+          ],
+          fees: [
+            { id: 'fk1', name: 'Tuition Fee (Demo)', amt: 1500, date: ym + '-10', paid: false }
+          ],
+          sizes: [
+            { id: 'fs1', person: 'Kids (Demo)', val: 'Shirt 30, Shoe 5' }
+          ],
+          shopping: [
+            { id: 'fsh1', text: 'Atta 10kg (Demo)', done: false },
+            { id: 'fsh2', text: 'Cooking Oil 2L (Demo)', done: false }
+          ],
+          maint: [
+            { id: 'fmn1', name: 'Bike Insurance (Demo)', date: '2027-02-15' }
+          ]
+        };
+      }
+      if (!state.family.modules) state.family.modules = { budget: true, parents: true, kids: true, home: true };
+      ['expenses','bills','medicines','doctors','fees','sizes','shopping','maint'].forEach(k => {
+        if (!Array.isArray(state.family[k])) state.family[k] = [];
+      });
+    }
+
+    function _famCurYM() {
+      return (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0,10)).slice(0,7);
+    }
+
+    function _famToday() {
+      return (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0,10));
+    }
+
+    function _famDaysDiff(dateStr) {
+      if (!dateStr) return 999;
+      const d = new Date(dateStr + 'T00:00:00');
+      const now = new Date(_famToday() + 'T00:00:00');
+      return Math.round((d - now) / 86400000);
+    }
+
+    function _famMonthSpent() {
+      const ym = _famCurYM();
+      const manual = state.family.expenses.filter(x => (x.date || '').startsWith(ym)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const dayNum = Math.max(1, parseInt(_famToday().slice(8,10), 10) || 1);
+      const fixed = Number(state.family.fixedDaily || 0) * dayNum;
+      return manual + fixed;
+    }
+
+    function renderFamilyHomeCard() {
+      if (typeof FAM_I18N_V67 === 'undefined') return;
+      ensureFamilyState();
+      const lang = (state && state.lang) || 'en';
+      const d = FAM_I18N_V67[lang] || FAM_I18N_V67.en;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('homeFamilyTitle', d.homeTitle);
+      setTxt('famPageTitle', d.title);
+      setTxt('famPageSub', d.sub);
+      setTxt('drwFamily', d.drw);
+      setTxt('famModTitle', d.modTitle);
+      setTxt('famModSub', d.modSub);
+      setTxt('famModBudgetLbl', d.tBudget);
+      setTxt('famModParentsLbl', d.tParents);
+      setTxt('famModKidsLbl', d.tKids);
+      setTxt('famModHomeLbl', d.tHome);
+      setTxt('openFamilyFromSettingsBtn', d.openBtn);
+      if (typeof FAM_INNER_V68 !== 'undefined') {
+        const fi = FAM_INNER_V68[lang] || FAM_INNER_V68.en;
+        setTxt('fbHeading', fi.fbH);
+        setTxt('fbSub', fi.fbS);
+        setTxt('fhShareListBtn', fi.shareWa);
+        document.querySelectorAll('[data-fam-i]').forEach(el => {
+          const k = el.getAttribute('data-fam-i');
+          if (k && fi[k]) el.textContent = fi[k];
+        });
+      }
+
+      const lim = Number(state.family.budgetLimit || 0);
+      const spent = _famMonthSpent();
+      const left = lim - spent;
+      const medDue = state.family.medicines.filter(m => m.takenDate !== _famToday()).length;
+      const feeDue = state.family.fees.filter(f => !f.paid).length;
+      const subParts = [];
+      if (state.family.modules.budget) subParts.push(`Budget left: ₹${Math.round(left)}`);
+      if (state.family.modules.parents && medDue) subParts.push(`${medDue} med due`);
+      if (state.family.modules.kids && feeDue) subParts.push(`${feeDue} fee pending`);
+      setTxt('homeFamilySub', subParts.join(' • ') || 'All caught up today!');
+
+      const chk = (id, key) => { const el = document.getElementById(id); if (el) el.checked = Boolean(state.family.modules[key]); };
+      chk('famModBudget', 'budget');
+      chk('famModParents', 'parents');
+      chk('famModKids', 'kids');
+      chk('famModHome', 'home');
+    }
+
+    function setFamilySubTab(sub) {
+      ensureFamilyState();
+      const mods = state.family.modules;
+      if (!mods[sub]) {
+        const firstOn = ['budget','parents','kids','home'].find(k => mods[k]) || 'budget';
+        sub = firstOn;
+      }
+      _famActiveSub = sub;
+      ['budget','parents','kids','home'].forEach(k => {
+        const v = document.getElementById('famView-' + k);
+        if (v) v.classList.toggle('hidden', k !== sub);
+      });
+      document.querySelectorAll('.fam-tab-btn').forEach(btn => {
+        const k = btn.dataset.famTab;
+        const on = Boolean(mods[k]);
+        btn.className = (k === sub
+          ? 'fam-tab-btn py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition truncate'
+          : 'fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate') + (!on ? ' opacity-40' : '');
+      });
+    }
+
+    function renderFamilyHub() {
+      ensureFamilyState();
+      renderFamilyHomeCard();
+      setFamilySubTab(_famActiveSub);
+      const ym = _famCurYM();
+      const today = _famToday();
+
+      const lim = Number(state.family.budgetLimit || 0);
+      const spent = _famMonthSpent();
+      const left = lim - spent;
+      const dt = new Date(today + 'T00:00:00');
+      const daysInMonth = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, daysInMonth - dt.getDate() + 1);
+      const safeDaily = Math.max(0, Math.floor(left / daysLeft));
+      const pct = lim > 0 ? Math.min(100, Math.round((spent / lim) * 100)) : 0;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('fbLimitVal', '₹' + lim.toLocaleString('en-IN'));
+      setTxt('fbSpentVal', '₹' + spent.toLocaleString('en-IN'));
+      setTxt('fbLeftVal', (left < 0 ? '-₹' : '₹') + Math.abs(left).toLocaleString('en-IN'));
+      setTxt('fbSafeLimitText', left >= 0
+        ? `Safe daily limit: ₹${safeDaily}/day (${daysLeft} days left)`
+        : `Over budget by ₹${Math.abs(left).toLocaleString('en-IN')}!`);
+      const bar = document.getElementById('fbProgressBar');
+      if (bar) {
+        bar.style.width = pct + '%';
+        bar.className = 'h-full rounded-full transition-all ' + (pct >= 100 ? 'bg-rose-600' : (pct >= 80 ? 'bg-amber-500' : 'bg-teal-600'));
+      }
+      const badge = document.getElementById('fbAlertBadge');
+      if (badge) {
+        if (pct >= 100) { badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200'; badge.textContent = 'Over Budget!'; }
+        else if (pct >= 80) { badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200'; badge.textContent = pct + '% Used'; }
+        else { badge.className = 'hidden'; }
+      }
+      const li = document.getElementById('fbLimitInput'); if (li && document.activeElement !== li) li.value = lim;
+      const fi = document.getElementById('fbFixedInput'); if (fi && document.activeElement !== fi) fi.value = state.family.fixedDaily || 0;
+      const ct = document.getElementById('fbCarryToggle'); if (ct) ct.checked = Boolean(state.family.carryForward);
+
+      const esc = s => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const expEl = document.getElementById('fbExpList');
+      if (expEl) {
+        const list = state.family.expenses.filter(x => (x.date || '').startsWith(ym)).slice().reverse();
+        expEl.innerHTML = list.length ? list.map(x =>
+          `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+          `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(x.note)}</p><p class="text-[10px] text-slate-400">${esc(x.date)}</p></div>` +
+          `<div class="flex items-center gap-2 shrink-0"><span class="font-extrabold text-rose-600">-₹${x.amt}</span>` +
+          `<button type="button" data-fam-del="expenses|${x.id}" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">×</button></div></div>`
+        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No expenses logged this month — full budget intact!</p>';
+      }
+
+      const billEl = document.getElementById('fBillList');
+      if (billEl) {
+        billEl.innerHTML = state.family.bills.length ? state.family.bills.map(b => {
+          const dLeft = _famDaysDiff(b.date);
+          return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+            `<div class="min-w-0"><p class="font-bold ${b.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(b.name)}</p>` +
+            `<p class="text-[10px] ${!b.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-400'}">₹${b.amt || 0} • ${esc(b.date || '')}${!b.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
+            `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-tog="bills|${b.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${b.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${b.paid ? 'Paid ✓' : 'Pay'}</button>` +
+            `<button type="button" data-fam-del="bills|${b.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
+        }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No recurring bills added yet.</p>';
+      }
+
+      const medEl = document.getElementById('fpMedList');
+      if (medEl) {
+        medEl.innerHTML = state.family.medicines.length ? state.family.medicines.map(m => {
+          const taken = m.takenDate === today;
+          const low = Number(m.daysLeft || 0) <= 5;
+          return `<div class="flex items-center justify-between gap-2 bg-slate-50 border ${low ? 'border-amber-300' : 'border-slate-200'} rounded-xl px-2.5 py-2 text-xs">` +
+            `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(m.name)}</p>` +
+            `<p class="text-[10px] ${low ? 'text-amber-700 font-bold' : 'text-slate-500'}">${esc(m.slot)} • ${m.daysLeft}d left ${low ? '⚠️ Refill soon!' : ''}</p></div>` +
+            `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-med="${m.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold ${taken ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${taken ? 'Given ✓' : 'Mark'}</button>` +
+            `<button type="button" data-fam-del="medicines|${m.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
+        }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No medicines added yet.</p>';
+      }
+
+      const docEl = document.getElementById('fpDocList');
+      if (docEl) {
+        docEl.innerHTML = state.family.doctors.length ? state.family.doctors.map(d =>
+          `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+          `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(d.name)}</p><p class="text-[10px] text-slate-500">${esc(d.date)}</p></div>` +
+          `<button type="button" data-fam-del="doctors|${d.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`
+        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No doctor visits scheduled.</p>';
+      }
+
+      const feeEl = document.getElementById('fkFeeList');
+      if (feeEl) {
+        feeEl.innerHTML = state.family.fees.length ? state.family.fees.map(f => {
+          const dLeft = _famDaysDiff(f.date);
+          return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+            `<div class="min-w-0"><p class="font-bold ${f.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(f.name)}</p>` +
+            `<p class="text-[10px] ${!f.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-500'}">₹${f.amt || 0} • ${esc(f.date)}${!f.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
+            `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-tog="fees|${f.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${f.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${f.paid ? 'Paid ✓' : 'Pay'}</button>` +
+            `<button type="button" data-fam-del="fees|${f.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
+        }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No fees added yet.</p>';
+      }
+
+      const sizeEl = document.getElementById('fkSizeList');
+      if (sizeEl) {
+        sizeEl.innerHTML = state.family.sizes.length ? state.family.sizes.map(s =>
+          `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+          `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(s.person)}</p><p class="text-[10.5px] text-slate-600">${esc(s.val)}</p></div>` +
+          `<button type="button" data-fam-del="sizes|${s.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`
+        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No sizes saved yet.</p>';
+      }
+
+      const shEl = document.getElementById('fhItemList');
+      if (shEl) {
+        shEl.innerHTML = state.family.shopping.length ? state.family.shopping.map(it =>
+          `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+          `<button type="button" data-fam-tog="shopping|${it.id}|done" class="flex-1 min-w-0 flex items-center gap-2 text-left">` +
+          `<span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${it.done ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-300'}">${it.done ? '✓' : ''}</span>` +
+          `<span class="truncate font-semibold ${it.done ? 'line-through text-slate-400' : 'text-slate-800'}">${esc(it.text)}</span></button>` +
+          `<button type="button" data-fam-del="shopping|${it.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`
+        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">Shopping list is empty.</p>';
+      }
+
+      const mnEl = document.getElementById('fhMaintList');
+      if (mnEl) {
+        mnEl.innerHTML = state.family.maint.length ? state.family.maint.map(m => {
+          const dLeft = _famDaysDiff(m.date);
+          return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
+            `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(m.name)}</p>` +
+            `<p class="text-[10px] ${dLeft <= 15 ? 'text-amber-700 font-bold' : 'text-slate-500'}">Due: ${esc(m.date)}${dLeft >= 0 && dLeft <= 30 ? ` (${dLeft}d left)` : ''}</p></div>` +
+            `<button type="button" data-fam-del="maint|${m.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`;
+        }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No vehicle/warranty dates added.</p>';
+      }
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    (function initFamilyHubV67() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+      bind('goFamilyShortcut', 'click', () => switchTab('family'));
+      bind('openFamilyFromSettingsBtn', 'click', () => switchTab('family'));
+      bind('famBackBtn', 'click', () => switchTab('home'));
+      document.querySelectorAll('.fam-tab-btn').forEach(b => b.addEventListener('click', () => setFamilySubTab(b.dataset.famTab)));
+
+      ['Budget','Parents','Kids','Home'].forEach(cap => {
+        const key = cap.toLowerCase();
+        bind('famMod' + cap, 'change', e => {
+          ensureFamilyState();
+          state.family.modules[key] = e.target.checked;
+          saveState();
+          renderFamilyHomeCard();
+          showToast(cap + (e.target.checked ? ' ON' : ' OFF'));
+        });
+      });
+
+      bind('fbLimitInput', 'change', e => { ensureFamilyState(); state.family.budgetLimit = Math.max(0, Number(e.target.value) || 0); saveState(); renderFamilyHub(); });
+      bind('fbFixedInput', 'change', e => { ensureFamilyState(); state.family.fixedDaily = Math.max(0, Number(e.target.value) || 0); saveState(); renderFamilyHub(); });
+      bind('fbCarryToggle', 'change', e => { ensureFamilyState(); state.family.carryForward = e.target.checked; saveState(); });
+      document.querySelectorAll('[data-fb-quick]').forEach(btn => btn.addEventListener('click', () => {
+        ensureFamilyState();
+        const [amt, note] = btn.dataset.fbQuick.split('|');
+        state.family.expenses.push({ id: 'fe' + Date.now(), amt: Number(amt), note, date: _famToday() });
+        saveState(); renderFamilyHub(); showToast(`-₹${amt} (${note}) added`);
+      }));
+      bind('fbExpAddBtn', 'click', () => {
+        ensureFamilyState();
+        const amt = Number(document.getElementById('fbExpAmt').value || 0);
+        const note = (document.getElementById('fbExpNote').value || '').trim() || 'Personal Spend';
+        if (amt <= 0) return showToast('Enter amount first');
+        state.family.expenses.push({ id: 'fe' + Date.now(), amt, note, date: _famToday() });
+        document.getElementById('fbExpAmt').value = '';
+        document.getElementById('fbExpNote').value = '';
+        saveState(); renderFamilyHub(); showToast(`-₹${amt} logged`);
+      });
+
+      bind('fBillAddBtn', 'click', () => {
+        ensureFamilyState();
+        const name = (document.getElementById('fBillName').value || '').trim();
+        const amt = Number(document.getElementById('fBillAmt').value || 0);
+        const date = document.getElementById('fBillDate').value || _famToday();
+        if (!name) return showToast('Enter bill name');
+        state.family.bills.push({ id: 'fb' + Date.now(), name, amt, date, paid: false });
+        document.getElementById('fBillName').value = '';
+        document.getElementById('fBillAmt').value = '';
+        saveState(); renderFamilyHub();
+      });
+
+      bind('fpMedAddBtn', 'click', () => {
+        ensureFamilyState();
+        const name = (document.getElementById('fpMedName').value || '').trim();
+        const slot = document.getElementById('fpMedSlot').value || 'Morning';
+        const daysLeft = Math.max(1, Number(document.getElementById('fpMedDays').value || 30));
+        if (!name) return showToast('Enter medicine name');
+        state.family.medicines.push({ id: 'fm' + Date.now(), name, slot, daysLeft, takenDate: '' });
+        document.getElementById('fpMedName').value = '';
+        document.getElementById('fpMedDays').value = '';
+        saveState(); renderFamilyHub();
+      });
+      bind('fpDocAddBtn', 'click', () => {
+        ensureFamilyState();
+        const name = (document.getElementById('fpDocName').value || '').trim();
+        const date = document.getElementById('fpDocDate').value || _famToday();
+        if (!name) return showToast('Enter doctor / checkup name');
+        state.family.doctors.push({ id: 'fd' + Date.now(), name, date });
+        document.getElementById('fpDocName').value = '';
+        saveState(); renderFamilyHub();
+      });
+
+      bind('fkFeeAddBtn', 'click', () => {
+        ensureFamilyState();
+        const name = (document.getElementById('fkFeeName').value || '').trim();
+        const amt = Number(document.getElementById('fkFeeAmt').value || 0);
+        const date = document.getElementById('fkFeeDate').value || _famToday();
+        if (!name) return showToast('Enter fee name');
+        state.family.fees.push({ id: 'fk' + Date.now(), name, amt, date, paid: false });
+        document.getElementById('fkFeeName').value = '';
+        document.getElementById('fkFeeAmt').value = '';
+        saveState(); renderFamilyHub();
+      });
+      bind('fkSizeAddBtn', 'click', () => {
+        ensureFamilyState();
+        const person = (document.getElementById('fkSizePerson').value || '').trim();
+        const val = (document.getElementById('fkSizeVal').value || '').trim();
+        if (!person || !val) return showToast('Enter name & size');
+        state.family.sizes.push({ id: 'fs' + Date.now(), person, val });
+        document.getElementById('fkSizePerson').value = '';
+        document.getElementById('fkSizeVal').value = '';
+        saveState(); renderFamilyHub();
+      });
+
+      bind('fhItemAddBtn', 'click', () => {
+        ensureFamilyState();
+        const text = (document.getElementById('fhItemInput').value || '').trim();
+        if (!text) return showToast('Enter item name');
+        state.family.shopping.push({ id: 'fsh' + Date.now(), text, done: false });
+        document.getElementById('fhItemInput').value = '';
+        saveState(); renderFamilyHub();
+      });
+      bind('fhShareListBtn', 'click', () => {
+        ensureFamilyState();
+        const pending = state.family.shopping.filter(i => !i.done).map((i, idx) => `${idx+1}. ${i.text}`);
+        if (!pending.length) return showToast('All items done!');
+        window.open('https://wa.me/?text=' + encodeURIComponent('🛒 Shopping / Ration List:\n' + pending.join('\n')), '_blank');
+      });
+      bind('fhMaintAddBtn', 'click', () => {
+        ensureFamilyState();
+        const name = (document.getElementById('fhMaintName').value || '').trim();
+        const date = document.getElementById('fhMaintDate').value || _famToday();
+        if (!name) return showToast('Enter item name');
+        state.family.maint.push({ id: 'fmn' + Date.now(), name, date });
+        document.getElementById('fhMaintName').value = '';
+        saveState(); renderFamilyHub();
+      });
+
+      const famSec = document.getElementById('tab-family');
+      if (famSec) {
+        famSec.addEventListener('click', e => {
+          const delBtn = e.target.closest('[data-fam-del]');
+          if (delBtn) {
+            const [arr, id] = delBtn.dataset.famDel.split('|');
+            if (Array.isArray(state.family[arr])) {
+              state.family[arr] = state.family[arr].filter(x => x.id !== id);
+              saveState(); renderFamilyHub();
+            }
+            return;
+          }
+          const togBtn = e.target.closest('[data-fam-tog]');
+          if (togBtn) {
+            const [arr, id, fld] = togBtn.dataset.famTog.split('|');
+            const item = (state.family[arr] || []).find(x => x.id === id);
+            if (item) { item[fld] = !item[fld]; saveState(); renderFamilyHub(); }
+            return;
+          }
+          const medBtn = e.target.closest('[data-fam-med]');
+          if (medBtn) {
+            const id = medBtn.dataset.famMed;
+            const m = state.family.medicines.find(x => x.id === id);
+            if (m) {
+              if (m.takenDate === _famToday()) { m.takenDate = ''; }
+              else { m.takenDate = _famToday(); if (Number(m.daysLeft) > 0) m.daysLeft = Number(m.daysLeft) - 1; }
+              saveState(); renderFamilyHub();
+            }
+          }
+        });
+      }
+
+      renderFamilyHomeCard();
     })();
 
   </script>
