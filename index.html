@@ -1274,7 +1274,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <p id="todayCardKicker" class="text-[11px] font-medium text-slate-500">ऑटो-फिल डेली रूटीन • आज</p>
-              <h2 id="todayDateLabel" class="text-base font-bold text-slate-900">29 दिसंबर 2026</h2>
+              <h2 id="todayDateLabel" onclick="if(typeof switchTab==='function')switchTab('ledger');if(typeof switchLedgerSubTab==='function')switchLedgerSubTab('calendar');" class="text-base font-bold text-slate-900 cursor-pointer hover:text-teal-700 underline decoration-dotted decoration-teal-500/50 underline-offset-4 transition" title="Open Full Calendar">29 दिसंबर 2026</h2>
             </div>
             <span id="todayStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0"></span>
           </div>
@@ -1287,9 +1287,9 @@
                 <span id="todayUnitLabel" class="text-xs font-medium text-slate-500">L</span>
               </div>
             </div>
-            <div class="text-right">
-              <p id="todayCostCaption" class="text-[11px] text-slate-500">आज का खर्च</p>
-              <p id="todayCostValue" class="text-lg font-bold text-teal-700">₹0</p>
+            <div onclick="var gb=document.getElementById('goBillShortcut');if(gb)gb.click();else if(typeof switchTab==='function')switchTab('ledger');" class="text-right cursor-pointer rounded-xl px-2 py-1 -mr-2 hover:bg-teal-50/60 active:scale-[0.98] transition" title="Open Monthly Bill">
+              <p id="todayCostCaption" class="text-[11px] text-slate-500">आज का खर्च ›</p>
+              <p id="todayCostValue" class="text-lg font-bold text-teal-700 underline decoration-dotted decoration-teal-500/50 underline-offset-2">₹0</p>
             </div>
           </div>
 
@@ -1348,7 +1348,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
-          <button id="goBillShortcut" class="col-span-2 bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+          <button id="goBillShortcut" style="display:none;" class="hidden col-span-2 bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
             <div>
               <i data-lucide="indian-rupee" class="w-4 h-4 text-teal-600 mb-1"></i>
               <p id="homeBillMini" class="text-sm font-bold text-slate-900">₹0</p>
@@ -1356,7 +1356,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
-          <button id="goNotesShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-amber-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+          <button id="goNotesShortcut" style="display:none;" class="hidden bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-amber-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
             <div>
               <i data-lucide="baby" class="w-4 h-4 text-amber-600 mb-1"></i>
               <p id="homeKidsMini" class="text-sm font-bold text-slate-900">0</p>
@@ -1364,7 +1364,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
-          <button id="goPartnerShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-emerald-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+          <button id="goPartnerShortcut" style="display:none;" class="hidden bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-emerald-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
             <div>
               <i data-lucide="send" class="w-4 h-4 text-emerald-600 mb-1"></i>
               <p id="homePartnerMiniTitle" class="text-sm font-bold text-slate-900">पार्टनर</p>
@@ -1389,7 +1389,7 @@
         </button>
 
         <!-- v67: Family Daily-Life Hub Shortcut Card -->
-        <button id="goFamilyShortcut" class="w-full bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-teal-400 active:scale-[0.99] transition flex items-center justify-between gap-3 text-left">
+        <button id="goFamilyShortcut" style="display:none;" class="hidden w-full bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-teal-400 active:scale-[0.99] transition flex items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
               <i data-lucide="wallet" class="w-4 h-4"></i>
@@ -1459,18 +1459,18 @@
             <span id="autoFillPastLabel">खाली बीते दिन ऑटो-फिल करें</span>
           </button>
 
-          <!-- v1.9.4: Pure .json File Share / Import right below Milk Calendar -->
+          <!-- v1.9.4: Pure Backup File Share / Import right below Milk Calendar -->
           <div id="milkFileSyncCardV194" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p id="mfSyncTitleV194" class="text-xs font-extrabold text-slate-900">Share / Import Milk Calendar (.json)</p>
+                <p id="mfSyncTitleV194" class="text-xs font-extrabold text-slate-900">Share / Import Milk Calendar</p>
                 <p id="mfSyncSubV194" class="text-[10.5px] text-slate-500">Share file with family on WhatsApp or import from phone</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="mfShareBtnV194" onclick="shareSelectiveFileV190(['dairy'], 'dincharya-dairy')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File (.json)</button>
+              <button type="button" id="mfShareBtnV194" onclick="shareSelectiveFileV190(['dairy'], 'dincharya-dairy')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File</button>
               <label id="mfImportLblV194" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
-                <span>📥 Import File (.json)</span>
+                <span>📥 Import File</span>
                 <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
               </label>
             </div>
@@ -2383,13 +2383,13 @@
           </details>
         </div>
 
-        <!-- 2. Unified Device Backup (Offline): JSON File + Last 7 Days Auto-Saved -->
+        <!-- 2. Unified Device Backup (Offline): Backup File + Last 7 Days Auto-Saved -->
         <div id="deviceBackupCardV128" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <h2 id="sbTitleV190" class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                 <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600 shrink-0"></i>
-                <span>Device Backup & Share (.json)</span>
+                <span>Device Backup & Share</span>
               </h2>
               <p id="sbSubV190" class="text-[11px] text-slate-500 mt-0.5">All checked = full backup, pick a few = selective • other data stays untouched.</p>
             </div>
@@ -2432,11 +2432,11 @@
 
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="shareSelectedFromCardV190()" id="sbShareBtnV190" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">📤 Share File (WA)</button>
-            <button type="button" onclick="downloadSelectedFromCardV190()" id="sbDlBtnV190" class="py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">⬇️ Download (.json)</button>
+            <button type="button" onclick="downloadSelectedFromCardV190()" id="sbDlBtnV190" class="py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">⬇️ Download</button>
           </div>
 
           <label id="sbRestoreLblV190" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center cursor-pointer flex items-center justify-center transition">
-            <span>📥 Restore File (.json)</span>
+            <span>📥 Restore File</span>
             <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
           </label>
 
@@ -2654,11 +2654,11 @@
               </summary>
               <div class="mt-2.5 space-y-2">
                 <p id="gasSyncSubV155" class="text-[10.5px] text-slate-500">Send your gas status & history to family members on WhatsApp so they can import it in 1 tap.</p>
-                <!-- v1.9.0: File-based Share / Import (.json) -->
+                <!-- v1.9.0: File-based Share / Import -->
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="gasFileShareBtnV190" onclick="shareSelectiveFileV190(['gas'], 'dincharya-gas')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File (.json)</button>
+                  <button type="button" id="gasFileShareBtnV190" onclick="shareSelectiveFileV190(['gas'], 'dincharya-gas')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File</button>
                   <label id="gasFileImportLblV190" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
-                    <span>📥 Import File (.json)</span>
+                    <span>📥 Import File</span>
                     <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
                   </label>
                 </div>
@@ -4358,11 +4358,11 @@
               <i data-lucide="home" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwToday">Today & Smart Command</span>
             </button>
-            <button data-drawer-action="stock" class="hidden drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="stock" class="hidden drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="package-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
               <span id="drwStock">Dairy Stock & Auto-Reorder</span>
             </button>
-            <button data-drawer-action="checkin" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="checkin" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="bell-ring" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               <span id="drwCheckin">Test Check-In Reminder</span>
             </button>
@@ -4374,12 +4374,12 @@
               <i data-lucide="wallet" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwFamily">Family Hub (Budget, Parents & Kids)</span>
             </button>
-            <button data-drawer-action="vendor" class="hidden drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="vendor" class="hidden drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="truck" class="w-4 h-4 text-sky-600 shrink-0"></i>
               <span id="drwVendor" class="flex-1 truncate">Switch to Vendor Mode</span>
               <span class="shrink-0 text-[9px] font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full">NEW</span>
             </button>
-            <button data-drawer-action="pdfvault" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="pdfvault" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="file-text" class="w-4 h-4 text-rose-600 shrink-0"></i>
               <span>PDF & Bills Vault (Auto-Read)</span>
             </button>
@@ -4387,7 +4387,7 @@
               <i data-lucide="baby" class="w-4 h-4 text-amber-600 shrink-0"></i>
               <span id="drwNotes">Kids Essentials & Notes</span>
             </button>
-            <button data-drawer-action="partner" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="partner" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="send" class="w-4 h-4 text-emerald-600 shrink-0"></i>
               <span id="drwPartner">Quick Partner Message</span>
             </button>
@@ -4399,11 +4399,11 @@
               <i data-lucide="calendar-days" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwCalendar">Monthly Calendar & Add-ons</span>
             </button>
-            <button data-drawer-action="vacation" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="vacation" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="plane" class="w-4 h-4 text-rose-500 shrink-0"></i>
               <span id="drwVacation">Vacation Auto-Pause</span>
             </button>
-            <button data-drawer-action="bill" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="bill" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="receipt-indian-rupee" class="w-4 h-4 text-emerald-600 shrink-0"></i>
               <span id="drwBill">Monthly Bill & WhatsApp Share</span>
             </button>
@@ -4412,23 +4412,23 @@
           <!-- Group 3: Setup, Backup & Guide -->
           <div class="space-y-1 border-t border-slate-100 pt-3">
             <p id="drwGrp3" class="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Setup, Backup & Guide</p>
-            <button data-drawer-action="baseline" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="baseline" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-600 shrink-0"></i>
               <span id="drwBaseline">Milk Baseline & AM/PM Split</span>
             </button>
-            <button data-drawer-action="rates" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="rates" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="trending-up" class="w-4 h-4 text-amber-600 shrink-0"></i>
               <span id="drwRates">Mid-Month Rate Revision</span>
             </button>
             <button data-drawer-action="backup" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600 shrink-0"></i>
-              <span id="drwBackup">JSON Backup & Restore</span>
+              <span id="drwBackup">Backup & Restore</span>
             </button>
             <button data-drawer-action="manual" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="book-marked" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               <span id="drwManual">App Manual (Step-by-Step)</span>
             </button>
-            <button data-drawer-action="guide" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <button data-drawer-action="guide" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left" style="display:none;">
               <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               <span id="drwGuide">7-Step Onboarding Guide</span>
             </button>
@@ -6890,7 +6890,7 @@
       saveState(); renderAll(); showToast(`Paused ${count} vacation days!`);
     });
 
-    // JSON Backup Export / Import
+    // Backup File Export / Import
     function _doExportJsonBackupV126() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -6969,21 +6969,21 @@
         g1: 'रोज़ाना और परिवार', g2: 'हिसाब और बिल', g3: 'सेटिंग्स, बैकअप और गाइड',
         today: 'आज का दूध और वॉइस कमांड', checkin: 'चेक-इन रिमाइंडर टेस्ट', notes: 'बच्चों और घर के नोट्स', partner: 'पार्टनर को त्वरित मैसेज',
         calendar: 'मासिक कैलेंडर और एक्स्ट्रा', vacation: 'वेकेशन ऑटो-पॉज़ (छुट्टी)', bill: 'मासिक बिल और WhatsApp',
-        baseline: 'दूध बेसलाइन और AM/PM स्प्लिट', rates: 'मिड-मंथ रेट बदलाव', backup: 'JSON बैकअप और रीस्टोर', guide: '7-स्टेप ऑनबोर्डिंग गाइड'
+        baseline: 'दूध बेसलाइन और AM/PM स्प्लिट', rates: 'मिड-मंथ रेट बदलाव', backup: 'बैकअप फ़ाइल और रीस्टोर', guide: '7-स्टेप ऑनबोर्डिंग गाइड'
       },
       en: {
         sub: 'Quick Feature Menu',
         g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
         today: 'Today & Smart Command', checkin: 'Test Check-In Reminder', notes: 'Kids Essentials & Notes', partner: 'Quick Partner Message',
         calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
-        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '7-Step Onboarding Guide'
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'Backup & Restore', guide: '7-Step Onboarding Guide'
       },
       hinglish: {
         sub: 'Quick Feature Menu',
         g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
         today: 'Aaj ka Doodh & Command', checkin: 'Check-In Reminder Test', notes: 'Kids & Home Notes', partner: 'Partner Quick Message',
         calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
-        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '7-Step Onboarding Guide'
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'Backup & Restore', guide: '7-Step Onboarding Guide'
       },
       te: {
         sub: 'త్వరిత ఫీచర్ మెనూ',
@@ -13818,7 +13818,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.9.6</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.9.9</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13865,7 +13865,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.9.6',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.9.9',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -13946,7 +13946,7 @@
             bullets: [
               'Gas Cylinder Tracker (Bills & Gas): Active (कितने दिन से लगा), Backup (भरा हुआ) और Empty (खाली देना) का लाइव स्टेटस। 1-टैप में "Changed Cylinder" (कुल दिन सहित हिस्ट्री), "Received Refill" (₹ अपने आप Bills व Monthly Expenses में जुड़ता है), "Mark Booked" अलर्ट, और परिवार के साथ WhatsApp Share/Import (DINCHARYA_GAS_SYNC_V1 — Merge / Replace)।',
               'टॉप 6 LPG कंपनियों के Default नंबर (एडिटेबल): Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas और Reliance Gas के Missed Call, IVRS, WhatsApp व Portal बटन ⚙️ में पहले से भरे हैं और कभी भी एडिट / Reset Default किए जा सकते हैं। नीचे 1-टैप "Leak: 1906" इमरजेंसी बटन भी है।',
-              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup (token expire होने पर "Linked • Resume" + "Backup Due" रिमाइंडर), एक ही मर्ज्ड "Device Backup (Offline)" कार्ड (JSON फ़ाइल + Last 7 Days Auto-Saved स्नैपशॉट्स), और नीचे अलग "Reset Data" सेक्शन। हर Backup/Restore/Disconnect पर ऐप का स्टाइलिश कन्फ़र्मेशन पॉपअप आता है।',
+              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup (token expire होने पर "Linked • Resume" + "Backup Due" रिमाइंडर), एक ही मर्ज्ड "Device Backup (Offline)" कार्ड (बैकअप फ़ाइल + Last 7 Days Auto-Saved स्नैपशॉट्स), और नीचे अलग "Reset Data" सेक्शन। हर Backup/Restore/Disconnect पर ऐप का स्टाइलिश कन्फ़र्मेशन पॉपअप आता है।',
               'City / Location Picker (Today + Settings → Basic): ऊपर "📍 Add City" चिप और Settings में कार्ड। वैकल्पिक 1-टैप "Detect My City (GPS)" सिर्फ़ आपके फ़ोन (localStorage) में सेव होता है (no tracking) और Reliance Gas जैसे क्षेत्रीय नंबर सही चुनता है।',
               'साफ़ नेविगेशन व About: "Utility & Monthly Bills" से डुप्लीकेट गैस शब्द हटाया गया, घरेलू सर्विसेज़ में Start/End Month जोड़ा गया, और About & Policies कार्ड Settings → More में सबसे नीचे है।'
             ]
@@ -13973,7 +13973,7 @@
               'फ़ोन/OTP लॉगिन, ऑटो क्लाउड बैकअप और AI/OCR बिल स्कैनिंग',
               'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।',
               'v1.8.0: Family Hub → Members में परिवार के सदस्य (नाम, रिश्ता, जन्मतिथि व समय, ब्लड ग्रुप, नोट), लाइव सटीक उम्र (साल•महीने•दिन•घंटे + कुल दिन), अगला जन्मदिन काउंटडाउन, 1-टैप WhatsApp विश, सालाना .ics रिमाइंडर, और शादी की सालगिरह / खास तारीखें जोड़ें।',
-              'v1.9.0: Selective Backup & Restore (.json) — Backup टैब में चेकबॉक्स से चुनें (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings) और WhatsApp पर सीधे .json फ़ाइल शेयर या डाउनलोड करें। रिस्टोर करते समय सिर्फ़ चुने हुए सेक्शन ही अपडेट होंगे (Replace या Merge), बाकी डेटा सुरक्षित रहेगा।'
+              'v1.9.0: Selective Backup & Restore — Backup टैब में चेकबॉक्स से चुनें (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings) और WhatsApp पर सीधे बैकअप फ़ाइल शेयर या डाउनलोड करें। रिस्टोर करते समय सिर्फ़ चुने हुए सेक्शन ही अपडेट होंगे (Replace या Merge), बाकी डेटा सुरक्षित रहेगा।'
             ]
           }
         ]
@@ -13985,7 +13985,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.9.6',
+        modalSub: 'Step-by-step guide for every feature · v1.9.9',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14066,7 +14066,7 @@
             bullets: [
               'Gas Cylinder Tracker (Bills & Gas): Live 3-box status for Active (Day counter), Backup (filled), and Empty (to return). 1-tap "Changed Cylinder" (logs lasted days), "Received Refill" (auto-adds ₹ to Bills & Monthly Expenses), "Mark Booked" waiting alert, Avg Life & Est. Empty Date, plus 1-tap Family WhatsApp Share/Import (DINCHARYA_GAS_SYNC_V1 — Merge / Replace).',
               'Top 6 LPG Providers (Editable Defaults): Pre-filled Missed Call, IVRS, WhatsApp & Portal shortcuts for Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas, and Reliance Gas—editable anytime in ⚙️ with Reset Default, plus a 1-tap "Leak: 1906" emergency button.',
-              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup (persistent "Linked • Resume" state + "Backup Due" reminder), merged "Device Backup (Offline)" card (.json file + collapsible Last 7 Days Auto-Saved snapshots), and isolated "Reset Data" section. Styled in-app confirmation popups guard every Backup, Restore & Disconnect.',
+              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup (persistent "Linked • Resume" state + "Backup Due" reminder), merged "Device Backup (Offline)" card (backup file + collapsible Last 7 Days Auto-Saved snapshots), and isolated "Reset Data" section. Styled in-app confirmation popups guard every Backup, Restore & Disconnect.',
               'City / Location Picker (Today + Settings → Basic): Optional "📍 Add City" chip on Today and card in Settings → Basic with 1-tap "Detect My City (GPS)". Stored strictly on your phone (localStorage, no tracking) and auto-switches Reliance Gas regional support.',
               'Cleaner Navigation & About: Removed duplicate Gas wording from "Utility & Monthly Bills", added Start/End Month bounds on household services, and placed About & Policies at the very bottom of Settings → More.'
             ]
@@ -14080,7 +14080,7 @@
               '6 Languages & Single Guide Hub: Switch between Hindi, English, Hinglish, Telugu, Gujarati & Punjabi via the 2×3 grid in Settings → Basic. Onboarding steps and the offline manual live together in one "User Guide & Manual" hub. | Save Plumber, Electrician, Carpenter, Wi-Fi & Landlord numbers under Services & Contacts → On-Call Contacts for 1-tap Call, WhatsApp & Share.',
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.',
               'v1.8.0: Family Hub → Members — track family members (Name, Relation, DOB + optional Birth Time, Blood Group, Phone, Notes) with live exact age (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac & Birth Weekday, 1-tap WhatsApp Birthday Wish, Yearly .ics Calendar Reminders, Family Ages WA share, and Anniversaries / Special Dates.',
-              'v1.9.0: Selective Backup & Restore (.json) — pick exact features with checkboxes (Dairy Calendar, Gas, Family Hub, Family Members, Services & Contacts, Notes, Contacts) to share as a .json file on WhatsApp or download. On restore, only checked sections update (Replace or Merge) while all other data stays untouched.'
+              'v1.9.0: Selective Backup & Restore — pick exact features with checkboxes (Dairy Calendar, Gas, Family Hub, Family Members, Services & Contacts, Notes, Contacts) to share as a backup file on WhatsApp or download. On restore, only checked sections update (Replace or Merge) while all other data stays untouched.'
             ]
           },
 
@@ -14105,7 +14105,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.9.6',
+        modalSub: 'Saare features ki step-by-step guide · v1.9.9',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14186,7 +14186,7 @@
             bullets: [
               'Gas Cylinder Tracker (Bills & Gas): Active (Day count), Backup (bhare hue) aur Empty (dene wale) ka live status. 1-tap "Changed Cylinder" (lasted days history), "Received Refill" (₹ auto Bills & Monthly Expenses me judta hai), "Mark Booked" alert, aur Family WhatsApp Share/Import (DINCHARYA_GAS_SYNC_V1 — Merge / Replace).',
               'Top 6 LPG Companies ke Default Numbers (Editable): Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas aur Reliance Gas ke Missed Call, IVRS, WhatsApp & Portal ⚙️ me pre-filled hain (kabhi bhi edit / Reset Default karein), plus "Leak: 1906" emergency button.',
-              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup ("Linked • Resume" + "Backup Due" banner), merged "Device Backup (Offline)" card (.json file + Last 7 Days Auto-Saved snapshots), aur alag "Reset Data" section. Har Backup, Restore & Disconnect par styled confirmation popup.',
+              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup ("Linked • Resume" + "Backup Due" banner), merged "Device Backup (Offline)" card (backup file + Last 7 Days Auto-Saved snapshots), aur alag "Reset Data" section. Har Backup, Restore & Disconnect par styled confirmation popup.',
               'City / Location Picker (Today + Settings → Basic): Upar "📍 Add City" chip aur Settings me card, optional 1-tap GPS detect ke saath. Sirf phone (localStorage) me save — no tracking.',
               'Clean UI & About: "Utility & Monthly Bills" se duplicate Gas hataya gaya, Services me Start/End Month add hua, aur About & Policies Settings → More me sabse neeche hai.'
             ]
@@ -14200,7 +14200,7 @@
               '6 Languages & Single Guide Hub: EN, HI, Hinglish, TE, GU aur PA — 2×3 grid in Settings → Basic. Onboarding aur manual ek hi "User Guide & Manual" hub me. | Services & Contacts → On-Call Contacts me Plumber, Electrician, Carpenter, Wi-Fi aur Landlord save karein.',
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.',
               'v1.8.0: Family Hub → Members mein family members (Naam, Rishta, DOB + optional Birth Time, Blood Group, Note), live exact age (Saal•Mahine•Din•Ghante + Total Days), Next Birthday countdown, 1-tap WhatsApp Wish, Yearly .ics reminders, aur Anniversaries / Special Dates add karein.',
-              'v1.9.0: Selective Backup & Restore (.json) — checkboxes se sirf chune hue features (Dairy Calendar, Gas, Family Hub, Members, Services & Contacts, Notes, Contacts) .json file ke roop mein WhatsApp pe share ya download karein. Restore mein sirf checked sections hi update honge (Replace ya Merge), baaki data untouched rahega.'
+              'v1.9.0: Selective Backup & Restore — checkboxes se sirf chune hue features (Dairy Calendar, Gas, Family Hub, Members, Services & Contacts, Notes, Contacts) backup file ke roop mein WhatsApp pe share ya download karein. Restore mein sirf checked sections hi update honge (Replace ya Merge), baaki data untouched rahega.'
             ]
           },
 
@@ -14225,7 +14225,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.9.6',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.9.9',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14305,7 +14305,7 @@
             bullets: [
               'Gas Cylinder Tracker (Bills & Gas): Active (రోజుల సంఖ్య), Backup (నిండినవి) మరియు Empty (ఇవ్వాల్సినవి) లైవ్ స్టేటస్. 1-ట్యాప్ "Changed Cylinder", "Received Refill" (₹ ఆటోమేటిక్‌గా Bills & Monthly Expenses లో కలుస్తుంది), "Mark Booked" అలర్ట్, మరియు Family WhatsApp Share/Import (DINCHARYA_GAS_SYNC_V1 — Merge / Replace).',
               'టాప్ 6 LPG కంపెనీల Default నంబర్లు (ఎడిట్ చేయవచ్చు): Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas మరియు Reliance Gas కోసం Missed Call, IVRS, WhatsApp & Portal ⚙️ లో ముందే ఉంటాయి (Reset Default సదుపాయంతో), మరియు "Leak: 1906" ఎమర్జెన్సీ బటన్.',
-              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup ("Linked • Resume" + "Backup Due" రిమైండర్), ఒకే "Device Backup (Offline)" కార్డ్ (.json ఫైల్ + Last 7 Days Auto-Saved స్నాప్‌షాట్‌లు), మరియు ప్రత్యేక "Reset Data" సెక్షన్. ప్రతి Backup/Restore/Disconnect కు ఇన్-యాప్ కన్ఫర్మేషన్ పాపప్.',
+              'Unified Backup & Restore Hub (Settings → More → Backup, Restore & Data): Google Drive Auto-Backup ("Linked • Resume" + "Backup Due" రిమైండర్), ఒకే "Device Backup (Offline)" కార్డ్ (బ్యాకప్ ఫైల్ + Last 7 Days Auto-Saved స్నాప్‌షాట్‌లు), మరియు ప్రత్యేక "Reset Data" సెక్షన్. ప్రతి Backup/Restore/Disconnect కు ఇన్-యాప్ కన్ఫర్మేషన్ పాపప్.',
               'City / Location Picker (Today + Settings → Basic): పైన "📍 Add City" చిప్ మరియు Settings లో కార్డ్, ఆప్షనల్ 1-ట్యాప్ GPS డిటెక్ట్‌తో. డేటా మీ ఫోన్‌లోనే (localStorage) సేవ్ అవుతుంది — ట్రాకింగ్ లేదు.',
               'క్లీన్ నావిగేషన్ & About: "Utility & Monthly Bills" నుండి డూప్లికేట్ గ్యాస్ టెక్స్ట్ తొలగించబడింది మరియు About & Policies కార్డ్ Settings → More చివర్లో ఉంటుంది.'
             ]
@@ -14331,7 +14331,7 @@
               'Vehicle / Warranty / AMC: ఐచ్ఛిక Type (Service/Insurance/Warranty/AMC/PUC/Repair) & ₹ మొత్తం.',
               'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).',
               'v1.8.0: Family Hub → Members — కుటుంబ సభ్యుల పేర్లు, బంధుత్వం, పుట్టిన తేదీ & సమయం, బ్లడ్ గ్రూప్, లైవ్ వయస్సు (సం.•నెలలు•రోజులు•గంటలు + మొత్తం రోజులు), పుట్టినరోజు కౌంట్‌డౌన్, WA విష్, వార్షిక .ics రిమైండర్లు మరియు వార్షికోత్సవాలు.',
-              'v1.9.0: Selective Backup & Restore (.json) — చెక్‌బాక్స్‌లతో కావలసిన ఫీచర్లను మాత్రమే (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp‌లో .json ఫైల్‌గా షేర్ చేయండి లేదా రీస్టోర్ చేయండి (Replace/Merge). మిగిలిన డేటా మారదు.'
+              'v1.9.0: Selective Backup & Restore — చెక్‌బాక్స్‌లతో కావలసిన ఫీచర్లను మాత్రమే (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp‌లో బ్యాకప్ ఫైల్‌గా షేర్ చేయండి లేదా రీస్టోర్ చేయండి (Replace/Merge). మిగిలిన డేటా మారదు.'
             ]
           },
 
@@ -14350,7 +14350,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.9.6',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.9.9',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14405,14 +14405,14 @@
               'Multi-Month Utility Bills: બિલ ઉમેરતી વખતે 1, 2 (વીજળી), 3 (Wi-Fi), 6 કે 12 મહિના પસંદ કરો — તરત માસિક ખર્ચ (₹/mo) અને Next Due તારીખ બતાવશે. | Services & Contacts → On-Call Contacts માં પ્લમ્બર, ઇલેક્ટ્રિશિયન, Wi-Fi અને મકાનમાલિકના નંબર સેવ કરો.',
               'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.',
               'v1.8.0: Family Hub → Members — પરિવારના સભ્યો, લાઇવ ઉંમર (વર્ષ•મહિના•દિવસ•કલાક + કુલ દિવસ), આગામી જન્મદિવસ કાઉન્ટડાઉન, બ્લડ ગ્રુપ, WA વિશ, વાર્ષિક .ics રિમાઇન્ડર અને એનિવર્સરી / ખાસ તારીખો.',
-              'v1.9.0: Selective Backup & Restore (.json) — ચેકબોક્સથી ફક્ત પસંદ કરેલ ફીચર્સ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp પર .json ફાઇલ તરીકે શેર કે રિસ્ટોર કરો (Replace/Merge). બાકીનો ડેટા સુરક્ષિત રહેશે.'
+              'v1.9.0: Selective Backup & Restore — ચેકબોક્સથી ફક્ત પસંદ કરેલ ફીચર્સ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp પર બેકઅપ ફાઇલ તરીકે શેર કે રિસ્ટોર કરો (Replace/Merge). બાકીનો ડેટા સુરક્ષિત રહેશે.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.9.6',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.9.9',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14467,7 +14467,7 @@
               'Multi-Month Utility Bills: ਬਿੱਲ ਜੋੜਦੇ ਸਮੇਂ 1, 2 (ਬਿਜਲੀ), 3 (Wi-Fi), 6 ਜਾਂ 12 ਮਹੀਨੇ ਚੁਣੋ — ਤੁਰੰਤ ਮਹੀਨਾਵਾਰ ਖਰਚ (₹/mo) ਅਤੇ Next Due ਤਰੀਕ ਦਿਖੇਗੀ। | Services & Contacts → On-Call Contacts ਵਿੱਚ ਪਲੰਬਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, Wi-Fi ਅਤੇ ਮਕਾਨ ਮਾਲਕ ਦੇ ਨੰਬਰ ਸੇਵ ਕਰੋ।',
               'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.',
               'v1.8.0: Family Hub → Members — ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ, ਲਾਈਵ ਉਮਰ (ਸਾਲ•ਮਹੀਨੇ•ਦਿਨ•ਘੰਟੇ + ਕੁੱਲ ਦਿਨ), ਅਗਲਾ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ, ਬਲੱਡ ਗਰੁੱਪ, WA ਵਿਸ਼, ਸਾਲਾਨਾ .ics ਰੀਮਾਈਂਡਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ / ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ।',
-              'v1.9.0: Selective Backup & Restore (.json) — ਚੈਕਬਾਕਸ ਨਾਲ ਸਿਰਫ਼ ਚੁਣੇ ਫੀਚਰ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp ਤੇ .json ਫ਼ਾਈਲ ਵਜੋਂ ਸ਼ੇਅਰ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ (Replace/Merge)। ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।'
+              'v1.9.0: Selective Backup & Restore — ਚੈਕਬਾਕਸ ਨਾਲ ਸਿਰਫ਼ ਚੁਣੇ ਫੀਚਰ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp ਤੇ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਵਜੋਂ ਸ਼ੇਅਰ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ (Replace/Merge)। ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।'
             ]
           }
         ]
@@ -15246,7 +15246,7 @@
         'क्वालिटी अलर्ट (Sour/Short)': 'क्वालिटी अलर्ट (खराब/कम)',
         'किसे भेजना है (Select Contact)': 'किसे भेजना है (संपर्क चुनें)',
         'मंथली बिल': 'मंथली बिल',
-        'बैकअप और रीस्टोर (JSON Backup)': 'बैकअप और रीस्टोर (JSON बैकअप)',
+        'बैकअप और रीस्टोर (Backup File)': 'बैकअप और रीस्टोर (बैकअप फ़ाइल)',
         'बैकअप डाउनलोड': 'बैकअप डाउनलोड',
         'बैकअप रीस्टोर': 'बैकअप रीस्टोर',
         'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'मिड-मंथ रेट बदलाव',
@@ -15261,7 +15261,7 @@
         'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'Send To (Select Contact)',
         'मंथली बिल': 'Monthly Bill',
-        'बैकअप और रीस्टोर (JSON Backup)': 'Backup & Restore (JSON Backup)',
+        'बैकअप और रीस्टोर (Backup File)': 'Backup & Restore (Backup File)',
         'बैकअप डाउनलोड': 'Download Backup',
         'बैकअप रीस्टोर': 'Restore Backup',
         'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'Mid-Month Rate Revision',
@@ -15276,7 +15276,7 @@
         'क्वालिटी अलर्ट (Sour/Short)': 'Quality Alert (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'Kise Bhejna Hai (Select Contact)',
         'मंथली बिल': 'Monthly Bill',
-        'बैकअप और रीस्टोर (JSON Backup)': 'Backup & Restore (JSON Backup)',
+        'बैकअप और रीस्टोर (Backup File)': 'Backup & Restore (Backup File)',
         'बैकअप डाउनलोड': 'Backup Download',
         'बैकअप रीस्टोर': 'Backup Restore',
         'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'Mid-Month Rate Revision',
@@ -15291,7 +15291,7 @@
         'क्वालिटी अलर्ट (Sour/Short)': 'నాణ్యత అలర్ట్ (Sour/Short)',
         'किसे भेजना है (Select Contact)': 'ఎవరికి పంపాలి (Select Contact)',
         'मंथली बिल': 'నెలవారీ బిల్లు',
-        'बैकअप और रीस्टोर (JSON Backup)': 'బ్యాకప్ & రీస్టోర్ (JSON Backup)',
+        'बैकअप और रीस्टोर (Backup File)': 'బ్యాకప్ & రీస్టోర్ (Backup File)',
         'बैकअप डाउनलोड': 'బ్యాకప్ డౌన్‌లోడ్',
         'बैकअप रीस्टोर': 'బ్యాకప్ రీస్టోర్',
         'मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)': 'మధ్య-నెల ధర మార్పు',
@@ -16425,7 +16425,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.9.6';
+    var APP_VERSION = '1.9.9';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16655,13 +16655,16 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.9 — User-Friendly Backup Labels (No Technical Jargon)', p: 'Removed developer-only JSON / .json labels from all visible buttons, cards, side menu, popups, and guides — replacing them with simple Backup File / Share File / Import File wording across all 6 languages while keeping file format compatibility untouched.' },
+            { h: 'v1.9.8 — Simplified 7-Item Side Menu', p: 'Simplified the overwhelming 17-item Side Drawer into 7 clean, calm hub links (Home & Daily, Milk & Bills, Family Hub, Services & Contacts, Notes & Partner, Backup & Restore, User Guide & Manual) across all 6 languages.' },
+            { h: 'v1.9.7 — Cleaner Home Screen & Clickable Date / Today Cost', p: 'Removed the duplicate bottom Monthly Bill, Kids & Home Notes, Partner Quick Message, and Family Hub shortcut cards inside More tools & recent log. Made Today\'s Cost (₹180) open the exact same Billing view and Today\'s Date open the full Milk Calendar.' },
             { h: 'v1.9.6 — Critical Startup Crash Fix (Backup Listeners)', p: 'Fixed an uncaught null listener crash from the removed exportBackupBtn & importBackupInput IDs after merging Device & Selective Backup in v1.9.5 — UI and all saved data now load cleanly.' },
             { h: 'v1.9.5 — Unified Device & Selective Backup Card', p: 'Merged Device Backup (Offline) and Selective Backup into one clean card (all checked = full backup) and removed the duplicate Share Dairy File shortcut button.' },
-            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File (.json) & Import File (.json) card right below the Milk Calendar in Ledger (all 6 languages).' },
-            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File (.json) & Import File (.json) buttons.' },
-            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import (.json) and Send on WA stay clean and uncluttered.' },
+            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File & Import File card right below the Milk Calendar in Ledger (all 6 languages).' },
+            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File & Import File buttons.' },
+            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import and Send on WA stay clean and uncluttered.' },
             { h: 'v1.9.1 — Full Readable Family Tabs & Scrollable Lists', p: 'Fixed truncated Members tab label in Family Daily-Life Hub by switching sub-tabs to a smooth horizontal scroll bar (zero text cutoff in all 6 languages), and added compact ~3–4 item vertical scrolling to Utility Bills, Expenses, Vehicle/AMC, Medicines, Doctor Visits, Fees & Family Members lists.' },
-            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing (.json)', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap .json file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
+            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap backup file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
             { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
@@ -16678,8 +16681,8 @@
             { h: 'v1.3.2 — Top 6 LPG Providers (Editable Defaults) & 1906 Emergency', p: 'Pre-filled verified default booking numbers for Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas, and Reliance Gas—every field is editable with Reset Default inside ⚙️ Agency Setup, plus a 1-tap 1906 LPG leak emergency button.' },
             { h: 'v1.3.1 — Official LPG Booking Shortcuts & Clean Bills Card', p: 'Auto-populates official missed-call, WhatsApp & web portal booking shortcuts for Indane, HP Gas, and Bharat Gas right inside the Gas Cylinder Tracker, and cleaned up duplicate Gas Cylinder wording from Utility & Monthly Bills.' },
             { h: 'v1.3.0 — Complete Gas Cylinder Tracker', p: 'Added a dedicated Gas Cylinder Tracker with Active/Backup/Empty status, 1-tap Changed Cylinder & Received Refill (auto-adds ₹ to Bills), Agency Call/WhatsApp booking, Booked waiting alert, avg cylinder life estimate, and full cycle/monthly history.' },
-            { h: 'v1.2.8 — Merged Device Backup Card & Reset Section', p: 'Merged JSON Backup & Restore and Last 7 Days Auto-Saved snapshots into one clean Device Backup (Offline) card, keeping Google Drive separate and isolating Reset Data at the bottom.' },
-            { h: 'v1.2.7 — Unified Backup & Restore Hub', p: 'Moved Google Drive Auto-Backup, Daily Local Auto-Snapshots (7 days), JSON Backup, and Reset Data together into one clean Backup, Restore & Data screen so everything is in one place.' },
+            { h: 'v1.2.8 — Merged Device Backup Card & Reset Section', p: 'Merged Backup & Restore and Last 7 Days Auto-Saved snapshots into one clean Device Backup (Offline) card, keeping Google Drive separate and isolating Reset Data at the bottom.' },
+            { h: 'v1.2.7 — Unified Backup & Restore Hub', p: 'Moved Google Drive Auto-Backup, Daily Local Auto-Snapshots (7 days), Backup File, and Reset Data together into one clean Backup, Restore & Data screen so everything is in one place.' },
             { h: 'v1.2.6 — Snapshots in Settings → More & Backup/Restore Confirm Popups', p: 'Fixed Daily Local Auto-Snapshots placement inside Settings → More (instead of Basic) and added styled in-app confirmation popups for all Backup and Restore buttons (JSON, Google Drive, and Local Snapshots).' },
             { h: 'v1.2.5 — 7-Day Local Auto-Snapshots & Drive Backup Due Reminder', p: 'Automatically saves a daily offline local snapshot (keeps last 7 days for 1-tap restore) and shows a dismissible Backup Due reminder when your linked Google Drive token expires before today’s backup.' },
             { h: 'v1.2.4 — Persistent Drive Link State & Bottom About Card', p: 'Fixed Google Drive showing Not Connected after 1-hour OAuth token expiry (now shows Linked • Resume and keeps Disconnect visible), moved About & Policies to the very bottom of Settings → More, and listed Home/Lock Screen Widgets & Smart Voice Reminders under Upcoming Native App features.' },
@@ -16745,13 +16748,16 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.9 — User-Friendly Backup Labels (No Technical Jargon)', p: 'Removed developer-only JSON / .json labels from all visible buttons, cards, side menu, popups, and guides — replacing them with simple Backup File / Share File / Import File wording across all 6 languages while keeping file format compatibility untouched.' },
+            { h: 'v1.9.8 — Simplified 7-Item Side Menu', p: 'Simplified the overwhelming 17-item Side Drawer into 7 clean, calm hub links (Home & Daily, Milk & Bills, Family Hub, Services & Contacts, Notes & Partner, Backup & Restore, User Guide & Manual) across all 6 languages.' },
+            { h: 'v1.9.7 — Cleaner Home Screen & Clickable Date / Today Cost', p: 'Removed the duplicate bottom Monthly Bill, Kids & Home Notes, Partner Quick Message, and Family Hub shortcut cards inside More tools & recent log. Made Today\'s Cost (₹180) open the exact same Billing view and Today\'s Date open the full Milk Calendar.' },
             { h: 'v1.9.6 — Critical Startup Crash Fix (Backup Listeners)', p: 'Fixed an uncaught null listener crash from the removed exportBackupBtn & importBackupInput IDs after merging Device & Selective Backup in v1.9.5 — UI and all saved data now load cleanly.' },
             { h: 'v1.9.5 — Unified Device & Selective Backup Card', p: 'Merged Device Backup (Offline) and Selective Backup into one clean card (all checked = full backup) and removed the duplicate Share Dairy File shortcut button.' },
-            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File (.json) & Import File (.json) card right below the Milk Calendar in Ledger (all 6 languages).' },
-            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File (.json) & Import File (.json) buttons.' },
-            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import (.json) and Send on WA stay clean and uncluttered.' },
+            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File & Import File card right below the Milk Calendar in Ledger (all 6 languages).' },
+            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File & Import File buttons.' },
+            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import and Send on WA stay clean and uncluttered.' },
             { h: 'v1.9.1 — Full Readable Family Tabs & Scrollable Lists', p: 'Fixed truncated Members tab label in Family Daily-Life Hub by switching sub-tabs to a smooth horizontal scroll bar (zero text cutoff in all 6 languages), and added compact ~3–4 item vertical scrolling to Utility Bills, Expenses, Vehicle/AMC, Medicines, Doctor Visits, Fees & Family Members lists.' },
-            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing (.json)', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap .json file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
+            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap backup file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
             { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
@@ -16768,8 +16774,8 @@
             { h: 'v1.3.2 — Top 6 LPG Providers (Editable Defaults) & 1906 Emergency', p: 'Pre-filled verified default booking numbers for Indane, HP Gas, Bharat Gas, Supergas, TotalEnergies Gas, and Reliance Gas—every field is editable with Reset Default inside ⚙️ Agency Setup, plus a 1-tap 1906 LPG leak emergency button.' },
             { h: 'v1.3.1 — Official LPG Booking Shortcuts & Clean Bills Card', p: 'Auto-populates official missed-call, WhatsApp & web portal booking shortcuts for Indane, HP Gas, and Bharat Gas right inside the Gas Cylinder Tracker, and cleaned up duplicate Gas Cylinder wording from Utility & Monthly Bills.' },
             { h: 'v1.3.0 — Complete Gas Cylinder Tracker', p: 'Added a dedicated Gas Cylinder Tracker with Active/Backup/Empty status, 1-tap Changed Cylinder & Received Refill (auto-adds ₹ to Bills), Agency Call/WhatsApp booking, Booked waiting alert, avg cylinder life estimate, and full cycle/monthly history.' },
-            { h: 'v1.2.8 — Merged Device Backup Card & Reset Section', p: 'Merged JSON Backup & Restore and Last 7 Days Auto-Saved snapshots into one clean Device Backup (Offline) card, keeping Google Drive separate and isolating Reset Data at the bottom.' },
-            { h: 'v1.2.7 — Unified Backup & Restore Hub', p: 'Moved Google Drive Auto-Backup, Daily Local Auto-Snapshots (7 days), JSON Backup, and Reset Data together into one clean Backup, Restore & Data screen so everything is in one place.' },
+            { h: 'v1.2.8 — Merged Device Backup Card & Reset Section', p: 'Merged Backup & Restore and Last 7 Days Auto-Saved snapshots into one clean Device Backup (Offline) card, keeping Google Drive separate and isolating Reset Data at the bottom.' },
+            { h: 'v1.2.7 — Unified Backup & Restore Hub', p: 'Moved Google Drive Auto-Backup, Daily Local Auto-Snapshots (7 days), Backup File, and Reset Data together into one clean Backup, Restore & Data screen so everything is in one place.' },
             { h: 'v1.2.6 — Snapshots in Settings → More & Backup/Restore Confirm Popups', p: 'Fixed Daily Local Auto-Snapshots placement inside Settings → More (instead of Basic) and added styled in-app confirmation popups for all Backup and Restore buttons (JSON, Google Drive, and Local Snapshots).' },
             { h: 'v1.2.5 — 7-Day Local Auto-Snapshots & Drive Backup Due Reminder', p: 'Automatically saves a daily offline local snapshot (keeps last 7 days for 1-tap restore) and shows a dismissible Backup Due reminder when your linked Google Drive token expires before today’s backup.' },
             { h: 'v1.2.4 — Persistent Drive Link State & Bottom About Card', p: 'Fixed Google Drive showing Not Connected after 1-hour OAuth token expiry (now shows Linked • Resume and keeps Disconnect visible), moved About & Policies to the very bottom of Settings → More, and listed Home/Lock Screen Widgets & Smart Voice Reminders under Upcoming Native App features.' },
@@ -17271,10 +17277,10 @@
         lsSaveTitle: 'Save Local Snapshot?',
         lsSaveMsg: "This will save today's offline snapshot inside the app (keeps last 7 days).",
         lsSaveBtn: 'Save Snapshot',
-        jsonExpTitle: 'Download JSON Backup?',
+        jsonExpTitle: 'Download Backup File?',
         jsonExpMsg: 'A complete backup file of your app data will be downloaded to your device.',
         jsonExpBtn: 'Download',
-        jsonImpTitle: 'Restore JSON Backup?',
+        jsonImpTitle: 'Restore Backup File?',
         jsonImpMsg: 'Your current app data will be replaced using: ',
         jsonImpBtn: 'Restore'
       },
@@ -17288,10 +17294,10 @@
         lsSaveTitle: 'लोकल स्नैपशॉट सेव करें?',
         lsSaveMsg: 'आज का ऑफ़लाइन स्नैपशॉट ऐप के अंदर सेव हो जाएगा (आख़िरी 7 दिन सुरक्षित)।',
         lsSaveBtn: 'सेव करें',
-        jsonExpTitle: 'JSON बैकअप डाउनलोड करें?',
+        jsonExpTitle: 'बैकअप फ़ाइल डाउनलोड करें?',
         jsonExpMsg: 'आपके पूरे डेटा की बैकअप फ़ाइल आपके फ़ोन में डाउनलोड होगी।',
         jsonExpBtn: 'डाउनलोड करें',
-        jsonImpTitle: 'JSON बैकअप रीस्टोर करें?',
+        jsonImpTitle: 'बैकअप फ़ाइल रीस्टोर करें?',
         jsonImpMsg: 'आपका मौजूदा डेटा इस फ़ाइल से बदल दिया जाएगा: ',
         jsonImpBtn: 'रीस्टोर करें'
       },
@@ -17305,10 +17311,10 @@
         lsSaveTitle: 'Local Snapshot Save Karein?',
         lsSaveMsg: 'Aaj ka offline snapshot app ke andar save ho jayega (last 7 din safe).',
         lsSaveBtn: 'Save',
-        jsonExpTitle: 'JSON Backup Download Karein?',
+        jsonExpTitle: 'Backup File Download Karein?',
         jsonExpMsg: 'Aapke poore data ki backup file phone mein download hogi.',
         jsonExpBtn: 'Download',
-        jsonImpTitle: 'JSON Backup Restore Karein?',
+        jsonImpTitle: 'Backup File Restore Karein?',
         jsonImpMsg: 'Aapka current data is file se replace ho jayega: ',
         jsonImpBtn: 'Restore'
       },
@@ -18483,12 +18489,12 @@
   <script>
     /* ===== v140: Gujarati (gu) Full UI Support + 5-Language Device Backup/Reset Card Sync ===== */
     var V140_BACKUP_I18N = {
-      en: { devTitle: 'Device Backup (Offline)', devSub: 'Download a .json file — safe even after uninstall or phone change', dl: 'Download File (.json)', rst: 'Restore File (.json)', rstTitle: 'Reset Data', rstSub: 'Only use these if you want to load demo data or erase everything', sample: 'Reload Sample Data', clear: 'Clear All Data', utilTitle: 'Utility & Monthly Bills', utilBtn: '+ Add Bill' },
-      hi: { devTitle: 'डिवाइस बैकअप (ऑफ़लाइन)', devSub: '.json फ़ाइल डाउनलोड करें — ऐप uninstall होने पर भी सुरक्षित', dl: 'फ़ाइल डाउनलोड (.json)', rst: 'फ़ाइल रीस्टोर (.json)', rstTitle: 'डेटा रीसेट करें', rstSub: 'सिर्फ़ डेमो डेटा लोड करने या सब कुछ मिटाने के लिए', sample: 'सैंपल डेटा रीलोड', clear: 'सारा डेटा मिटाएँ', utilTitle: 'यूटिलिटी और मासिक बिल', utilBtn: '+ बिल जोड़ें' },
-      hinglish: { devTitle: 'Device Backup (Offline)', devSub: '.json file download karein — uninstall ke baad bhi safe', dl: 'Download File (.json)', rst: 'Restore File (.json)', rstTitle: 'Reset Data', rstSub: 'Sirf demo data load karne ya sab mitane ke liye', sample: 'Sample Data Reload', clear: 'Saara Data Mitayein', utilTitle: 'Utility & Monthly Bills', utilBtn: '+ Bill Add Karein' },
-      te: { devTitle: 'పరికర బ్యాకప్ (ఆఫ్‌లైన్)', devSub: '.json ఫైల్ డౌన్‌లోడ్ చేయండి — అన్‌ఇన్‌స్టాల్ చేసినా సురక్షితం', dl: 'ఫైల్ డౌన్‌లోడ్ (.json)', rst: 'ఫైల్ రీస్టోర్ (.json)', rstTitle: 'డేటా రీసెట్', rstSub: 'డెమో డేటా লোడ్ చేయడానికి లేదా అన్నీ తొలగించడానికి మాత్రమే', sample: 'శాంపిల్ డేటా రీలోడ్', clear: 'మొత్తం డేటా తొలగించు', utilTitle: 'యుటిలిటీ & నెలవారీ బిల్లులు', utilBtn: '+ బిల్లు జోడించు' },
-      gu: { devTitle: 'ડિવાઇસ બેકઅપ (ઓફલાઇન)', devSub: '.json ફાઇલ ડાઉનલોડ કરો — એપ અનઇન્સ્ટોલ થાય તો પણ સુરક્ષિત', dl: 'ફાઇલ ડાઉનલોડ (.json)', rst: 'ફાઇલ રીસ્ટોર (.json)', rstTitle: 'ડેટા રીસેટ કરો', rstSub: 'ફક્ત ડેમો ડેટા લોડ કરવા અથવા બધું ભૂંસવા માટે', sample: 'સેમ્પલ ડેટા રીલોડ', clear: 'બધો ડેટા ભૂંસો', utilTitle: 'યુટિલિટી અને માસિક બિલ', utilBtn: '+ બિલ ઉમેરો' },
-      pa: { devTitle: 'ਡਿਵਾਈਸ ਬੈਕਅੱਪ (ਆਫ਼ਲਾਈਨ)', devSub: '.json ਫਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ — ਅਨਇੰਸਟੌਲ ਹੋਣ ਤੇ ਵੀ ਸੁਰੱਖਿਅਤ', dl: 'ਫਾਈਲ ਡਾਊਨਲੋਡ (.json)', rst: 'ਫਾਈਲ ਰੀਸਟੋਰ (.json)', rstTitle: 'ਡੇਟਾ ਰੀਸੈੱਟ ਕਰੋ', rstSub: 'ਸਿਰਫ਼ ਡੈਮੋ ਡੇਟਾ ਲੋਡ ਕਰਨ ਜਾਂ ਸਭ ਮਿਟਾਉਣ ਲਈ', sample: 'ਸੈਂਪਲ ਡੇਟਾ ਰੀਲੋਡ', clear: 'ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ', utilTitle: 'ਯੂਟਿਲਿਟੀ ਅਤੇ ਮਹੀਨਾਵਾਰ ਬਿੱਲ', utilBtn: '+ ਬਿੱਲ ਜੋੜੋ' }
+      en: { devTitle: 'Device Backup (Offline)', devSub: 'Download a backup file — safe even after uninstall or phone change', dl: 'Download File', rst: 'Restore File', rstTitle: 'Reset Data', rstSub: 'Only use these if you want to load demo data or erase everything', sample: 'Reload Sample Data', clear: 'Clear All Data', utilTitle: 'Utility & Monthly Bills', utilBtn: '+ Add Bill' },
+      hi: { devTitle: 'डिवाइस बैकअप (ऑफ़लाइन)', devSub: 'बैकअप फ़ाइल डाउनलोड करें — ऐप uninstall होने पर भी सुरक्षित', dl: 'फ़ाइल डाउनलोड', rst: 'फ़ाइल रीस्टोर', rstTitle: 'डेटा रीसेट करें', rstSub: 'सिर्फ़ डेमो डेटा लोड करने या सब कुछ मिटाने के लिए', sample: 'सैंपल डेटा रीलोड', clear: 'सारा डेटा मिटाएँ', utilTitle: 'यूटिलिटी और मासिक बिल', utilBtn: '+ बिल जोड़ें' },
+      hinglish: { devTitle: 'Device Backup (Offline)', devSub: 'backup file download karein — uninstall ke baad bhi safe', dl: 'Download File', rst: 'Restore File', rstTitle: 'Reset Data', rstSub: 'Sirf demo data load karne ya sab mitane ke liye', sample: 'Sample Data Reload', clear: 'Saara Data Mitayein', utilTitle: 'Utility & Monthly Bills', utilBtn: '+ Bill Add Karein' },
+      te: { devTitle: 'పరికర బ్యాకప్ (ఆఫ్‌లైన్)', devSub: 'బ్యాకప్ ఫైల్ డౌన్‌లోడ్ చేయండి — అన్‌ఇన్‌స్టాల్ చేసినా సురక్షితం', dl: 'ఫైల్ డౌన్‌లోడ్', rst: 'ఫైల్ రీస్టోర్', rstTitle: 'డేటా రీసెట్', rstSub: 'డెమో డేటా লোడ్ చేయడానికి లేదా అన్నీ తొలగించడానికి మాత్రమే', sample: 'శాంపిల్ డేటా రీలోడ్', clear: 'మొత్తం డేటా తొలగించు', utilTitle: 'యుటిలిటీ & నెలవారీ బిల్లులు', utilBtn: '+ బిల్లు జోడించు' },
+      gu: { devTitle: 'ડિવાઇસ બેકઅપ (ઓફલાઇન)', devSub: 'બેકઅપ ફાઇલ ડાઉનલોડ કરો — એપ અનઇન્સ્ટોલ થાય તો પણ સુરક્ષિત', dl: 'ફાઇલ ડાઉનલોડ', rst: 'ફાઇલ રીસ્ટોર', rstTitle: 'ડેટા રીસેટ કરો', rstSub: 'ફક્ત ડેમો ડેટા લોડ કરવા અથવા બધું ભૂંસવા માટે', sample: 'સેમ્પલ ડેટા રીલોડ', clear: 'બધો ડેટા ભૂંસો', utilTitle: 'યુટિલિટી અને માસિક બિલ', utilBtn: '+ બિલ ઉમેરો' },
+      pa: { devTitle: 'ਡਿਵਾਈਸ ਬੈਕਅੱਪ (ਆਫ਼ਲਾਈਨ)', devSub: '.json ਫਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ — ਅਨਇੰਸਟੌਲ ਹੋਣ ਤੇ ਵੀ ਸੁਰੱਖਿਅਤ', dl: 'ਫਾਈਲ ਡਾਊਨਲੋਡ', rst: 'ਫਾਈਲ ਰੀਸਟੋਰ', rstTitle: 'ਡੇਟਾ ਰੀਸੈੱਟ ਕਰੋ', rstSub: 'ਸਿਰਫ਼ ਡੈਮੋ ਡੇਟਾ ਲੋਡ ਕਰਨ ਜਾਂ ਸਭ ਮਿਟਾਉਣ ਲਈ', sample: 'ਸੈਂਪਲ ਡੇਟਾ ਰੀਲੋਡ', clear: 'ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ', utilTitle: 'ਯੂਟਿਲਿਟੀ ਅਤੇ ਮਹੀਨਾਵਾਰ ਬਿੱਲ', utilBtn: '+ ਬਿੱਲ ਜੋੜੋ' }
     };
     V140_BACKUP_I18N.te.rstSub = 'డెమో డేటా లోడ్ చేయడానికి లేదా అన్నీ తొలగించడానికి మాత్రమే';
 
@@ -19904,7 +19910,7 @@
     <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 space-y-3 max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
-          <h3 id="srTitleV190" class="text-sm font-extrabold text-slate-900">Selective Restore (.json)</h3>
+          <h3 id="srTitleV190" class="text-sm font-extrabold text-slate-900">Selective Restore</h3>
           <p id="srMetaV190" class="text-[10.5px] text-slate-500 mt-0.5"></p>
         </div>
         <button type="button" onclick="closeSelRestoreModalV190()" class="text-slate-400 hover:text-slate-700 font-black text-base px-1">×</button>
@@ -19932,20 +19938,20 @@
   (function() {
     var V190_I18N = {
       en: {
-        title: '🎯 Selective Backup & Share (.json)',
+        title: '🎯 Selective Backup & Share',
         sub: 'Choose exact features to share/download or restore — other data stays untouched.',
         all: 'All', none: 'Clear',
-        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download (.json)',
-        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective (.json)',
-        mfTitle: 'Share / Import Milk Calendar (.json)', mfSub: 'Share file with family on WhatsApp or import from phone', gasShare: '📤 Share File (.json)', gasImport: '📥 Import File (.json)',
-        srTitle: 'Selective Restore (.json)',
+        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download',
+        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective',
+        mfTitle: 'Share / Import Milk Calendar', mfSub: 'Share file with family on WhatsApp or import from phone', gasShare: '📤 Share File', gasImport: '📥 Import File',
+        srTitle: 'Selective Restore',
         srHint: 'Only checked sections will be restored. Other data on your phone stays untouched.',
         modeRep: 'Replace checked sections', modeMrg: 'Merge into checked sections (keeps existing)',
         srApply: 'Restore Checked', srCancel: 'Cancel',
         pickOne: 'Select at least one section first.',
         sharedOk: 'File ready to share!',
-        dlFallback: 'Downloaded .json file! Share it directly on WhatsApp.',
-        badFile: 'Could not read this .json backup file.',
+        dlFallback: 'Downloaded backup file! Share it directly on WhatsApp.',
+        badFile: 'Could not read this backup file.',
         restoredOk: 'Restored selected sections successfully!',
         notInFile: 'Not in file',
         secs: {
@@ -19959,19 +19965,19 @@
         }
       },
       hi: {
-        title: '🎯 चुनिंदा बैकअप व शेयर (.json)',
+        title: '🎯 चुनिंदा बैकअप व शेयर',
         sub: 'सिर्फ़ चुने हुए फीचर्स शेयर/डाउनलोड या रिस्टोर करें — बाकी डेटा बिल्कुल सुरक्षित रहेगा।',
         all: 'सभी', none: 'हटाएँ',
-        shareBtn: '📤 फ़ाइल शेयर (WA)', dlBtn: '⬇️ डाउनलोड (.json)',
-        quickDairy: '🥛 डायरी फ़ाइल शेयर', restoreBtn: '📥 चुनिंदा रिस्टोर (.json)',
-        mfTitle: 'दूध कैलेंडर शेयर / इम्पोर्ट (.json)', mfSub: 'फ़ैमिली को WhatsApp पर फ़ाइल भेजें या फ़ोन से इम्पोर्ट करें', gasShare: '📤 फ़ाइल शेयर (.json)', gasImport: '📥 फ़ाइल इम्पोर्ट (.json)',
-        srTitle: 'चुनिंदा रिस्टोर (.json)',
+        shareBtn: '📤 फ़ाइल शेयर (WA)', dlBtn: '⬇️ डाउनलोड',
+        quickDairy: '🥛 डायरी फ़ाइल शेयर', restoreBtn: '📥 चुनिंदा रिस्टोर',
+        mfTitle: 'दूध कैलेंडर शेयर / इम्पोर्ट', mfSub: 'फ़ैमिली को WhatsApp पर फ़ाइल भेजें या फ़ोन से इम्पोर्ट करें', gasShare: '📤 फ़ाइल शेयर', gasImport: '📥 फ़ाइल इम्पोर्ट',
+        srTitle: 'चुनिंदा रिस्टोर',
         srHint: 'सिर्फ़ टिक किए गए सेक्शन ही अपडेट होंगे। फ़ोन का बाकी डेटा वैसा ही रहेगा।',
         modeRep: 'चुने हुए सेक्शन बदलें (Replace)', modeMrg: 'मौजूदा डेटा में जोड़ें (Merge)',
         srApply: 'चुनिंदा रिस्टोर करें', srCancel: 'रद्द करें',
         pickOne: 'कम से कम एक सेक्शन चुनें।',
         sharedOk: 'फ़ाइल शेयर के लिए तैयार है!',
-        dlFallback: '.json फ़ाइल डाउनलोड हो गई! इसे WhatsApp पर डॉक्यूमेंट के रूप में भेज दें।',
+        dlFallback: 'बैकअप फ़ाइल डाउनलोड हो गई! इसे WhatsApp पर डॉक्यूमेंट के रूप में भेज दें।',
         badFile: 'यह .json बैकअप फ़ाइल पढ़ी नहीं जा सकी।',
         restoredOk: 'चुने हुए सेक्शन सफलतापूर्वक रिस्टोर हो गए!',
         notInFile: 'फ़ाइल में नहीं',
@@ -19986,19 +19992,19 @@
         }
       },
       hinglish: {
-        title: '🎯 Selective Backup & Share (.json)',
+        title: '🎯 Selective Backup & Share',
         sub: 'Sirf choose kiye features share/download ya restore karein — baaki data untouched rahega.',
         all: 'All', none: 'Clear',
-        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download (.json)',
-        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective (.json)',
-        mfTitle: 'Milk Calendar Share / Import (.json)', mfSub: 'Family ko WhatsApp pe file bhejein ya phone se import karein', gasShare: '📤 Share File (.json)', gasImport: '📥 Import File (.json)',
-        srTitle: 'Selective Restore (.json)',
+        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download',
+        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective',
+        mfTitle: 'Milk Calendar Share / Import', mfSub: 'Family ko WhatsApp pe file bhejein ya phone se import karein', gasShare: '📤 Share File', gasImport: '📥 Import File',
+        srTitle: 'Selective Restore',
         srHint: 'Sirf checked sections hi update honge. Baaki data safe & untouched rahega.',
         modeRep: 'Checked sections replace karein', modeMrg: 'Existing data mein merge karein',
         srApply: 'Restore Checked', srCancel: 'Cancel',
         pickOne: 'Kam se kam ek section select karein.',
         sharedOk: 'File share ke liye ready hai!',
-        dlFallback: '.json file download ho gayi! Isse seedha WhatsApp pe document bhej dein.',
+        dlFallback: 'backup file download ho gayi! Isse seedha WhatsApp pe document bhej dein.',
         badFile: 'Yeh .json backup file read nahi ho saki.',
         restoredOk: 'Selected sections restore ho gaye!',
         notInFile: 'File mein nahi',
@@ -20013,19 +20019,19 @@
         }
       },
       te: {
-        title: '🎯 ఎంపిక చేసిన బ్యాకప్ & షేర్ (.json)',
+        title: '🎯 ఎంపిక చేసిన బ్యాకప్ & షేర్',
         sub: 'కావలసిన ఫీచర్లను మాత్రమే షేర్ లేదా రీస్టోర్ చేయండి — మిగిలిన డేటా సురక్షితంగా ఉంటుంది.',
         all: 'అన్నీ', none: 'క్లియర్',
-        shareBtn: '📤 ఫైల్ షేర్ (WA)', dlBtn: '⬇️ డౌన్‌లోడ్ (.json)',
-        quickDairy: '🥛 డెయిరీ ఫైల్ షేర్', restoreBtn: '📥 ఎంపిక రీస్టోర్ (.json)',
-        mfTitle: 'పాల క్యాలెండర్ షేర్ / ఇంపోర్ట్ (.json)', mfSub: 'కుటుంబానికి WhatsApp‌లో ఫైల్ పంపండి లేదా ఫోన్ నుండి ఇంపోర్ట్ చేయండి', gasShare: '📤 ఫైల్ షేర్ (.json)', gasImport: '📥 ఫైల్ ఇంపోర్ట్ (.json)',
-        srTitle: 'ఎంపిక చేసిన రీస్టోర్ (.json)',
+        shareBtn: '📤 ఫైల్ షేర్ (WA)', dlBtn: '⬇️ డౌన్‌లోడ్',
+        quickDairy: '🥛 డెయిరీ ఫైల్ షేర్', restoreBtn: '📥 ఎంపిక రీస్టోర్',
+        mfTitle: 'పాల క్యాలెండర్ షేర్ / ఇంపోర్ట్', mfSub: 'కుటుంబానికి WhatsApp‌లో ఫైల్ పంపండి లేదా ఫోన్ నుండి ఇంపోర్ట్ చేయండి', gasShare: '📤 ఫైల్ షేర్', gasImport: '📥 ఫైల్ ఇంపోర్ట్',
+        srTitle: 'ఎంపిక చేసిన రీస్టోర్',
         srHint: 'టిక్ చేసిన విభాగాలు మాత్రమే అప్‌డేట్ అవుతాయి. మిగిలిన డేటా మారదు.',
         modeRep: 'టిక్ చేసినవి భర్తీ చేయి (Replace)', modeMrg: 'ఉన్న డేటాలో కలుపు (Merge)',
         srApply: 'ఎంపిక చేసినవి రీస్టోర్', srCancel: 'రద్దు',
         pickOne: 'కనీసం ఒక విభాగాన్ని ఎంచుకోండి.',
         sharedOk: 'ఫైల్ షేర్ సిద్ధంగా ఉంది!',
-        dlFallback: '.json ఫైల్ డౌన్‌లోడ్ అయింది! దీన్ని WhatsApp‌లో పంపండి.',
+        dlFallback: 'బ్యాకప్ ఫైల్ డౌన్‌లోడ్ అయింది! దీన్ని WhatsApp‌లో పంపండి.',
         badFile: 'ఈ .json బ్యాకప్ ఫైల్ చదవలేకపోయాము.',
         restoredOk: 'ఎంపిక చేసిన విభాగాలు రీస్టోర్ అయ్యాయి!',
         notInFile: 'ఫైల్‌లో లేదు',
@@ -20040,19 +20046,19 @@
         }
       },
       gu: {
-        title: '🎯 પસંદ કરેલ બેકઅપ અને શેર (.json)',
+        title: '🎯 પસંદ કરેલ બેકઅપ અને શેર',
         sub: 'ફક્ત પસંદ કરેલ ફીચર્સ શેર/ડાઉનલોડ કે રિસ્ટોર કરો — બાકીનો ડેટા સુરક્ષિત રહેશે.',
         all: 'બધા', none: 'ક્લિયર',
-        shareBtn: '📤 ફાઇલ શેર (WA)', dlBtn: '⬇️ ડાઉનલોડ (.json)',
-        quickDairy: '🥛 ડેરી ફાઇલ શેર', restoreBtn: '📥 પસંદગી મુજબ રિસ્ટોર (.json)',
-        mfTitle: 'દૂધ કેલેન્ડર શેર / ઇમ્પોર્ટ (.json)', mfSub: 'પરિવારને WhatsApp પર ફાઇલ મોકલો અથવા ફોનમાંથી ઇમ્પોર્ટ કરો', gasShare: '📤 ફાઇલ શેર (.json)', gasImport: '📥 ફાઇલ ઇમ્પોર્ટ (.json)',
-        srTitle: 'પસંદગી મુજબ રિસ્ટોર (.json)',
+        shareBtn: '📤 ફાઇલ શેર (WA)', dlBtn: '⬇️ ડાઉનલોડ',
+        quickDairy: '🥛 ડેરી ફાઇલ શેર', restoreBtn: '📥 પસંદગી મુજબ રિસ્ટોર',
+        mfTitle: 'દૂધ કેલેન્ડર શેર / ઇમ્પોર્ટ', mfSub: 'પરિવારને WhatsApp પર ફાઇલ મોકલો અથવા ફોનમાંથી ઇમ્પોર્ટ કરો', gasShare: '📤 ફાઇલ શેર', gasImport: '📥 ફાઇલ ઇમ્પોર્ટ',
+        srTitle: 'પસંદગી મુજબ રિસ્ટોર',
         srHint: 'ફક્ત ટિક કરેલ વિભાગો જ અપડેટ થશે. બાકીનો ડેટા એવો જ રહેશે.',
         modeRep: 'પસંદ કરેલ વિભાગો બદલો (Replace)', modeMrg: 'હાલના ડેટામાં ઉમેરો (Merge)',
         srApply: 'રિસ્ટોર કરો', srCancel: 'રદ કરો',
         pickOne: 'ઓછામાં ઓછો એક વિભાગ પસંદ કરો.',
         sharedOk: 'ફાઇલ શેર માટે તૈયાર!',
-        dlFallback: '.json ફાઇલ ડાઉનલોડ થઈ! તેને WhatsApp પર શેર કરો.',
+        dlFallback: 'બેકઅપ ફાઇલ ડાઉનલોડ થઈ! તેને WhatsApp પર શેર કરો.',
         badFile: 'આ .json બેકઅપ ફાઇલ વાંચી શકાઈ નથી.',
         restoredOk: 'પસંદ કરેલ વિભાગો રિસ્ટોર થઈ ગયા!',
         notInFile: 'ફાઇલમાં નથી',
@@ -20067,19 +20073,19 @@
         }
       },
       pa: {
-        title: '🎯 ਚੋਣਵਾਂ ਬੈਕਅੱਪ ਤੇ ਸ਼ੇਅਰ (.json)',
+        title: '🎯 ਚੋਣਵਾਂ ਬੈਕਅੱਪ ਤੇ ਸ਼ੇਅਰ',
         sub: 'ਸਿਰਫ਼ ਚੁਣੇ ਹੋਏ ਫੀਚਰ ਸ਼ੇਅਰ/ਡਾਊਨਲੋਡ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ — ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।',
         all: 'ਸਾਰੇ', none: 'ਹਟਾਓ',
-        shareBtn: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ (WA)', dlBtn: '⬇️ ਡਾਊਨਲੋਡ (.json)',
-        quickDairy: '🥛 ਡੇਅਰੀ ਫ਼ਾਈਲ ਸ਼ੇਅਰ', restoreBtn: '📥 ਚੋਣਵਾਂ ਰੀਸਟੋਰ (.json)',
-        mfTitle: 'ਦੁੱਧ ਕੈਲੰਡਰ ਸ਼ੇਅਰ / ਇੰਪੋਰਟ (.json)', mfSub: 'ਪਰਿਵਾਰ ਨੂੰ WhatsApp ਤੇ ਫ਼ਾਈਲ ਭੇਜੋ ਜਾਂ ਫ਼ੋਨ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ', gasShare: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ (.json)', gasImport: '📥 ਫ਼ਾਈਲ ਇੰਪੋਰਟ (.json)',
-        srTitle: 'ਚੋਣਵਾਂ ਰੀਸਟੋਰ (.json)',
+        shareBtn: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ (WA)', dlBtn: '⬇️ ਡਾਊਨਲੋਡ',
+        quickDairy: '🥛 ਡੇਅਰੀ ਫ਼ਾਈਲ ਸ਼ੇਅਰ', restoreBtn: '📥 ਚੋਣਵਾਂ ਰੀਸਟੋਰ',
+        mfTitle: 'ਦੁੱਧ ਕੈਲੰਡਰ ਸ਼ੇਅਰ / ਇੰਪੋਰਟ', mfSub: 'ਪਰਿਵਾਰ ਨੂੰ WhatsApp ਤੇ ਫ਼ਾਈਲ ਭੇਜੋ ਜਾਂ ਫ਼ੋਨ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ', gasShare: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ', gasImport: '📥 ਫ਼ਾਈਲ ਇੰਪੋਰਟ',
+        srTitle: 'ਚੋਣਵਾਂ ਰੀਸਟੋਰ',
         srHint: 'ਸਿਰਫ਼ ਟਿੱਕ ਕੀਤੇ ਸੈਕਸ਼ਨ ਹੀ ਅਪਡੇਟ ਹੋਣਗੇ। ਬਾਕੀ ਡੇਟਾ ਬਿਲਕੁਲ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।',
         modeRep: 'ਚੁਣੇ ਸੈਕਸ਼ਨ ਬਦਲੋ (Replace)', modeMrg: 'ਮੌਜੂਦਾ ਡੇਟਾ ਵਿੱਚ ਜੋੜੋ (Merge)',
         srApply: 'ਰੀਸਟੋਰ ਕਰੋ', srCancel: 'ਰੱਦ ਕਰੋ',
         pickOne: 'ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੈਕਸ਼ਨ ਚੁਣੋ।',
         sharedOk: 'ਫ਼ਾਈਲ ਸ਼ੇਅਰ ਲਈ ਤਿਆਰ ਹੈ!',
-        dlFallback: '.json ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ! ਇਸਨੂੰ WhatsApp ਤੇ ਭੇਜ ਦਿਓ।',
+        dlFallback: 'ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ! ਇਸਨੂੰ WhatsApp ਤੇ ਭੇਜ ਦਿਓ।',
         badFile: 'ਇਹ .json ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।',
         restoredOk: 'ਚੁਣੇ ਹੋਏ ਸੈਕਸ਼ਨ ਰੀਸਟੋਰ ਹੋ ਗਏ!',
         notInFile: 'ਫ਼ਾਈਲ ਵਿੱਚ ਨਹੀਂ',
@@ -20437,6 +20443,103 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       setTimeout(window.applyV190Lang, 350);
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    var DRW_V198 = {
+      en: {
+        today: 'Home & Daily',
+        calendar: 'Milk & Bills',
+        family: 'Family Hub (Budget, Bills & Members)',
+        services: 'Services & Contacts',
+        notes: 'Notes & Partner',
+        backup: 'Backup & Restore',
+        manual: 'User Guide & Manual'
+      },
+      hi: {
+        today: 'होम और डेली',
+        calendar: 'दूध और बिल',
+        family: 'फ़ैमिली हब (बजट, बिल व सदस्य)',
+        services: 'सर्विसेज़ और कॉन्टैक्ट्स',
+        notes: 'नोट्स और पार्टनर',
+        backup: 'बैकअप और रिस्टोर',
+        manual: 'यूज़र गाइड व मैनुअल'
+      },
+      hinglish: {
+        today: 'Home & Daily',
+        calendar: 'Milk & Bills',
+        family: 'Family Hub (Budget, Bills & Members)',
+        services: 'Services & Contacts',
+        notes: 'Notes & Partner',
+        backup: 'Backup & Restore',
+        manual: 'User Guide & Manual'
+      },
+      te: {
+        today: 'హోమ్ & డైలీ',
+        calendar: 'పాలు & బిల్లులు',
+        family: 'ఫ్యామిలీ హబ్ (బడ్జెట్, బిల్లులు & సభ్యులు)',
+        services: 'సేవలు & కాంటాక్ట్స్',
+        notes: 'నోట్స్ & పార్ట్‌నర్',
+        backup: 'బ్యాకప్ & రీస్టోర్',
+        manual: 'యూజర్ గైడ్ & మాన్యువల్'
+      },
+      gu: {
+        today: 'હોમ અને ડેઇલી',
+        calendar: 'દૂધ અને બિલ',
+        family: 'ફેમિલી હબ (બજેટ, બિલ અને સભ્યો)',
+        services: 'સર્વિસિસ અને કોન્ટેક્ટ્સ',
+        notes: 'નોટ્સ અને પાર્ટનર',
+        backup: 'બેકઅપ અને રિસ્ટોર',
+        manual: 'યુઝર ગાઇડ અને મેન્યુઅલ'
+      },
+      pa: {
+        today: 'ਹੋਮ ਅਤੇ ਡੇਲੀ',
+        calendar: 'ਦੁੱਧ ਅਤੇ ਬਿੱਲ',
+        family: 'ਫੈਮਿਲੀ ਹੱਬ (ਬਜਟ, ਬਿੱਲ ਤੇ ਮੈਂਬਰ)',
+        services: 'ਸਰਵਿਸਿਜ਼ ਅਤੇ ਕਾਂਟੈਕਟ',
+        notes: 'ਨੋਟਸ ਅਤੇ ਪਾਰਟਨਰ',
+        backup: 'ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ',
+        manual: 'ਯੂਜ਼ਰ ਗਾਈਡ ਅਤੇ ਮੈਨੂਅਲ'
+      }
+    };
+
+    window.applySimpleDrawerV198 = function() {
+      var l = (typeof getCustomerLang === 'function') ? getCustomerLang() : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      var t = DRW_V198[l] || DRW_V198.en;
+      var hideList = ['stock','checkin','vendor','pdfvault','partner','vacation','bill','baseline','rates','guide'];
+      hideList.forEach(function(act) {
+        document.querySelectorAll('#sideDrawer [data-drawer-action="' + act + '"]').forEach(function(el) {
+          el.style.display = 'none';
+        });
+      });
+      // Hide empty uppercase category headings inside customer drawer body
+      document.querySelectorAll('#sideDrawer .flex-1 > div > p.uppercase').forEach(function(p) {
+        if (!p.closest('#drawerVendorGroup')) p.style.display = 'none';
+      });
+      // Clean umbrella labels
+      Object.keys(t).forEach(function(act) {
+        var btn = document.querySelector('#sideDrawer [data-drawer-action="' + act + '"]');
+        if (!btn) return;
+        var sp = btn.querySelector('span');
+        if (sp) sp.textContent = t[act];
+      });
+    };
+
+    var _origSweepV198 = window.applyFullLangSweepV77;
+    if (typeof _origSweepV198 === 'function') {
+      window.applyFullLangSweepV77 = function() {
+        var r = _origSweepV198.apply(this, arguments);
+        setTimeout(window.applySimpleDrawerV198, 20);
+        return r;
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(window.applySimpleDrawerV198, 250);
     });
   })();
 </script>
