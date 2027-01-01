@@ -1160,6 +1160,27 @@
           </button>
         </div>
 
+        <!-- v1.7.0: Smart Daily Expense Prompt + 1-Tap .ics 9 PM Reminder -->
+        <div id="dailyExpPromptCardV170" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-2 shadow-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p id="depTitleV170" class="text-xs font-extrabold text-amber-900">Log today's expenses?</p>
+              <p id="depSubV170" class="text-[10.5px] text-amber-800/80 mt-0.5">No daily expense added yet for today.</p>
+            </div>
+            <button type="button" onclick="dismissDailyExpPromptV170()" class="text-amber-700/70 hover:text-amber-900 text-sm font-black px-1 leading-none" aria-label="Dismiss">×</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="quickOpenExpPromptV170('Chai / Snacks')" id="depChipChaiV170" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-200 text-amber-900 text-[10.5px] font-bold">+ Chai</button>
+            <button type="button" onclick="quickOpenExpPromptV170('Petrol')" id="depChipPetrolV170" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-200 text-amber-900 text-[10.5px] font-bold">+ Petrol</button>
+            <button type="button" onclick="quickOpenExpPromptV170('Grocery')" id="depChipGrocV170" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-200 text-amber-900 text-[10.5px] font-bold">+ Grocery</button>
+            <button type="button" onclick="quickOpenExpPromptV170('')" id="depChipAddV170" class="px-2.5 py-1 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10.5px] font-bold">+ Add</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-amber-200/70">
+            <button type="button" onclick="downloadDailyReminderIcsV170()" id="depIcsBtnV170" class="text-[10px] font-extrabold text-amber-900 hover:underline flex items-center gap-1">📅 Daily 9 PM Reminder (.ics)</button>
+            <span id="depIcsHintV170" class="text-[9.5px] text-amber-800/70 truncate">Phone calendar alert</span>
+          </div>
+        </div>
+
         <!-- v76: Personalized "My Focus" Home Bar + Quick Cards -->
         <div id="homeCustomWrap" class="space-y-2">
           <div class="flex items-center justify-between gap-2 px-0.5">
@@ -1209,6 +1230,7 @@
             <div id="aggGrandTotal" class="agg-total text-2xl font-black text-slate-900 tracking-tight">₹0</div>
             <span id="aggActiveHint" class="agg-muted text-[10px] font-semibold text-slate-500"></span>
           </div>
+          <div id="aggPaidSplitV170" class="hidden flex items-center gap-1.5 flex-wrap text-[10px] font-bold -mt-1"></div>
 
           <!-- Interactive Proportional Background Bar Chart -->
           <div id="aggStackedBar" class="agg-bar-track w-full h-5 rounded-xl bg-slate-200/80 overflow-hidden flex shadow-inner" role="img" aria-label="Category expense breakdown chart"></div>
@@ -2725,9 +2747,24 @@
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-            <h3 data-fam-i="maintH" class="text-xs font-bold text-slate-900">Vehicle, Warranty & AMC Dates</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-fam-i="maintH" class="text-xs font-bold text-slate-900">Vehicle, Warranty & AMC Dates</h3>
+              <span id="fhMaintTotalV170" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
+            </div>
             <div class="space-y-2">
-              <input type="text" id="fhMaintName" placeholder="Car Insurance / RO Filter / AC" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-medium" />
+              <input type="text" id="fhMaintName" placeholder="Activa Service / Car Insurance / RO AMC" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-medium" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="fhMaintTypeV170" class="h-10 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold text-slate-700">
+                  <option value="Service">Service</option>
+                  <option value="Insurance">Insurance</option>
+                  <option value="Warranty">Warranty</option>
+                  <option value="AMC">AMC</option>
+                  <option value="PUC">PUC</option>
+                  <option value="Repair">Repair</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input type="number" id="fhMaintAmtV170" min="0" placeholder="₹ Amount (optional)" class="h-10 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
+              </div>
               <div class="flex gap-2">
                 <input type="date" id="fhMaintDate" class="flex-1 min-w-0 h-10 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
                 <button type="button" id="fhMaintAddBtn" class="h-10 px-4 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
@@ -13404,7 +13441,7 @@
           const dLeft = _famDaysDiff(b.date);
           return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
             `<div class="min-w-0"><p class="font-bold ${b.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(b.name)}</p>` +
-            `<p class="text-[10px] ${!b.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-400'}">₹${b.amt || 0}${(b.cycleMonths && b.cycleMonths > 1) ? ` • ${b.cycleMonths}m (~₹${Math.round((b.amt || 0) / b.cycleMonths)}/mo)` : ''} • ${esc(b.date || '')}${(b.cycleMonths && b.cycleMonths > 1 && typeof _addMonthsV151 === 'function') ? ` • Next: ${_addMonthsV151(b.date, b.cycleMonths)}` : ''}${!b.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
+            `<p class="text-[10px] ${!b.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-400'}">₹${b.amt || 0}${(b.cycleMonths && b.cycleMonths > 1) ? ` • ${b.cycleMonths}m (~₹${Math.round((b.amt || 0) / b.cycleMonths)}/mo)` : ''} • ${esc(b.date || '')}${b.payMode ? ` • ${esc(b.payMode)}` : ''}${(b.cycleMonths && b.cycleMonths > 1 && typeof _addMonthsV151 === 'function') ? ` • Next: ${_addMonthsV151(b.date, b.cycleMonths)}` : ''}${!b.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
             `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-tog="bills|${b.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${b.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${b.paid ? 'Paid ✓' : 'Pay'}</button>` +
             `<button type="button" data-fam-del="bills|${b.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No recurring bills added yet.</p>';
@@ -13465,12 +13502,25 @@
       }
 
       const mnEl = document.getElementById('fhMaintList');
+      const mnTotEl = document.getElementById('fhMaintTotalV170');
+      if (mnTotEl) {
+        const mTot = state.family.maint.reduce((acc, m) => acc + (Number(m.amt) || 0), 0);
+        if (mTot > 0) {
+          const t170 = (typeof _v170T === 'function') ? _v170T() : null;
+          mnTotEl.textContent = (t170 ? t170.total : 'Total') + ': ₹' + Math.round(mTot).toLocaleString('en-IN');
+          mnTotEl.classList.remove('hidden');
+        } else {
+          mnTotEl.classList.add('hidden');
+        }
+      }
       if (mnEl) {
         mnEl.innerHTML = state.family.maint.length ? state.family.maint.map(m => {
           const dLeft = _famDaysDiff(m.date);
+          const typeTag = m.type ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] font-bold mr-1">${esc((typeof _v170MaintTypeLbl === 'function') ? _v170MaintTypeLbl(m.type) : m.type)}</span>` : '';
+          const amtTag = Number(m.amt) > 0 ? `<span class="text-teal-700 font-extrabold ml-1">• ₹${Math.round(Number(m.amt)).toLocaleString('en-IN')}</span>` : '';
           return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
-            `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(m.name)}</p>` +
-            `<p class="text-[10px] ${dLeft <= 15 ? 'text-amber-700 font-bold' : 'text-slate-500'}">Due: ${esc(m.date)}${dLeft >= 0 && dLeft <= 30 ? ` (${dLeft}d left)` : ''}</p></div>` +
+            `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${typeTag}${esc(m.name)}</p>` +
+            `<p class="text-[10px] ${dLeft <= 15 ? 'text-amber-700 font-bold' : 'text-slate-500'}">Due: ${esc(m.date)}${dLeft >= 0 && dLeft <= 30 ? ` (${dLeft}d left)` : ''}${amtTag}</p></div>` +
             `<button type="button" data-fam-del="maint|${m.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No vehicle/warranty dates added.</p>';
       }
@@ -13591,8 +13641,13 @@
         const name = (document.getElementById('fhMaintName').value || '').trim();
         const date = document.getElementById('fhMaintDate').value || _famToday();
         if (!name) return showToast('Enter item name');
-        state.family.maint.push({ id: 'fmn' + Date.now(), name, date });
+        const mTypeEl = document.getElementById('fhMaintTypeV170');
+        const mAmtEl = document.getElementById('fhMaintAmtV170');
+        const mType = mTypeEl ? (mTypeEl.value || 'Service') : 'Service';
+        const mAmt = mAmtEl ? Math.max(0, Number(mAmtEl.value || 0)) : 0;
+        state.family.maint.push({ id: 'fmn' + Date.now(), name, date, type: mType, amt: mAmt });
         document.getElementById('fhMaintName').value = '';
+        if (mAmtEl) mAmtEl.value = '';
         saveState(); renderFamilyHub();
       });
 
@@ -13641,7 +13696,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.6.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.7.0</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13688,7 +13743,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.6.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.7.0',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -13793,7 +13848,8 @@
               'बंद ऐप में भी exact-time अलार्म और पुश नोटिफिकेशन',
               'Customer ↔ Vendor लाइव क्लाउड सिंक',
               'डिलीवरी बॉय मल्टी-डिवाइस लॉगिन और लाइव GPS रूट मैप',
-              'फ़ोन/OTP लॉगिन, ऑटो क्लाउड बैकअप और AI/OCR बिल स्कैनिंग'
+              'फ़ोन/OTP लॉगिन, ऑटो क्लाउड बैकअप और AI/OCR बिल स्कैनिंग',
+              'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।'
             ]
           }
         ]
@@ -13805,7 +13861,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.6.0',
+        modalSub: 'Step-by-step guide for every feature · v1.7.0',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -13897,7 +13953,8 @@
             bullets: [
               'How to Use City / Location: (1) Tap the "📍 Add City" chip at the top of Today (or Settings → Basic). (2) Type your city/state or tap "Detect My City (GPS)". (3) Picking a state shows an optional 1-tap regional language suggestion. (4) Once entered, "Nearby on Google Maps" unlocks instant 🔥 Gas, 🥛 Dairy & 💊 Medical links. (5) Auto-picks the right Reliance Gas regional helpline and adds "Area: <City>, <State>" to local agency WhatsApp bookings. (Stored only on your phone — zero tracking.)',
               'Utility & Monthly Bills (Multi-Month Cycle): Choose 1, 2 (bi-monthly electricity), 3 (quarterly Wi-Fi), 6, or 12 months while adding a bill. The app shows live monthly equivalent cost (e.g., ₹3,600 / 3m ≈ ₹1,200/mo) and Next Due date.',
-              '6 Languages & Single Guide Hub: Switch between Hindi, English, Hinglish, Telugu, Gujarati & Punjabi via the 2×3 grid in Settings → Basic. Onboarding steps and the offline manual live together in one "User Guide & Manual" hub. | Save Plumber, Electrician, Carpenter, Wi-Fi & Landlord numbers under Services & Contacts → On-Call Contacts for 1-tap Call, WhatsApp & Share.'
+              '6 Languages & Single Guide Hub: Switch between Hindi, English, Hinglish, Telugu, Gujarati & Punjabi via the 2×3 grid in Settings → Basic. Onboarding steps and the offline manual live together in one "User Guide & Manual" hub. | Save Plumber, Electrician, Carpenter, Wi-Fi & Landlord numbers under Services & Contacts → On-Call Contacts for 1-tap Call, WhatsApp & Share.',
+              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.'
             ]
           },
 
@@ -13922,7 +13979,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.6.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.7.0',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14014,7 +14071,8 @@
             bullets: [
               'City / Location ka poora use: (1) Today ke upar "📍 Add City" chip ya Settings → Basic tap karein. (2) City/State dalein ya optional "Detect My City (GPS)" dabayein. (3) State select karte hi 1-tap regional language hint dikhta hai. (4) "Nearby on Google Maps" se 🔥 Gas, 🥛 Dairy aur 💊 Medical ke seedhe links khulte hain. (5) Reliance Gas ka sahi regional number auto-set hota hai aur WhatsApp Gas Booking me "Area: <City>, <State>" jud jaata hai. (Sirf phone me save — zero tracking.)',
               'Utility & Monthly Bills (Multi-Month Cycle): Bill add karte waqt 1, 2 (Electricity), 3 (Wi-Fi), 6 ya 12 months chunein. App turant monthly equivalent (₹/mo) aur Next Due date dikhayega.',
-              '6 Languages & Single Guide Hub: EN, HI, Hinglish, TE, GU aur PA — 2×3 grid in Settings → Basic. Onboarding aur manual ek hi "User Guide & Manual" hub me. | Services & Contacts → On-Call Contacts me Plumber, Electrician, Carpenter, Wi-Fi aur Landlord save karein.'
+              '6 Languages & Single Guide Hub: EN, HI, Hinglish, TE, GU aur PA — 2×3 grid in Settings → Basic. Onboarding aur manual ek hi "User Guide & Manual" hub me. | Services & Contacts → On-Call Contacts me Plumber, Electrician, Carpenter, Wi-Fi aur Landlord save karein.',
+              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.'
             ]
           },
 
@@ -14039,7 +14097,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.6.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.7.0',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14136,6 +14194,18 @@
 
 
           {
+            icon: '🛠️',
+            title: '9. ఆన్-కాల్ కాంటాక్ట్స్ (v1.6.0) & v1.7.0 అప్‌గ్రేడ్స్',
+            bullets: [
+              'On-Call Home Contacts (Services & Contacts): ప్లంబర్, ఎలక్ట్రీషియన్, కార్పెంటర్, AC/RO, Wi-Fi, ఇంటి యజమాని/రెంట్ మరియు మెకానిక్ నంబర్లు సేవ్ చేయండి (1-ట్యాప్ Call, WhatsApp, Share).',
+              'Prepaid Online vs Pay on Delivery గ్యాస్ బుకింగ్ + Cash/Online డెలివరీ మోడ్ (డెలివరీ సమయంలో డబుల్ బిల్ యాడ్ కాదు).',
+              'Multi-Month బిల్ స్ప్రెడ్ (2/3/6/12 నెలలు) & హోమ్ Monthly Total Expenses లో Paid vs Upcoming స్ప్లిట్.',
+              'Vehicle / Warranty / AMC: ఐచ్ఛిక Type (Service/Insurance/Warranty/AMC/PUC/Repair) & ₹ మొత్తం.',
+              'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).'
+            ]
+          },
+
+          {
             icon: '📱',
             title: '8. రాబోయే Android / iOS ఫీచర్లు (Phase 2)',
             bullets: [
@@ -14150,7 +14220,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.6.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.7.0',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14202,14 +14272,15 @@
             title: '6. City ના ફાયદા, Multi-Month બિલ અને 6 ભાષાઓ',
             bullets: [
               'City / Location કેવી રીતે વાપરવું: Today પર "📍 Add City" દબાવીને શહેર/રાજ્ય ઉમેરો (અથવા GPS). ફાયદા: (1) 1-ટેપ પ્રાદેશિક ભાષા સૂચન, (2) Google Maps પર નજીકના 🔥 Gas, 🥛 Dairy અને 💊 Medical લિંક્સ, (3) Reliance Gas નો સાચો પ્રાદેશિક નંબર, અને (4) WhatsApp ગેસ બુકિંગમાં તમારો Area ઓટો ઉમેરાય છે (ફક્ત ફોનમાં સેવ — કોઈ ટ્રેકિંગ નથી).',
-              'Multi-Month Utility Bills: બિલ ઉમેરતી વખતે 1, 2 (વીજળી), 3 (Wi-Fi), 6 કે 12 મહિના પસંદ કરો — તરત માસિક ખર્ચ (₹/mo) અને Next Due તારીખ બતાવશે. | Services & Contacts → On-Call Contacts માં પ્લમ્બર, ઇલેક્ટ્રિશિયન, Wi-Fi અને મકાનમાલિકના નંબર સેવ કરો.'
+              'Multi-Month Utility Bills: બિલ ઉમેરતી વખતે 1, 2 (વીજળી), 3 (Wi-Fi), 6 કે 12 મહિના પસંદ કરો — તરત માસિક ખર્ચ (₹/mo) અને Next Due તારીખ બતાવશે. | Services & Contacts → On-Call Contacts માં પ્લમ્બર, ઇલેક્ટ્રિશિયન, Wi-Fi અને મકાનમાલિકના નંબર સેવ કરો.',
+              'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.6.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.7.0',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14261,7 +14332,8 @@
             title: '6. City ਦੇ ਫਾਇਦੇ, Multi-Month ਬਿੱਲ ਅਤੇ 6 ਭਾਸ਼ਾਵਾਂ',
             bullets: [
               'City / Location ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ: Today ਤੇ "📍 Add City" ਦਬਾ ਕੇ ਸ਼ਹਿਰ/ਰਾਜ ਜੋੜੋ (ਜਾਂ GPS)। ਫਾਇਦੇ: (1) 1-ਟੈਪ ਖੇਤਰੀ ਭਾਸ਼ਾ ਸੁਝਾਅ, (2) Google Maps ਤੇ ਨੇੜੇ ਦੇ 🔥 Gas, 🥛 Dairy ਅਤੇ 💊 Medical ਲਿੰਕ, (3) Reliance Gas ਦਾ ਸਹੀ ਖੇਤਰੀ ਨੰਬਰ, ਅਤੇ (4) WhatsApp ਗੈਸ ਬੁਕਿੰਗ ਵਿੱਚ Area ਆਪਣੇ ਆਪ ਜੁੜਦਾ ਹੈ (ਸਿਰਫ਼ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ — ਕੋਈ ਟਰੈਕਿੰਗ ਨਹੀਂ)।',
-              'Multi-Month Utility Bills: ਬਿੱਲ ਜੋੜਦੇ ਸਮੇਂ 1, 2 (ਬਿਜਲੀ), 3 (Wi-Fi), 6 ਜਾਂ 12 ਮਹੀਨੇ ਚੁਣੋ — ਤੁਰੰਤ ਮਹੀਨਾਵਾਰ ਖਰਚ (₹/mo) ਅਤੇ Next Due ਤਰੀਕ ਦਿਖੇਗੀ। | Services & Contacts → On-Call Contacts ਵਿੱਚ ਪਲੰਬਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, Wi-Fi ਅਤੇ ਮਕਾਨ ਮਾਲਕ ਦੇ ਨੰਬਰ ਸੇਵ ਕਰੋ।'
+              'Multi-Month Utility Bills: ਬਿੱਲ ਜੋੜਦੇ ਸਮੇਂ 1, 2 (ਬਿਜਲੀ), 3 (Wi-Fi), 6 ਜਾਂ 12 ਮਹੀਨੇ ਚੁਣੋ — ਤੁਰੰਤ ਮਹੀਨਾਵਾਰ ਖਰਚ (₹/mo) ਅਤੇ Next Due ਤਰੀਕ ਦਿਖੇਗੀ। | Services & Contacts → On-Call Contacts ਵਿੱਚ ਪਲੰਬਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, Wi-Fi ਅਤੇ ਮਕਾਨ ਮਾਲਕ ਦੇ ਨੰਬਰ ਸੇਵ ਕਰੋ।',
+              'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.'
             ]
           }
         ]
@@ -15886,9 +15958,32 @@
           var dayNum = Math.max(1, parseInt((td || '').slice(8, 10), 10) || 1);
           budgetAmt += Number(fam.fixedDaily || 0) * dayNum;
         }
+        var billsPaidAmt = 0;
+        var billsUpcomingAmt = 0;
         if (Array.isArray(fam.bills)) {
           fam.bills.forEach(function(b) {
-            if ((b.date || '').startsWith(ym)) billsAmt += Number(b.amt || 0);
+            var bDate = b.date || '';
+            var cyc = Math.max(1, parseInt(b.cycleMonths || 1, 10) || 1);
+            var share = 0;
+            if (cyc > 1 && /^\d{4}-\d{2}/.test(bDate)) {
+              var by = parseInt(bDate.slice(0, 4), 10);
+              var bm = parseInt(bDate.slice(5, 7), 10) - 1;
+              for (var off = 0; off < cyc; off++) {
+                var tdDate = new Date(by, bm + off, 1);
+                var cym = tdDate.getFullYear() + '-' + String(tdDate.getMonth() + 1).padStart(2, '0');
+                if (cym === ym) {
+                  share = Number(b.amt || 0) / cyc;
+                  break;
+                }
+              }
+            } else if (bDate.startsWith(ym)) {
+              share = Number(b.amt || 0);
+            }
+            if (share > 0) {
+              billsAmt += share;
+              if (b.paid) billsPaidAmt += share;
+              else billsUpcomingAmt += share;
+            }
           });
         }
         if (Array.isArray(fam.fees)) {
@@ -15900,6 +15995,8 @@
 
       budgetAmt = Math.round(budgetAmt);
       billsAmt = Math.round(billsAmt);
+      billsPaidAmt = Math.round(typeof billsPaidAmt === 'number' ? billsPaidAmt : 0);
+      billsUpcomingAmt = Math.round(typeof billsUpcomingAmt === 'number' ? billsUpcomingAmt : 0);
       feesAmt = Math.round(feesAmt);
 
       var cats = [
@@ -15914,7 +16011,7 @@
         c.pct = grandTotal > 0 ? Math.round((c.amt / grandTotal) * 1000) / 10 : 0;
       });
 
-      return { y: y, m: m, ym: ym, grandTotal: grandTotal, cats: cats };
+      return { y: y, m: m, ym: ym, grandTotal: grandTotal, cats: cats, billsPaidAmt: billsPaidAmt, billsUpcomingAmt: billsUpcomingAmt };
     }
 
     function jumpAggCatV85(catId) {
@@ -15963,6 +16060,20 @@
         badgeEl.textContent = (mNames[data.m] || '') + ' ' + data.y;
       }
       if (totalEl) totalEl.textContent = '₹' + data.grandTotal.toLocaleString('en-IN');
+      var splitElV170 = document.getElementById('aggPaidSplitV170');
+      if (splitElV170) {
+        var upAmtV170 = Number(data.billsUpcomingAmt || 0);
+        if (upAmtV170 > 0) {
+          var paidTotV170 = Math.max(0, Number(data.grandTotal || 0) - upAmtV170);
+          var tSplitV170 = (typeof _v170T === 'function') ? _v170T() : { paidLbl: 'Paid', upcomingLbl: 'Upcoming' };
+          splitElV170.innerHTML =
+            '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ' + tSplitV170.paidLbl + ': ₹' + paidTotV170.toLocaleString('en-IN') + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">⏳ ' + tSplitV170.upcomingLbl + ': ₹' + upAmtV170.toLocaleString('en-IN') + '</span>';
+          splitElV170.classList.remove('hidden');
+        } else {
+          splitElV170.classList.add('hidden');
+        }
+      }
 
       var activeCats = data.cats.filter(function(c) { return c.amt > 0; });
       if (hintEl) hintEl.textContent = activeCats.length > 0 ? t.catsCount(activeCats.length) : t.empty;
@@ -16180,7 +16291,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.6.0';
+    var APP_VERSION = '1.7.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16410,6 +16521,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
             { h: 'v1.5.6 — Indane WhatsApp Default Changed to Hi', p: 'Changed Indane official WhatsApp booking default message from REFILL to Hi so it opens the bot menu directly without extra prompts (now all LPG brands use Hi).' },
             { h: 'v1.5.5 — Family WhatsApp Gas Cylinder Sync', p: 'Share your Gas Cylinder agency, Active/Backup/Empty counts, booked status, and full history via WhatsApp using DINCHARYA_GAS_SYNC_V1. Family members can paste and tap Merge or Replace (with styled confirmation) in 1 tap.' },
@@ -16491,6 +16603,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
             { h: 'v1.5.6 — Indane WhatsApp Default Changed to Hi', p: 'Changed Indane official WhatsApp booking default message from REFILL to Hi so it opens the bot menu directly without extra prompts (now all LPG brands use Hi).' },
             { h: 'v1.5.5 — Family WhatsApp Gas Cylinder Sync', p: 'Share your Gas Cylinder agency, Active/Backup/Empty counts, booked status, and full history via WhatsApp using DINCHARYA_GAS_SYNC_V1. Family members can paste and tap Merge or Replace (with styled confirmation) in 1 tap.' },
@@ -17373,9 +17486,81 @@
 
     function toggleGasBookedV130() {
       var g = ensureGasStateV130();
-      g.booked = !g.booked;
-      g.bookedDate = g.booked ? _gasTodayV130() : '';
-      _saveGasV130();
+      var t170 = (typeof _v170T === 'function') ? _v170T() : null;
+      if (g.booked) {
+        var clearFn = function() {
+          g.booked = false;
+          g.bookedDate = '';
+          g.bookedPayStatus = '';
+          g.bookedAmt = 0;
+          g.bookedPayMode = '';
+          g.bookedNote = '';
+          g.bookedBillId = '';
+          _saveGasV130();
+        };
+        if (g.bookedPayStatus === 'prepaid' && typeof showAppConfirmV121 === 'function') {
+          showAppConfirmV121({
+            title: t170 ? t170.clearPrepaidTitle : 'Cancel Prepaid Booking?',
+            message: t170 ? t170.clearPrepaidMsg : 'This booking was marked Paid Online. Clearing it will not delete the bill entry in Utility Bills.',
+            confirmText: t170 ? t170.clearBtn : 'Clear Booking',
+            danger: true
+          }).then(function(ok) { if (ok) clearFn(); });
+        } else {
+          clearFn();
+        }
+        return;
+      }
+      var today = _gasTodayV130();
+      var body =
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.bookDate : 'Booking Date') + '</label>' +
+        '<input id="gmBkDateV170" type="date" value="' + today + '" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" /></div>' +
+        '<div class="space-y-1.5">' +
+        '<label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] cursor-pointer">' +
+        '<input type="radio" name="gmBkPayV170" value="cod" checked onchange="var w=document.getElementById(\'gmBkAmtWrapV170\'); if(w) w.classList.add(\'hidden\');" class="mt-0.5" />' +
+        '<span><b class="text-slate-800">' + (t170 ? t170.bkCodTitle : 'Only Booked (Pay on Delivery)') + '</b><br/><span class="text-[10px] text-slate-500">' + (t170 ? t170.bkCodSub : 'Log payment when cylinder arrives') + '</span></span></label>' +
+        '<label class="flex items-start gap-2 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-[11px] cursor-pointer">' +
+        '<input type="radio" name="gmBkPayV170" value="prepaid" onchange="var w=document.getElementById(\'gmBkAmtWrapV170\'); if(w) w.classList.remove(\'hidden\');" class="mt-0.5" />' +
+        '<span><b class="text-emerald-900">' + (t170 ? t170.bkPreTitle : 'Paid Online while Booking') + '</b><br/><span class="text-[10px] text-emerald-700">' + (t170 ? t170.bkPreSub : 'Logs bill now — no double charge on delivery') + '</span></span></label>' +
+        '</div>' +
+        '<div id="gmBkAmtWrapV170" class="hidden space-y-2 pt-1">' +
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.bkAmtLbl : 'Amount Paid Online (₹)') + '</label>' +
+        '<input id="gmBkAmtV170" type="number" min="0" placeholder="e.g. 903" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" /></div>' +
+        '<label class="flex items-center gap-2 text-[11px] text-slate-700"><input id="gmBkBillV170" type="checkbox" checked /> ' + (t170 ? t170.bkBillChk : 'Add to Utility & Monthly Bills (Paid)') + '</label>' +
+        '</div>' +
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.noteOpt : 'Note (Optional)') + '</label>' +
+        '<input id="gmBkNoteV170" type="text" placeholder="e.g. Ref #12345" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" /></div>';
+
+      _openGasModalV130(t170 ? t170.bkModalTitle : 'Mark Cylinder Booked', body, function() {
+        var dt = (document.getElementById('gmBkDateV170') || {}).value || today;
+        var modeEl = document.querySelector('input[name="gmBkPayV170"]:checked');
+        var payStatus = modeEl ? modeEl.value : 'cod';
+        var amt = payStatus === 'prepaid' ? Math.max(0, Number((document.getElementById('gmBkAmtV170') || {}).value || 0)) : 0;
+        var addBill = payStatus === 'prepaid' && !!((document.getElementById('gmBkBillV170') || {}).checked);
+        var note = (((document.getElementById('gmBkNoteV170') || {}).value) || '').trim();
+        g.booked = true;
+        g.bookedDate = dt;
+        g.bookedPayStatus = payStatus;
+        g.bookedAmt = amt;
+        g.bookedPayMode = payStatus === 'prepaid' ? 'Online' : '';
+        g.bookedNote = note;
+        g.bookedBillId = '';
+        if (addBill && amt > 0) {
+          if (typeof ensureFamilyState === 'function') ensureFamilyState();
+          state.family.bills = state.family.bills || [];
+          var bid = 'fb' + Date.now();
+          state.family.bills.push({
+            id: bid,
+            name: 'Gas Cylinder Refill' + ((g.agencyName || g.brand) ? (' (' + (g.agencyName || g.brand) + ')') : ''),
+            amt: amt,
+            date: dt,
+            paid: true,
+            payMode: 'Online'
+          });
+          g.bookedBillId = bid;
+        }
+        _saveGasV130();
+        if (typeof renderFamilyHub === 'function') renderFamilyHub();
+      });
     }
 
     function callGasAgencyV130() {
@@ -17471,19 +17656,33 @@
     function openGasRefillModalV130() {
       var g = ensureGasStateV130();
       var t = _gasT();
+      var t170 = (typeof _v170T === 'function') ? _v170T() : null;
       var today = _gasTodayV130();
+      var isPrepaid = !!(g.booked && g.bookedPayStatus === 'prepaid');
+      var preAmt = isPrepaid ? Number(g.bookedAmt || 0) : '';
       var body =
-        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">Delivery Date</label>' +
+        (isPrepaid
+          ? ('<div class="rounded-xl px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">✅ ' + (t170 ? t170.alreadyPaidBadge : 'Already Paid Online — will not double-add to Bills') + (Number(g.bookedAmt) > 0 ? (' (₹' + Math.round(Number(g.bookedAmt)) + ')') : '') + '</div>')
+          : '') +
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.delDate : 'Delivery Date') + '</label>' +
         '<input id="gmRefDateV130" type="date" value="' + today + '" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" /></div>' +
-        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">Price Paid (₹)</label>' +
-        '<input id="gmRefAmtV130" type="number" placeholder="e.g. 903" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" /></div>' +
-        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">Note (Optional)</label>' +
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.pricePaid : 'Price Paid (₹)') + '</label>' +
+        '<input id="gmRefAmtV130" type="number" value="' + (preAmt !== '' ? preAmt : '') + '" placeholder="e.g. 903" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" /></div>' +
+        (isPrepaid
+          ? '<input id="gmRefPayModeV170" type="hidden" value="Online" />'
+          : ('<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.payModeLbl : 'Payment Mode') + '</label>' +
+             '<select id="gmRefPayModeV170" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold text-slate-700">' +
+             '<option value="Cash">' + (t170 ? t170.modeCash : 'Cash') + '</option>' +
+             '<option value="Online">' + (t170 ? t170.modeOnline : 'Online (UPI)') + '</option>' +
+             '</select></div>')) +
+        '<div><label class="block text-[10.5px] font-bold text-slate-600 mb-1">' + (t170 ? t170.noteOpt : 'Note (Optional)') + '</label>' +
         '<input id="gmRefNoteV130" type="text" placeholder="e.g. Empty exchanged, ₹30 delivery" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" /></div>' +
-        '<label class="flex items-center gap-2 text-[11px] text-slate-700"><input id="gmRefExchV130" type="checkbox" checked /> Add 1 Backup & return 1 Empty</label>' +
-        '<label class="flex items-center gap-2 text-[11px] text-slate-700"><input id="gmRefBillV130" type="checkbox" checked /> ' + t.addToBills + '</label>';
+        '<label class="flex items-center gap-2 text-[11px] text-slate-700"><input id="gmRefExchV130" type="checkbox" checked /> ' + (t170 ? t170.exchChk : 'Add 1 Backup & return 1 Empty') + '</label>' +
+        '<label class="flex items-center gap-2 text-[11px] ' + (isPrepaid ? 'text-slate-400' : 'text-slate-700') + '"><input id="gmRefBillV130" type="checkbox" ' + (isPrepaid ? '' : 'checked') + ' /> ' + t.addToBills + '</label>';
       _openGasModalV130(t.refillTitle, body, function() {
         var dt = document.getElementById('gmRefDateV130').value || today;
         var amt = Number(document.getElementById('gmRefAmtV130').value || 0);
+        var payMode = ((document.getElementById('gmRefPayModeV170') || {}).value) || 'Cash';
         var note = (document.getElementById('gmRefNoteV130').value || '').trim();
         var exch = document.getElementById('gmRefExchV130').checked;
         var addBill = document.getElementById('gmRefBillV130').checked;
@@ -17492,8 +17691,10 @@
           type: 'refill',
           date: dt,
           amt: amt,
+          payMode: isPrepaid ? 'Online' : payMode,
+          prepaid: isPrepaid,
           agency: g.agencyName || g.brand || '',
-          note: note
+          note: note + (isPrepaid ? (note ? ' · ' : '') + 'Prepaid' : '')
         });
         if (exch) {
           g.backupCount = (Number(g.backupCount) || 0) + 1;
@@ -17501,6 +17702,11 @@
         }
         g.booked = false;
         g.bookedDate = '';
+        g.bookedPayStatus = '';
+        g.bookedAmt = 0;
+        g.bookedPayMode = '';
+        g.bookedNote = '';
+        g.bookedBillId = '';
         if (addBill && amt > 0) {
           if (typeof ensureFamilyState === 'function') ensureFamilyState();
           state.family.bills = state.family.bills || [];
@@ -17509,7 +17715,8 @@
             name: 'Gas Cylinder Refill' + ((g.agencyName || g.brand) ? (' (' + (g.agencyName || g.brand) + ')') : ''),
             amt: amt,
             date: dt,
-            paid: true
+            paid: true,
+            payMode: payMode
           });
         }
         _saveGasV130();
@@ -17620,7 +17827,13 @@
       if (alertEl) {
         if (g.booked) {
           alertEl.className = 'rounded-xl px-3 py-2 text-[11px] font-bold bg-sky-50 border border-sky-200 text-sky-900 flex items-center justify-between gap-2';
-          alertEl.textContent = '📋 ' + t.alertBookedOn + (g.bookedDate || today) + t.alertWaiting;
+          var _t170g = (typeof _v170T === 'function') ? _v170T() : null;
+          if (g.bookedPayStatus === 'prepaid') {
+            alertEl.className = 'rounded-xl px-3 py-2 text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-2';
+            alertEl.textContent = '✅ ' + (_t170g ? _t170g.prepaidAlert : 'Booked & Paid Online') + (Number(g.bookedAmt) > 0 ? (' (₹' + Math.round(Number(g.bookedAmt)) + ')') : '') + ' · ' + (g.bookedDate || today) + t.alertWaiting;
+          } else {
+            alertEl.textContent = '📋 ' + t.alertBookedOn + (g.bookedDate || today) + ' (' + (_t170g ? _t170g.codShort : 'Pay on Delivery') + ')' + t.alertWaiting;
+          }
         } else if ((Number(g.backupCount) || 0) === 0 && (g.activeInstalledDate || g.history.length > 0)) {
           alertEl.className = 'rounded-xl px-3 py-2 text-[11px] font-bold bg-rose-50 border border-rose-200 text-rose-800 flex items-center justify-between gap-2';
           alertEl.textContent = '⚠️ ' + t.alertZeroBackup;
@@ -18720,6 +18933,275 @@
       }
     })();
   </script>
+
+
+<script>
+  (function() {
+    var V170_I18N = {
+      en: {
+        depTitle: "Log today's expenses?",
+        depSub: "No daily expense added yet for today.",
+        chipChai: "+ Chai", chipPetrol: "+ Petrol", chipGroc: "+ Grocery", chipAdd: "+ Add",
+        icsBtn: "📅 Daily 9 PM Reminder (.ics)", icsHint: "Phone calendar alert",
+        icsToast: "Downloaded! Open the .ics file to add a daily 9 PM alert in your phone Calendar.",
+        paidLbl: "Paid", upcomingLbl: "Upcoming", total: "Total",
+        bookDate: "Booking Date",
+        bkCodTitle: "Only Booked (Pay on Delivery)", bkCodSub: "Log payment when cylinder arrives",
+        bkPreTitle: "Paid Online while Booking", bkPreSub: "Logs bill now — no double charge on delivery",
+        bkAmtLbl: "Amount Paid Online (₹)", bkBillChk: "Add to Utility & Monthly Bills (Paid)",
+        noteOpt: "Note (Optional)", bkModalTitle: "Mark Cylinder Booked",
+        clearPrepaidTitle: "Cancel Prepaid Booking?", clearPrepaidMsg: "This booking was marked Paid Online. Clearing it will not delete the bill entry in Utility Bills.", clearBtn: "Clear Booking",
+        prepaidAlert: "Booked & Paid Online", codShort: "Pay on Delivery",
+        alreadyPaidBadge: "Already Paid Online — will not double-add to Bills",
+        delDate: "Delivery Date", pricePaid: "Price Paid (₹)", payModeLbl: "Payment Mode",
+        modeCash: "Cash", modeOnline: "Online (UPI)", exchChk: "Add 1 Backup & return 1 Empty",
+        types: { Service: "Service", Insurance: "Insurance", Warranty: "Warranty", AMC: "AMC", PUC: "PUC", Repair: "Repair", Other: "Other" },
+        amtPlaceholder: "₹ Amount (optional)", namePlaceholder: "Activa Service / Car Insurance / RO AMC"
+      },
+      hi: {
+        depTitle: "आज का खर्चा जोड़ना है?",
+        depSub: "आज अभी तक कोई डेली खर्चा दर्ज नहीं हुआ है।",
+        chipChai: "+ चाय", chipPetrol: "+ पेट्रोल", chipGroc: "+ राशन", chipAdd: "+ जोड़ें",
+        icsBtn: "📅 रोज़ रात 9 बजे रिमाइंडर (.ics)", icsHint: "फ़ोन कैलेंडर अलर्ट",
+        icsToast: "डाउनलोड हो गया! फ़ोन कैलेंडर में रोज़ 9 PM अलर्ट के लिए .ics फ़ाइल खोलें।",
+        paidLbl: "जमा (Paid)", upcomingLbl: "आगामी (Upcoming)", total: "कुल",
+        bookDate: "बुकिंग तारीख",
+        bkCodTitle: "सिर्फ़ बुक (डिलीवरी पर पेमेंट)", bkCodSub: "सिलेंडर आने पर पेमेंट दर्ज करें",
+        bkPreTitle: "बुकिंग के साथ ऑनलाइन पेमेंट", bkPreSub: "अभी बिल जुड़ेगा — डिलीवरी पर डबल नहीं होगा",
+        bkAmtLbl: "ऑनलाइन दिया गया अमाउंट (₹)", bkBillChk: "बिल्स में जोड़ें (Paid)",
+        noteOpt: "नोट (वैकल्पिक)", bkModalTitle: "सिलेंडर बुकिंग दर्ज करें",
+        clearPrepaidTitle: "प्रीपेड बुकिंग हटाएँ?", clearPrepaidMsg: "यह बुकिंग Paid Online थी। हटाने पर Bills की एंट्री डिलीट नहीं होगी।", clearBtn: "बुकिंग हटाएँ",
+        prepaidAlert: "बुक और ऑनलाइन पेड", codShort: "डिलीवरी पर पेमेंट",
+        alreadyPaidBadge: "पहले से ऑनलाइन पेड — बिल में दोबारा नहीं जुड़ेगा",
+        delDate: "डिलीवरी तारीख", pricePaid: "दी गई रकम (₹)", payModeLbl: "पेमेंट मोड",
+        modeCash: "कैश (Cash)", modeOnline: "ऑनलाइन (UPI)", exchChk: "1 बैकअप जोड़ें और 1 खाली लौटाएँ",
+        types: { Service: "सर्विस", Insurance: "इंश्योरेंस", Warranty: "वारंटी", AMC: "AMC", PUC: "PUC", Repair: "रिपेयर", Other: "अन्य" },
+        amtPlaceholder: "₹ अमाउंट (वैकल्पिक)", namePlaceholder: "एक्टिवा सर्विस / कार इंश्योरेंस / RO AMC"
+      },
+      hinglish: {
+        depTitle: "Aaj ka kharcha add karna hai?",
+        depSub: "Aaj abhi tak koi daily expense add nahi hua.",
+        chipChai: "+ Chai", chipPetrol: "+ Petrol", chipGroc: "+ Ration", chipAdd: "+ Add",
+        icsBtn: "📅 Roz 9 PM Reminder (.ics)", icsHint: "Phone calendar alert",
+        icsToast: "Download ho gaya! Phone Calendar mein roz 9 PM alert ke liye .ics file kholein.",
+        paidLbl: "Paid", upcomingLbl: "Upcoming", total: "Total",
+        bookDate: "Booking Date",
+        bkCodTitle: "Sirf Booked (Pay on Delivery)", bkCodSub: "Cylinder aane pe payment add karein",
+        bkPreTitle: "Booking pe Online Paid", bkPreSub: "Abhi bill add hoga — delivery pe double nahi hoga",
+        bkAmtLbl: "Online Paid Amount (₹)", bkBillChk: "Utility Bills mein add karein (Paid)",
+        noteOpt: "Note (Optional)", bkModalTitle: "Cylinder Booked Mark Karein",
+        clearPrepaidTitle: "Prepaid Booking Hatayein?", clearPrepaidMsg: "Yeh booking Paid Online thi. Hatane se Bills entry delete nahi hogi.", clearBtn: "Clear Booking",
+        prepaidAlert: "Booked & Paid Online", codShort: "Pay on Delivery",
+        alreadyPaidBadge: "Pehle se Online Paid — Bills mein double add nahi hoga",
+        delDate: "Delivery Date", pricePaid: "Amount Paid (₹)", payModeLbl: "Payment Mode",
+        modeCash: "Cash", modeOnline: "Online (UPI)", exchChk: "1 Backup add & 1 Empty return",
+        types: { Service: "Service", Insurance: "Insurance", Warranty: "Warranty", AMC: "AMC", PUC: "PUC", Repair: "Repair", Other: "Other" },
+        amtPlaceholder: "₹ Amount (optional)", namePlaceholder: "Activa Service / Car Insurance / RO AMC"
+      },
+      te: {
+        depTitle: "ఈరోజు ఖర్చులు జోడించాలా?",
+        depSub: "ఈరోజు ఇంకా రోజువారీ ఖర్చు ఏదీ జోడించలేదు.",
+        chipChai: "+ టీ", chipPetrol: "+ పెట్రోల్", chipGroc: "+ కిరాణా", chipAdd: "+ జోడించు",
+        icsBtn: "📅 రోజూ రాత్రి 9 PM రిమైండర్ (.ics)", icsHint: "ఫోన్ క్యాలెండర్ అలర్ట్",
+        icsToast: "డౌన్‌లోడ్ అయింది! రోజూ 9 PM అలర్ట్ కోసం ఫోన్ క్యాలెండర్‌లో .ics ఫైల్ తెరవండి.",
+        paidLbl: "చెల్లించినవి", upcomingLbl: "రాబోయేవి", total: "మొత్తం",
+        bookDate: "బుకింగ్ తేదీ",
+        bkCodTitle: "బుక్ మాత్రమే (డెలివరీకి చెల్లింపు)", bkCodSub: "సిలిండర్ వచ్చినప్పుడు చెల్లింపు నమోదు చేయండి",
+        bkPreTitle: "బుకింగ్‌లోనే ఆన్‌లైన్ చెల్లింపు", bkPreSub: "ఇప్పుడే బిల్లు జత అవుతుంది — మళ్లీ డబుల్ కాదు",
+        bkAmtLbl: "ఆన్‌లైన్ చెల్లించిన మొత్తం (₹)", bkBillChk: "బిల్లుల్లో జోడించు (Paid)",
+        noteOpt: "నోట్ (ఐచ్ఛికం)", bkModalTitle: "సిలిండర్ బుకింగ్ నమోదు",
+        clearPrepaidTitle: "ప్రీపెయిడ్ బుకింగ్ రద్దు చేయాలా?", clearPrepaidMsg: "ఇది ఆన్‌లైన్‌లో చెల్లించిన బుకింగ్. తొలగించినా బిల్లు డిలీట్ కాదు.", clearBtn: "తొలగించు",
+        prepaidAlert: "బుక్ & ఆన్‌లైన్ చెల్లించబడింది", codShort: "డెలివరీకి చెల్లింపు",
+        alreadyPaidBadge: "ఇప్పటికే ఆన్‌లైన్‌లో చెల్లించారు — డబుల్ కాదు",
+        delDate: "డెలివరీ తేదీ", pricePaid: "చెల్లించిన మొత్తం (₹)", payModeLbl: "చెల్లింపు విధానం",
+        modeCash: "నగదు (Cash)", modeOnline: "ఆన్‌లైన్ (UPI)", exchChk: "1 బ్యాకప్ జోడించు & 1 ఖాళీ తిరిగి ఇవ్వు",
+        types: { Service: "సర్వీస్", Insurance: "బీమా", Warranty: "వారంటీ", AMC: "AMC", PUC: "PUC", Repair: "రిపేర్", Other: "ఇతర" },
+        amtPlaceholder: "₹ మొత్తం (ఐచ్ఛికం)", namePlaceholder: "యాక్టివా సర్వీస్ / కార్ ఇన్సూరెన్స్ / RO AMC"
+      },
+      gu: {
+        depTitle: "આજનો ખર્ચ ઉમેરવો છે?",
+        depSub: "આજે હજી સુધી કોઈ દૈનિક ખર્ચ ઉમેરાયો નથી.",
+        chipChai: "+ ચા", chipPetrol: "+ પેટ્રોલ", chipGroc: "+ કરિયાણું", chipAdd: "+ ઉમેરો",
+        icsBtn: "📅 રોજ રાત્રે 9 PM રિમાઇન્ડર (.ics)", icsHint: "ફોન કેલેન્ડર એલર્ટ",
+        icsToast: "ડાઉનલોડ થયું! રોજ 9 PM એલર્ટ માટે ફોન કેલેન્ડરમાં .ics ફાઇલ ખોલો.",
+        paidLbl: "ચૂકવેલ", upcomingLbl: "આગામી", total: "કુલ",
+        bookDate: "બુકિંગ તારીખ",
+        bkCodTitle: "ફક્ત બુક (ડિલિવરી પર ચુકવણી)", bkCodSub: "સિલિન્ડર આવે ત્યારે ચુકવણી નોંધો",
+        bkPreTitle: "બુકિંગ સાથે ઓનલાઇન પેમેન્ટ", bkPreSub: "અત્યારે જ બિલ ઉમેરાશે — ડબલ નહીં થાય",
+        bkAmtLbl: "ઓનલાઇન ચૂકવેલ રકમ (₹)", bkBillChk: "બિલ્સમાં ઉમેરો (Paid)",
+        noteOpt: "નોંધ (વૈકલ્પિક)", bkModalTitle: "સિલિન્ડર બુકિંગ નોંધો",
+        clearPrepaidTitle: "પ્રીપેડ બુકિંગ રદ કરવું?", clearPrepaidMsg: "આ બુકિંગ ઓનલાઇન ચૂકવેલ છે. દૂર કરવાથી બિલ ડિલીટ નહીં થાય.", clearBtn: "બુકિંગ હટાવો",
+        prepaidAlert: "બુક અને ઓનલાઇન પેડ", codShort: "ડિલિવરી પર ચુકવણી",
+        alreadyPaidBadge: "પહેલેથી ઓનલાઇન પેડ — ડબલ ઉમેરાશે નહીં",
+        delDate: "ડિલિવરી તારીખ", pricePaid: "ચૂકવેલ રકમ (₹)", payModeLbl: "પેમેન્ટ મોડ",
+        modeCash: "રોકડ (Cash)", modeOnline: "ઓનલાઇન (UPI)", exchChk: "1 બેકઅપ ઉમેરો અને 1 ખાલી પરત કરો",
+        types: { Service: "સર્વિસ", Insurance: "વીમો", Warranty: "વોરંટી", AMC: "AMC", PUC: "PUC", Repair: "રિપેર", Other: "અન્ય" },
+        amtPlaceholder: "₹ રકમ (વૈકલ્પિક)", namePlaceholder: "એક્ટિવા સર્વિસ / કાર વીમો / RO AMC"
+      },
+      pa: {
+        depTitle: "ਅੱਜ ਦਾ ਖ਼ਰਚਾ ਜੋੜਨਾ ਹੈ?",
+        depSub: "ਅੱਜ ਅਜੇ ਤੱਕ ਕੋਈ ਰੋਜ਼ਾਨਾ ਖ਼ਰਚਾ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।",
+        chipChai: "+ ਚਾਹ", chipPetrol: "+ ਪੈਟਰੋਲ", chipGroc: "+ ਰਾਸ਼ਨ", chipAdd: "+ ਜੋੜੋ",
+        icsBtn: "📅 ਰੋਜ਼ ਰਾਤ 9 PM ਰੀਮਾਈਂਡਰ (.ics)", icsHint: "ਫ਼ੋਨ ਕੈਲੰਡਰ ਅਲਰਟ",
+        icsToast: "ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ! ਰੋਜ਼ 9 PM ਅਲਰਟ ਲਈ ਫ਼ੋਨ ਕੈਲੰਡਰ ਵਿੱਚ .ics ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ।",
+        paidLbl: "ਭੁਗਤਾਨ ਹੋਇਆ", upcomingLbl: "ਆਉਣ ਵਾਲੇ", total: "ਕੁੱਲ",
+        bookDate: "ਬੁਕਿੰਗ ਤਾਰੀਖ਼",
+        bkCodTitle: "ਸਿਰਫ਼ ਬੁੱਕ (ਡਿਲੀਵਰੀ 'ਤੇ ਭੁਗਤਾਨ)", bkCodSub: "ਸਿਲੰਡਰ ਆਉਣ 'ਤੇ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ",
+        bkPreTitle: "ਬੁਕਿੰਗ ਵੇਲੇ ਆਨਲਾਈਨ ਭੁਗਤਾਨ", bkPreSub: "ਹੁਣੇ ਬਿੱਲ ਜੁੜੇਗਾ — ਡਿਲੀਵਰੀ 'ਤੇ ਡਬਲ ਨਹੀਂ ਹੋਵੇਗਾ",
+        bkAmtLbl: "ਆਨਲਾਈਨ ਦਿੱਤੀ ਰਕਮ (₹)", bkBillChk: "ਬਿੱਲਾਂ ਵਿੱਚ ਜੋੜੋ (Paid)",
+        noteOpt: "ਨੋਟ (ਵਿਕਲਪਿਕ)", bkModalTitle: "ਸਿਲੰਡਰ ਬੁਕਿੰਗ ਦਰਜ ਕਰੋ",
+        clearPrepaidTitle: "ਪ੍ਰੀਪੇਡ ਬੁਕਿੰਗ ਰੱਦ ਕਰੀਏ?", clearPrepaidMsg: "ਇਹ ਬੁਕਿੰਗ ਆਨਲਾਈਨ ਪੇਡ ਸੀ। ਹਟਾਉਣ ਨਾਲ ਬਿੱਲ ਡਿਲੀਟ ਨਹੀਂ ਹੋਵੇਗਾ।", clearBtn: "ਬੁਕਿੰਗ ਹਟਾਓ",
+        prepaidAlert: "ਬੁੱਕ ਅਤੇ ਆਨਲਾਈਨ ਪੇਡ", codShort: "ਡਿਲੀਵਰੀ 'ਤੇ ਭੁਗਤਾਨ",
+        alreadyPaidBadge: "ਪਹਿਲਾਂ ਹੀ ਆਨਲਾਈਨ ਪੇਡ — ਡਬਲ ਨਹੀਂ ਜੁੜੇਗਾ",
+        delDate: "ਡਿਲੀਵਰੀ ਤਾਰੀਖ਼", pricePaid: "ਦਿੱਤੀ ਰਕਮ (₹)", payModeLbl: "ਭੁਗਤਾਨ ਮੋਡ",
+        modeCash: "ਨਕਦ (Cash)", modeOnline: "ਆਨਲਾਈਨ (UPI)", exchChk: "1 ਬੈਕਅਪ ਜੋੜੋ ਅਤੇ 1 ਖਾਲੀ ਵਾਪਸ ਕਰੋ",
+        types: { Service: "ਸਰਵਿਸ", Insurance: "ਬੀਮਾ", Warranty: "ਵਾਰੰਟੀ", AMC: "AMC", PUC: "PUC", Repair: "ਰਿਪੇਅਰ", Other: "ਹੋਰ" },
+        amtPlaceholder: "₹ ਰਕਮ (ਵਿਕਲਪਿਕ)", namePlaceholder: "ਐਕਟਿਵਾ ਸਰਵਿਸ / ਕਾਰ ਬੀਮਾ / RO AMC"
+      }
+    };
+
+    window._v170T = function() {
+      var l = (typeof getCustomerLang === 'function') ? getCustomerLang() : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      return V170_I18N[l] || V170_I18N.en;
+    };
+
+    window._v170MaintTypeLbl = function(k) {
+      var t = window._v170T();
+      return (t.types && t.types[k]) ? t.types[k] : k;
+    };
+
+    function _todayIsoV170() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    window.applyV170Lang = function() {
+      var t = window._v170T();
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      set('depTitleV170', t.depTitle);
+      set('depSubV170', t.depSub);
+      set('depChipChaiV170', t.chipChai);
+      set('depChipPetrolV170', t.chipPetrol);
+      set('depChipGrocV170', t.chipGroc);
+      set('depChipAddV170', t.chipAdd);
+      set('depIcsBtnV170', t.icsBtn);
+      set('depIcsHintV170', t.icsHint);
+      var mName = document.getElementById('fhMaintName');
+      if (mName) mName.placeholder = t.namePlaceholder;
+      var mAmt = document.getElementById('fhMaintAmtV170');
+      if (mAmt) mAmt.placeholder = t.amtPlaceholder;
+      var mSel = document.getElementById('fhMaintTypeV170');
+      if (mSel) {
+        Array.prototype.forEach.call(mSel.options, function(opt) {
+          if (t.types && t.types[opt.value]) opt.textContent = t.types[opt.value];
+        });
+      }
+      renderDailyExpPromptV170();
+    };
+
+    window.renderDailyExpPromptV170 = function() {
+      var card = document.getElementById('dailyExpPromptCardV170');
+      if (!card) return;
+      var today = _todayIsoV170();
+      if (localStorage.getItem('dincharya_exp_prompt_dismissed_v170') === today) {
+        card.classList.add('hidden');
+        return;
+      }
+      var hasToday = false;
+      if (typeof state !== 'undefined' && state && state.family && Array.isArray(state.family.expenses)) {
+        hasToday = state.family.expenses.some(function(x) { return x && x.date === today; });
+      }
+      if (hasToday) card.classList.add('hidden');
+      else card.classList.remove('hidden');
+    };
+
+    window.dismissDailyExpPromptV170 = function() {
+      localStorage.setItem('dincharya_exp_prompt_dismissed_v170', _todayIsoV170());
+      var card = document.getElementById('dailyExpPromptCardV170');
+      if (card) card.classList.add('hidden');
+    };
+
+    window.quickOpenExpPromptV170 = function(catName) {
+      if (typeof switchTab === 'function') switchTab('family');
+      setTimeout(function() {
+        var nameEl = document.getElementById('fExpName') || document.getElementById('fbExpName') || document.querySelector('#tab-family input[type="text"]');
+        if (nameEl && catName) {
+          nameEl.value = catName;
+        }
+        var amtEl = document.getElementById('fExpAmt') || document.getElementById('fbExpAmt');
+        if (amtEl) amtEl.focus();
+      }, 150);
+    };
+
+    window.buildDailyReminderIcsV170 = function() {
+      var d = new Date();
+      var pad = function(n) { return String(n).padStart(2, '0'); };
+      var dtStart = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T210000';
+      var dtStamp = d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Dincharya Assistant//Daily Expense Reminder//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:dincharya-daily-9pm-' + dtStart + '@dincharya.app',
+        'DTSTAMP:' + dtStamp,
+        'DTSTART:' + dtStart,
+        'DURATION:PT15M',
+        'RRULE:FREQ=DAILY',
+        'SUMMARY:Dincharya — Log Today\'s Expenses',
+        'DESCRIPTION:Quick 1-minute check to log today\'s chai, petrol, grocery, or bills in Dincharya Assistant.',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Log today\'s expenses in Dincharya Assistant',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+    };
+
+    window.downloadDailyReminderIcsV170 = function() {
+      var ics = window.buildDailyReminderIcsV170();
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'dincharya-daily-9pm-reminder.ics';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 500);
+      var t = window._v170T();
+      if (typeof showToast === 'function') showToast(t.icsToast);
+    };
+
+    // Hook into render/lang sweep
+    var _origSweepV170 = window.applyFullLangSweepV77;
+    if (typeof _origSweepV170 === 'function') {
+      window.applyFullLangSweepV77 = function() {
+        var r = _origSweepV170.apply(this, arguments);
+        window.applyV170Lang();
+        if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+        return r;
+      };
+    }
+    var _origFamV170 = window.renderFamilyHub;
+    if (typeof _origFamV170 === 'function') {
+      window.renderFamilyHub = function() {
+        var r = _origFamV170.apply(this, arguments);
+        window.renderDailyExpPromptV170();
+        return r;
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        window.applyV170Lang();
+        if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+      }, 250);
+    });
+  })();
+</script>
 
 </body>
 </html>
