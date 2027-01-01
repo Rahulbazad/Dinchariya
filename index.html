@@ -2458,11 +2458,12 @@
           </div>
         </div>
 
-        <div id="famSubTabs" class="bg-slate-100 p-1 rounded-xl grid grid-cols-4 gap-1">
-          <button type="button" data-fam-tab="budget" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition truncate">💰 Budget</button>
-          <button type="button" data-fam-tab="parents" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">❤️ Parents</button>
-          <button type="button" data-fam-tab="kids" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">🎒 Kids</button>
-          <button type="button" data-fam-tab="home" class="fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate">🛒 Home</button>
+        <div id="famSubTabs" class="bg-slate-100 p-1 rounded-xl grid grid-cols-5 gap-1">
+          <button type="button" data-fam-tab="budget" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-bold bg-teal-600 text-white transition truncate">💰 Budget</button>
+          <button type="button" data-fam-tab="parents" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">❤️ Parents</button>
+          <button type="button" data-fam-tab="kids" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">🎒 Kids</button>
+          <button type="button" data-fam-tab="home" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">🛒 Home</button>
+          <button type="button" data-fam-tab="members" id="famTabMembersBtnV180" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">👨‍👩‍👧 Members</button>
         </div>
 
         <!-- SUB-TAB 1: PERSONAL MONTHLY BUDGET & RECURRING BILLS -->
@@ -2771,6 +2772,102 @@
               </div>
             </div>
             <div id="fhMaintList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5 (v1.8.0): FAMILY MEMBERS, LIVE EXACT AGE & SPECIAL DATES -->
+        <div id="famView-members" class="hidden space-y-3">
+          <!-- Summary Bar -->
+          <div class="bg-gradient-to-br from-teal-600 to-emerald-600 rounded-2xl p-3.5 text-white shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 id="fmPageHeadingV180" class="text-xs font-extrabold truncate">Family Members & Live Age</h3>
+                <p id="fmPageSubV180" class="text-[10.5px] text-teal-100 truncate">Years, Months, Days, Hours & Birthday Countdown</p>
+              </div>
+              <span id="fmCountBadgeV180" class="shrink-0 px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black">0</span>
+            </div>
+            <div id="fmNextBdayBarV180" class="hidden text-[10.5px] font-bold bg-white/15 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2"></div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <button type="button" onclick="toggleFamMemberFormV180(true)" id="fmOpenFormBtnV180" class="flex-1 h-8 rounded-xl bg-white text-teal-800 text-[11px] font-extrabold shadow-xs hover:bg-teal-50 transition">+ Add Member</button>
+              <button type="button" onclick="shareFamilyAgesWaV180()" id="fmShareAllBtnV180" class="h-8 px-3 rounded-xl bg-emerald-800/60 hover:bg-emerald-800/80 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0">📲 Share WA</button>
+            </div>
+          </div>
+
+          <!-- Add / Edit Member Form -->
+          <div id="fmFormCardV180" class="hidden bg-white rounded-2xl border border-teal-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 id="fmFormTitleV180" class="text-xs font-extrabold text-slate-900">Add Family Member</h4>
+              <button type="button" onclick="toggleFamMemberFormV180(false)" class="text-slate-400 hover:text-slate-700 font-black text-sm px-1">×</button>
+            </div>
+            <input type="hidden" id="fmEditIdV180" value="" />
+            <input type="text" id="fmNameV180" placeholder="Full Name" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" />
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label id="fmLblRelV180" class="block text-[10px] font-bold text-slate-500 mb-0.5">Relation</label>
+                <select id="fmRelV180" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs font-semibold text-slate-700">
+                  <option value="Self">Self</option>
+                  <option value="Spouse">Spouse</option>
+                  <option value="Father">Father</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Son">Son</option>
+                  <option value="Daughter">Daughter</option>
+                  <option value="Brother">Brother</option>
+                  <option value="Sister">Sister</option>
+                  <option value="Grandfather">Grandfather</option>
+                  <option value="Grandmother">Grandmother</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label id="fmLblBloodV180" class="block text-[10px] font-bold text-slate-500 mb-0.5">Blood Group</label>
+                <select id="fmBloodV180" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs font-semibold text-slate-700">
+                  <option value="">—</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label id="fmLblDobV180" class="block text-[10px] font-bold text-slate-500 mb-0.5">Date of Birth *</label>
+                <input type="date" id="fmDobV180" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs" />
+              </div>
+              <div>
+                <label id="fmLblTobV180" class="block text-[10px] font-bold text-slate-500 mb-0.5">Birth Time (Optional)</label>
+                <input type="time" id="fmTobV180" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2 text-xs" />
+              </div>
+            </div>
+            <input type="tel" id="fmPhoneV180" placeholder="Phone / WhatsApp (optional)" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" />
+            <input type="text" id="fmNoteV180" placeholder="Note / Allergies / Size (optional)" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs" />
+            <div class="flex gap-2 pt-0.5">
+              <button type="button" onclick="saveFamMemberV180()" id="fmSaveBtnV180" class="flex-1 h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Save Member</button>
+              <button type="button" onclick="toggleFamMemberFormV180(false)" id="fmCancelBtnV180" class="h-9 px-4 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Members List -->
+          <div id="fmListV180" class="space-y-2.5"></div>
+
+          <!-- Special Dates & Anniversaries Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 id="fmSpecHeadingV180" class="text-xs font-extrabold text-slate-900">💍 Anniversaries & Special Dates</h4>
+              <span id="fmSpecCountV180" class="text-[10px] font-bold text-slate-500">0</span>
+            </div>
+            <div class="space-y-2">
+              <input type="text" id="fmSpecTitleV180" placeholder="Wedding Anniversary / Housewarming" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-medium" />
+              <div class="flex gap-2">
+                <input type="date" id="fmSpecDateV180" class="flex-1 min-w-0 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+                <button type="button" onclick="addFamSpecialDateV180()" id="fmSpecAddBtnV180" class="h-9 px-3.5 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
+              </div>
+            </div>
+            <div id="fmSpecListV180" class="space-y-1.5"></div>
           </div>
         </div>
       </section>
@@ -13257,7 +13354,7 @@
       if (!state.family || typeof state.family !== 'object') {
         const ym = (typeof TODAY_STR !== 'undefined' ? TODAY_STR : new Date().toISOString().slice(0,10)).slice(0,7);
         state.family = {
-          modules: { budget: true, parents: true, kids: true, home: true },
+          modules: { budget: true, parents: true, kids: true, home: true, members: true },
           budgetLimit: 5000,
           fixedDaily: 0,
           carryForward: true,
@@ -13372,7 +13469,8 @@
         sub = firstOn;
       }
       _famActiveSub = sub;
-      ['budget','parents','kids','home'].forEach(k => {
+      if (mods && typeof mods.members === 'undefined') mods.members = true;
+      ['budget','parents','kids','home','members'].forEach(k => {
         const v = document.getElementById('famView-' + k);
         if (v) v.classList.toggle('hidden', k !== sub);
       });
@@ -13696,7 +13794,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.7.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.8.0</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13743,7 +13841,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.7.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.8.0',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -13849,7 +13947,8 @@
               'Customer ↔ Vendor लाइव क्लाउड सिंक',
               'डिलीवरी बॉय मल्टी-डिवाइस लॉगिन और लाइव GPS रूट मैप',
               'फ़ोन/OTP लॉगिन, ऑटो क्लाउड बैकअप और AI/OCR बिल स्कैनिंग',
-              'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।'
+              'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।',
+              'v1.8.0: Family Hub → Members में परिवार के सदस्य (नाम, रिश्ता, जन्मतिथि व समय, ब्लड ग्रुप, नोट), लाइव सटीक उम्र (साल•महीने•दिन•घंटे + कुल दिन), अगला जन्मदिन काउंटडाउन, 1-टैप WhatsApp विश, सालाना .ics रिमाइंडर, और शादी की सालगिरह / खास तारीखें जोड़ें।'
             ]
           }
         ]
@@ -13861,7 +13960,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.7.0',
+        modalSub: 'Step-by-step guide for every feature · v1.8.0',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -13954,7 +14053,8 @@
               'How to Use City / Location: (1) Tap the "📍 Add City" chip at the top of Today (or Settings → Basic). (2) Type your city/state or tap "Detect My City (GPS)". (3) Picking a state shows an optional 1-tap regional language suggestion. (4) Once entered, "Nearby on Google Maps" unlocks instant 🔥 Gas, 🥛 Dairy & 💊 Medical links. (5) Auto-picks the right Reliance Gas regional helpline and adds "Area: <City>, <State>" to local agency WhatsApp bookings. (Stored only on your phone — zero tracking.)',
               'Utility & Monthly Bills (Multi-Month Cycle): Choose 1, 2 (bi-monthly electricity), 3 (quarterly Wi-Fi), 6, or 12 months while adding a bill. The app shows live monthly equivalent cost (e.g., ₹3,600 / 3m ≈ ₹1,200/mo) and Next Due date.',
               '6 Languages & Single Guide Hub: Switch between Hindi, English, Hinglish, Telugu, Gujarati & Punjabi via the 2×3 grid in Settings → Basic. Onboarding steps and the offline manual live together in one "User Guide & Manual" hub. | Save Plumber, Electrician, Carpenter, Wi-Fi & Landlord numbers under Services & Contacts → On-Call Contacts for 1-tap Call, WhatsApp & Share.',
-              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.'
+              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.',
+              'v1.8.0: Family Hub → Members — track family members (Name, Relation, DOB + optional Birth Time, Blood Group, Phone, Notes) with live exact age (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac & Birth Weekday, 1-tap WhatsApp Birthday Wish, Yearly .ics Calendar Reminders, Family Ages WA share, and Anniversaries / Special Dates.'
             ]
           },
 
@@ -13979,7 +14079,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.7.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.8.0',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14072,7 +14172,8 @@
               'City / Location ka poora use: (1) Today ke upar "📍 Add City" chip ya Settings → Basic tap karein. (2) City/State dalein ya optional "Detect My City (GPS)" dabayein. (3) State select karte hi 1-tap regional language hint dikhta hai. (4) "Nearby on Google Maps" se 🔥 Gas, 🥛 Dairy aur 💊 Medical ke seedhe links khulte hain. (5) Reliance Gas ka sahi regional number auto-set hota hai aur WhatsApp Gas Booking me "Area: <City>, <State>" jud jaata hai. (Sirf phone me save — zero tracking.)',
               'Utility & Monthly Bills (Multi-Month Cycle): Bill add karte waqt 1, 2 (Electricity), 3 (Wi-Fi), 6 ya 12 months chunein. App turant monthly equivalent (₹/mo) aur Next Due date dikhayega.',
               '6 Languages & Single Guide Hub: EN, HI, Hinglish, TE, GU aur PA — 2×3 grid in Settings → Basic. Onboarding aur manual ek hi "User Guide & Manual" hub me. | Services & Contacts → On-Call Contacts me Plumber, Electrician, Carpenter, Wi-Fi aur Landlord save karein.',
-              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.'
+              'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.',
+              'v1.8.0: Family Hub → Members mein family members (Naam, Rishta, DOB + optional Birth Time, Blood Group, Note), live exact age (Saal•Mahine•Din•Ghante + Total Days), Next Birthday countdown, 1-tap WhatsApp Wish, Yearly .ics reminders, aur Anniversaries / Special Dates add karein.'
             ]
           },
 
@@ -14097,7 +14198,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.7.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.8.0',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14201,7 +14302,8 @@
               'Prepaid Online vs Pay on Delivery గ్యాస్ బుకింగ్ + Cash/Online డెలివరీ మోడ్ (డెలివరీ సమయంలో డబుల్ బిల్ యాడ్ కాదు).',
               'Multi-Month బిల్ స్ప్రెడ్ (2/3/6/12 నెలలు) & హోమ్ Monthly Total Expenses లో Paid vs Upcoming స్ప్లిట్.',
               'Vehicle / Warranty / AMC: ఐచ్ఛిక Type (Service/Insurance/Warranty/AMC/PUC/Repair) & ₹ మొత్తం.',
-              'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).'
+              'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).',
+              'v1.8.0: Family Hub → Members — కుటుంబ సభ్యుల పేర్లు, బంధుత్వం, పుట్టిన తేదీ & సమయం, బ్లడ్ గ్రూప్, లైవ్ వయస్సు (సం.•నెలలు•రోజులు•గంటలు + మొత్తం రోజులు), పుట్టినరోజు కౌంట్‌డౌన్, WA విష్, వార్షిక .ics రిమైండర్లు మరియు వార్షికోత్సవాలు.'
             ]
           },
 
@@ -14220,7 +14322,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.7.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.8.0',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14273,14 +14375,15 @@
             bullets: [
               'City / Location કેવી રીતે વાપરવું: Today પર "📍 Add City" દબાવીને શહેર/રાજ્ય ઉમેરો (અથવા GPS). ફાયદા: (1) 1-ટેપ પ્રાદેશિક ભાષા સૂચન, (2) Google Maps પર નજીકના 🔥 Gas, 🥛 Dairy અને 💊 Medical લિંક્સ, (3) Reliance Gas નો સાચો પ્રાદેશિક નંબર, અને (4) WhatsApp ગેસ બુકિંગમાં તમારો Area ઓટો ઉમેરાય છે (ફક્ત ફોનમાં સેવ — કોઈ ટ્રેકિંગ નથી).',
               'Multi-Month Utility Bills: બિલ ઉમેરતી વખતે 1, 2 (વીજળી), 3 (Wi-Fi), 6 કે 12 મહિના પસંદ કરો — તરત માસિક ખર્ચ (₹/mo) અને Next Due તારીખ બતાવશે. | Services & Contacts → On-Call Contacts માં પ્લમ્બર, ઇલેક્ટ્રિશિયન, Wi-Fi અને મકાનમાલિકના નંબર સેવ કરો.',
-              'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.'
+              'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.',
+              'v1.8.0: Family Hub → Members — પરિવારના સભ્યો, લાઇવ ઉંમર (વર્ષ•મહિના•દિવસ•કલાક + કુલ દિવસ), આગામી જન્મદિવસ કાઉન્ટડાઉન, બ્લડ ગ્રુપ, WA વિશ, વાર્ષિક .ics રિમાઇન્ડર અને એનિવર્સરી / ખાસ તારીખો.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.7.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.8.0',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14333,7 +14436,8 @@
             bullets: [
               'City / Location ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ: Today ਤੇ "📍 Add City" ਦਬਾ ਕੇ ਸ਼ਹਿਰ/ਰਾਜ ਜੋੜੋ (ਜਾਂ GPS)। ਫਾਇਦੇ: (1) 1-ਟੈਪ ਖੇਤਰੀ ਭਾਸ਼ਾ ਸੁਝਾਅ, (2) Google Maps ਤੇ ਨੇੜੇ ਦੇ 🔥 Gas, 🥛 Dairy ਅਤੇ 💊 Medical ਲਿੰਕ, (3) Reliance Gas ਦਾ ਸਹੀ ਖੇਤਰੀ ਨੰਬਰ, ਅਤੇ (4) WhatsApp ਗੈਸ ਬੁਕਿੰਗ ਵਿੱਚ Area ਆਪਣੇ ਆਪ ਜੁੜਦਾ ਹੈ (ਸਿਰਫ਼ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ — ਕੋਈ ਟਰੈਕਿੰਗ ਨਹੀਂ)।',
               'Multi-Month Utility Bills: ਬਿੱਲ ਜੋੜਦੇ ਸਮੇਂ 1, 2 (ਬਿਜਲੀ), 3 (Wi-Fi), 6 ਜਾਂ 12 ਮਹੀਨੇ ਚੁਣੋ — ਤੁਰੰਤ ਮਹੀਨਾਵਾਰ ਖਰਚ (₹/mo) ਅਤੇ Next Due ਤਰੀਕ ਦਿਖੇਗੀ। | Services & Contacts → On-Call Contacts ਵਿੱਚ ਪਲੰਬਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, Wi-Fi ਅਤੇ ਮਕਾਨ ਮਾਲਕ ਦੇ ਨੰਬਰ ਸੇਵ ਕਰੋ।',
-              'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.'
+              'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.',
+              'v1.8.0: Family Hub → Members — ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ, ਲਾਈਵ ਉਮਰ (ਸਾਲ•ਮਹੀਨੇ•ਦਿਨ•ਘੰਟੇ + ਕੁੱਲ ਦਿਨ), ਅਗਲਾ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ, ਬਲੱਡ ਗਰੁੱਪ, WA ਵਿਸ਼, ਸਾਲਾਨਾ .ics ਰੀਮਾਈਂਡਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ / ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ।'
             ]
           }
         ]
@@ -16291,7 +16395,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.7.0';
+    var APP_VERSION = '1.8.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16521,6 +16625,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
             { h: 'v1.5.6 — Indane WhatsApp Default Changed to Hi', p: 'Changed Indane official WhatsApp booking default message from REFILL to Hi so it opens the bot menu directly without extra prompts (now all LPG brands use Hi).' },
@@ -16603,6 +16708,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
             { h: 'v1.5.6 — Indane WhatsApp Default Changed to Hi', p: 'Changed Indane official WhatsApp booking default message from REFILL to Hi so it opens the bot menu directly without extra prompts (now all LPG brands use Hi).' },
@@ -19199,6 +19305,551 @@
         window.applyV170Lang();
         if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
       }, 250);
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    var FM_I18N_V180 = {
+      en: {
+        tabLbl: '👨‍👩‍👧 Members',
+        heading: 'Family Members & Live Age',
+        sub: 'Years, Months, Days, Hours & Birthday Countdown',
+        addBtn: '+ Add Member', shareAll: '📲 Share WA',
+        formAdd: 'Add Family Member', formEdit: 'Edit Family Member',
+        namePh: 'Full Name', relLbl: 'Relation', bloodLbl: 'Blood Group',
+        dobLbl: 'Date of Birth *', tobLbl: 'Birth Time (Optional)',
+        phonePh: 'Phone / WhatsApp (optional)', notePh: 'Note / Allergies / Size (optional)',
+        saveBtn: 'Save Member', cancelBtn: 'Cancel',
+        yr: 'yrs', mo: 'mo', dy: 'days', hr: 'hrs', totalDays: 'Total',
+        nextBday: 'Next Birthday', daysLeft: 'd left', bdayToday: '🎉 Birthday Today!',
+        wishWa: '🎂 Wish', icsBtn: '📅 .ics', callBtn: 'Call', editBtn: 'Edit', delBtn: 'Delete',
+        empty: 'No family members added yet. Tap "+ Add Member" to track live exact ages & birthdays!',
+        needInfo: 'Please enter name and date of birth.',
+        savedToast: 'Family member saved!',
+        delTitle: 'Delete Member?', delMsg: 'Remove this family member from your list?',
+        icsToast: 'Downloaded! Open the .ics file to save the yearly birthday reminder in your Calendar.',
+        specHeading: '💍 Anniversaries & Special Dates', specPh: 'Wedding Anniversary / Housewarming',
+        specAdd: '+ Add', specEmpty: 'No special dates added yet.', specCompleted: 'completed',
+        specDelTitle: 'Delete Special Date?', specDelMsg: 'Remove this special date?',
+        shareEmpty: 'Add at least one family member first.',
+        rels: { Self: 'Self', Spouse: 'Spouse', Father: 'Father', Mother: 'Mother', Son: 'Son', Daughter: 'Daughter', Brother: 'Brother', Sister: 'Sister', Grandfather: 'Grandfather', Grandmother: 'Grandmother', Other: 'Other' }
+      },
+      hi: {
+        tabLbl: '👨‍👩‍👧 सदस्य',
+        heading: 'परिवार के सदस्य व लाइव उम्र',
+        sub: 'साल, महीने, दिन, घंटे और जन्मदिन काउंटडाउन',
+        addBtn: '+ सदस्य जोड़ें', shareAll: '📲 WA शेयर',
+        formAdd: 'परिवार का सदस्य जोड़ें', formEdit: 'सदस्य एडिट करें',
+        namePh: 'पूरा नाम', relLbl: 'रिश्ता', bloodLbl: 'ब्लड ग्रुप',
+        dobLbl: 'जन्म तिथि *', tobLbl: 'जन्म समय (वैकल्पिक)',
+        phonePh: 'फ़ोन / WhatsApp (वैकल्पिक)', notePh: 'नोट / एलर्जी / साइज़ (वैकल्पिक)',
+        saveBtn: 'सेव करें', cancelBtn: 'रद्द करें',
+        yr: 'साल', mo: 'महीने', dy: 'दिन', hr: 'घंटे', totalDays: 'कुल',
+        nextBday: 'अगला जन्मदिन', daysLeft: 'दिन बाकी', bdayToday: '🎉 आज जन्मदिन है!',
+        wishWa: '🎂 विश करें', icsBtn: '📅 .ics', callBtn: 'कॉल', editBtn: 'एडिट', delBtn: 'हटाएँ',
+        empty: 'अभी कोई सदस्य नहीं जोड़ा गया। लाइव उम्र व जन्मदिन देखने के लिए "+ सदस्य जोड़ें" दबाएँ।',
+        needInfo: 'कृपया नाम और जन्म तिथि डालें।',
+        savedToast: 'सदस्य सेव हो गया!',
+        delTitle: 'सदस्य हटाएँ?', delMsg: 'क्या इस सदस्य को लिस्ट से हटाना चाहते हैं?',
+        icsToast: 'डाउनलोड हो गया! सालाना रिमाइंडर के लिए .ics फ़ाइल कैलेंडर में खोलें।',
+        specHeading: '💍 सालगिरह व खास तारीखें', specPh: 'शादी की सालगिरह / गृह प्रवेश',
+        specAdd: '+ जोड़ें', specEmpty: 'अभी कोई खास तारीख नहीं जोड़ी गई।', specCompleted: 'पूरे हुए',
+        specDelTitle: 'खास तारीख हटाएँ?', specDelMsg: 'क्या यह तारीख हटाना चाहते हैं?',
+        shareEmpty: 'पहले कम से कम एक सदस्य जोड़ें।',
+        rels: { Self: 'स्वयं', Spouse: 'पति/पत्नी', Father: 'पापा', Mother: 'मम्मी', Son: 'बेटा', Daughter: 'बेटी', Brother: 'भाई', Sister: 'बहन', Grandfather: 'दादाजी', Grandmother: 'दादीजी', Other: 'अन्य' }
+      },
+      hinglish: {
+        tabLbl: '👨‍👩‍👧 Members',
+        heading: 'Family Members & Live Age',
+        sub: 'Saal, Mahine, Din, Ghante aur Birthday Countdown',
+        addBtn: '+ Add Member', shareAll: '📲 Share WA',
+        formAdd: 'Family Member Add Karein', formEdit: 'Member Edit Karein',
+        namePh: 'Poora Naam', relLbl: 'Rishta', bloodLbl: 'Blood Group',
+        dobLbl: 'Date of Birth *', tobLbl: 'Birth Time (Optional)',
+        phonePh: 'Phone / WhatsApp (optional)', notePh: 'Note / Allergies / Size (optional)',
+        saveBtn: 'Save Karein', cancelBtn: 'Cancel',
+        yr: 'saal', mo: 'mahine', dy: 'din', hr: 'ghante', totalDays: 'Total',
+        nextBday: 'Agla Birthday', daysLeft: 'din baaki', bdayToday: '🎉 Aaj Birthday Hai!',
+        wishWa: '🎂 Wish', icsBtn: '📅 .ics', callBtn: 'Call', editBtn: 'Edit', delBtn: 'Delete',
+        empty: 'Abhi koi member add nahi hai. Live exact age aur birthday ke liye "+ Add Member" tap karein!',
+        needInfo: 'Naam aur Date of Birth daalein.',
+        savedToast: 'Member save ho gaya!',
+        delTitle: 'Member Delete Karein?', delMsg: 'Kya yeh member list se hatayein?',
+        icsToast: 'Download ho gaya! Yearly reminder ke liye .ics file Calendar mein kholein.',
+        specHeading: '💍 Anniversaries & Special Dates', specPh: 'Wedding Anniversary / Housewarming',
+        specAdd: '+ Add', specEmpty: 'Abhi koi special date add nahi hai.', specCompleted: 'poore hue',
+        specDelTitle: 'Special Date Hatayein?', specDelMsg: 'Kya yeh date hatayein?',
+        shareEmpty: 'Pehle kam se kam ek member add karein.',
+        rels: { Self: 'Self', Spouse: 'Spouse', Father: 'Father', Mother: 'Mother', Son: 'Son', Daughter: 'Daughter', Brother: 'Brother', Sister: 'Sister', Grandfather: 'Grandfather', Grandmother: 'Grandmother', Other: 'Other' }
+      },
+      te: {
+        tabLbl: '👨‍👩‍👧 సభ్యులు',
+        heading: 'కుటుంబ సభ్యులు & లైవ్ వయస్సు',
+        sub: 'సంవత్సరాలు, నెలలు, రోజులు, గంటలు & పుట్టినరోజు',
+        addBtn: '+ సభ్యుడిని జోడించు', shareAll: '📲 WA షేర్',
+        formAdd: 'కుటుంబ సభ్యుడిని జోడించండి', formEdit: 'సభ్యుడిని ఎడిట్ చేయండి',
+        namePh: 'పూర్తి పేరు', relLbl: 'బంధుత్వం', bloodLbl: 'బ్లడ్ గ్రూప్',
+        dobLbl: 'పుట్టిన తేదీ *', tobLbl: 'పుట్టిన సమయం (ఐచ్ఛికం)',
+        phonePh: 'ఫోన్ / WhatsApp (ఐచ్ఛికం)', notePh: 'నోట్ / అలర్జీలు (ఐచ్ఛికం)',
+        saveBtn: 'సేవ్ చేయి', cancelBtn: 'రద్దు',
+        yr: 'సం.', mo: 'నెలలు', dy: 'రోజులు', hr: 'గంటలు', totalDays: 'మొత్తం',
+        nextBday: 'తర్వాత పుట్టినరోజు', daysLeft: 'రోజులు ఉన్నాయి', bdayToday: '🎉 ఈరోజు పుట్టినరోజు!',
+        wishWa: '🎂 విష్', icsBtn: '📅 .ics', callBtn: 'కాల్', editBtn: 'ఎడిట్', delBtn: 'తొలగించు',
+        empty: 'ఇంకా కుటుంబ సభ్యులను జోడించలేదు. "+ సభ్యుడిని జోడించు" నొక్కండి!',
+        needInfo: 'పేరు మరియు పుట్టిన తేదీ నమోదు చేయండి.',
+        savedToast: 'సభ్యుడు సేవ్ అయ్యారు!',
+        delTitle: 'సభ్యుడిని తొలగించాలా?', delMsg: 'ఈ సభ్యుడిని జాబితా నుండి తొలగించాలా?',
+        icsToast: 'డౌన్‌లోడ్ అయింది! వార్షిక రిమైండర్ కోసం .ics ఫైల్ క్యాలెండర్‌లో తెరవండి.',
+        specHeading: '💍 వార్షికోత్సవాలు & ప్రత్యేక తేదీలు', specPh: 'పెళ్లి రోజు / గృహప్రవేశం',
+        specAdd: '+ జోడించు', specEmpty: 'ప్రత్యేక తేదీలు లేవు.', specCompleted: 'పూర్తి',
+        specDelTitle: 'తేదీ తొలగించాలా?', specDelMsg: 'ఈ ప్రత్యేక తేదీని తొలగించాలా?',
+        shareEmpty: 'ముందుగా కనీసం ఒక సభ్యుడిని జోడించండి.',
+        rels: { Self: 'నేను', Spouse: 'జీవిత భాగస్వామి', Father: 'నాన్న', Mother: 'అమ్మ', Son: 'కొడుకు', Daughter: 'కూతురు', Brother: 'సోదరుడు', Sister: 'సోదరి', Grandfather: 'తాతయ్య', Grandmother: 'అమ్మమ్మ/నానమ్మ', Other: 'ఇతర' }
+      },
+      gu: {
+        tabLbl: '👨‍👩‍👧 સભ્યો',
+        heading: 'પરિવારના સભ્યો અને લાઇવ ઉંમર',
+        sub: 'વર્ષ, મહિના, દિવસ, કલાક અને જન્મદિવસ કાઉન્ટડાઉન',
+        addBtn: '+ સભ્ય ઉમેરો', shareAll: '📲 WA શેર',
+        formAdd: 'પરિવારના સભ્ય ઉમેરો', formEdit: 'સભ્ય એડિટ કરો',
+        namePh: 'પૂરું નામ', relLbl: 'સંબંધ', bloodLbl: 'બ્લડ ગ્રુપ',
+        dobLbl: 'જન્મ તારીખ *', tobLbl: 'જન્મ સમય (વૈકલ્પિક)',
+        phonePh: 'ફોન / WhatsApp (વૈકલ્પિક)', notePh: 'નોંધ / એલર્જી (વૈકલ્પિક)',
+        saveBtn: 'સેવ કરો', cancelBtn: 'રદ કરો',
+        yr: 'વર્ષ', mo: 'મહિના', dy: 'દિવસ', hr: 'કલાક', totalDays: 'કુલ',
+        nextBday: 'આગામી જન્મદિવસ', daysLeft: 'દિવસ બાકી', bdayToday: '🎉 આજે જન્મદિવસ છે!',
+        wishWa: '🎂 વિશ', icsBtn: '📅 .ics', callBtn: 'કોલ', editBtn: 'એડિટ', delBtn: 'કાઢી નાખો',
+        empty: 'હજી કોઈ સભ્ય ઉમેરાયો નથી. "+ સભ્ય ઉમેરો" દબાવો!',
+        needInfo: 'કૃપા કરીને નામ અને જન્મ તારીખ દાખલ કરો.',
+        savedToast: 'સભ્ય સેવ થઈ ગયા!',
+        delTitle: 'સભ્ય કાઢી નાખવો?', delMsg: 'આ સભ્યને યાદીમાંથી દૂર કરવા?',
+        icsToast: 'ડાઉનલોડ થયું! વાર્ષિક રિમાઇન્ડર માટે .ics ફાઇલ કેલેન્ડરમાં ખોલો.',
+        specHeading: '💍 એનિવર્સરી અને ખાસ તારીખો', specPh: 'લગ્ન વર્ષગાંઠ / ગૃહ પ્રવેશ',
+        specAdd: '+ ઉમેરો', specEmpty: 'કોઈ ખાસ તારીખ નથી.', specCompleted: 'પૂર્ણ',
+        specDelTitle: 'તારીખ કાઢી નાખવી?', specDelMsg: 'આ ખાસ તારીખ દૂર કરવી?',
+        shareEmpty: 'પહેલા ઓછામાં ઓછા એક સભ્ય ઉમેરો.',
+        rels: { Self: 'હું', Spouse: 'જીવનસાથી', Father: 'પપ્પા', Mother: 'મમ્મી', Son: 'દીકરો', Daughter: 'દીકરી', Brother: 'ભાઈ', Sister: 'બહેન', Grandfather: 'દાદા', Grandmother: 'દાદી', Other: 'અન્ય' }
+      },
+      pa: {
+        tabLbl: '👨‍👩‍👧 ਮੈਂਬਰ',
+        heading: 'ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ ਤੇ ਲਾਈਵ ਉਮਰ',
+        sub: 'ਸਾਲ, ਮਹੀਨੇ, ਦਿਨ, ਘੰਟੇ ਅਤੇ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ',
+        addBtn: '+ ਮੈਂਬਰ ਜੋੜੋ', shareAll: '📲 WA ਸ਼ੇਅਰ',
+        formAdd: 'ਪਰਿਵਾਰ ਦਾ ਮੈਂਬਰ ਜੋੜੋ', formEdit: 'ਮੈਂਬਰ ਐਡਿਟ ਕਰੋ',
+        namePh: 'ਪੂਰਾ ਨਾਮ', relLbl: 'ਰਿਸ਼ਤਾ', bloodLbl: 'ਬਲੱਡ ਗਰੁੱਪ',
+        dobLbl: 'ਜਨਮ ਤਾਰੀਖ਼ *', tobLbl: 'ਜਨਮ ਸਮਾਂ (ਵਿਕਲਪਿਕ)',
+        phonePh: 'ਫ਼ੋਨ / WhatsApp (ਵਿਕਲਪਿਕ)', notePh: 'ਨੋਟ / ਐਲਰਜੀ (ਵਿਕਲਪਿਕ)',
+        saveBtn: 'ਸੇਵ ਕਰੋ', cancelBtn: 'ਰੱਦ ਕਰੋ',
+        yr: 'ਸਾਲ', mo: 'ਮਹੀਨੇ', dy: 'ਦਿਨ', hr: 'ਘੰਟੇ', totalDays: 'ਕੁੱਲ',
+        nextBday: 'ਅਗਲਾ ਜਨਮਦਿਨ', daysLeft: 'ਦਿਨ ਬਾਕੀ', bdayToday: '🎉 ਅੱਜ ਜਨਮਦਿਨ ਹੈ!',
+        wishWa: '🎂 ਵਿਸ਼', icsBtn: '📅 .ics', callBtn: 'ਕਾਲ', editBtn: 'ਐਡਿਟ', delBtn: 'ਹਟਾਓ',
+        empty: 'ਅਜੇ ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। "+ ਮੈਂਬਰ ਜੋੜੋ" ਦਬਾਓ!',
+        needInfo: 'ਕਿਰਪਾ ਕਰਕੇ ਨਾਮ ਅਤੇ ਜਨਮ ਤਾਰੀਖ਼ ਭਰੋ।',
+        savedToast: 'ਮੈਂਬਰ ਸੇਵ ਹੋ ਗਿਆ!',
+        delTitle: 'ਮੈਂਬਰ ਹਟਾਉਣਾ ਹੈ?', delMsg: 'ਕੀ ਇਸ ਮੈਂਬਰ ਨੂੰ ਲਿਸਟ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?',
+        icsToast: 'ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ! ਸਾਲਾਨਾ ਰੀਮਾਈਂਡਰ ਲਈ .ics ਫ਼ਾਈਲ ਕੈਲੰਡਰ ਵਿੱਚ ਖੋਲ੍ਹੋ।',
+        specHeading: '💍 ਵਰ੍ਹੇਗੰਢ ਤੇ ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ', specPh: 'ਵਿਆਹ ਦੀ ਵਰ੍ਹੇਗੰਢ / ਗ੍ਰਹਿ ਪ੍ਰਵੇਸ਼',
+        specAdd: '+ ਜੋੜੋ', specEmpty: 'ਕੋਈ ਖ਼ਾਸ ਤਾਰੀਖ਼ ਨਹੀਂ।', specCompleted: 'ਪੂਰੇ ਹੋਏ',
+        specDelTitle: 'ਤਾਰੀਖ਼ ਹਟਾਉਣੀ ਹੈ?', delMsg: 'ਕੀ ਇਹ ਖ਼ਾਸ ਤਾਰੀਖ਼ ਹਟਾਉਣੀ ਹੈ?',
+        shareEmpty: 'ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੈਂਬਰ ਜੋੜੋ।',
+        rels: { Self: 'ਖ਼ੁਦ', Spouse: 'ਜੀਵਨਸਾਥੀ', Father: 'ਪਿਤਾ ਜੀ', Mother: 'ਮਾਤਾ ਜੀ', Son: 'ਪੁੱਤਰ', Daughter: 'ਧੀ', Brother: 'ਭਰਾ', Sister: 'ਭੈਣ', Grandfather: 'ਦਾਦਾ ਜੀ', Grandmother: 'ਦਾਦੀ ਜੀ', Other: 'ਹੋਰ' }
+      }
+    };
+
+    window._fmTV180 = function() {
+      var l = (typeof getCustomerLang === 'function') ? getCustomerLang() : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      return FM_I18N_V180[l] || FM_I18N_V180.en;
+    };
+
+    function _ensureMembersV180() {
+      if (typeof ensureFamilyState === 'function') ensureFamilyState();
+      if (!state.family) state.family = {};
+      if (!Array.isArray(state.family.members)) state.family.members = [];
+      if (!Array.isArray(state.family.specialDates)) state.family.specialDates = [];
+    }
+
+    function _zodiacV180(m, d) {
+      var md = m * 100 + d;
+      if (md >= 321 && md <= 419) return '♈ Aries';
+      if (md >= 420 && md <= 520) return '♉ Taurus';
+      if (md >= 521 && md <= 620) return '♊ Gemini';
+      if (md >= 621 && md <= 722) return '♋ Cancer';
+      if (md >= 723 && md <= 822) return '♌ Leo';
+      if (md >= 823 && md <= 922) return '♍ Virgo';
+      if (md >= 923 && md <= 1022) return '♎ Libra';
+      if (md >= 1023 && md <= 1121) return '♏ Scorpio';
+      if (md >= 1122 && md <= 1221) return '♐ Sagittarius';
+      if (md >= 1222 || md <= 119) return '♑ Capricorn';
+      if (md >= 120 && md <= 218) return '♒ Aquarius';
+      return '♓ Pisces';
+    }
+
+    window.calcExactAgeV180 = function(dobStr, tobStr, nowDate) {
+      if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return null;
+      var by = parseInt(dobStr.slice(0, 4), 10);
+      var bm = parseInt(dobStr.slice(5, 7), 10) - 1;
+      var bd = parseInt(dobStr.slice(8, 10), 10);
+      var bh = 0, bmin = 0;
+      if (tobStr && /^\d{2}:\d{2}/.test(tobStr)) {
+        bh = parseInt(tobStr.slice(0, 2), 10) || 0;
+        bmin = parseInt(tobStr.slice(3, 5), 10) || 0;
+      }
+      var birth = new Date(by, bm, bd, bh, bmin, 0);
+      var now = nowDate instanceof Date ? nowDate : new Date();
+      if (birth.getTime() > now.getTime()) {
+        return { future: true, years: 0, months: 0, days: 0, hours: 0, totalDays: 0, daysToNext: Math.ceil((birth.getTime() - now.getTime()) / 86400000), isToday: false, weekday: '', zodiac: _zodiacV180(bm + 1, bd) };
+      }
+
+      var years = now.getFullYear() - birth.getFullYear();
+      var months = now.getMonth() - birth.getMonth();
+      var days = now.getDate() - birth.getDate();
+      var hours = now.getHours() - birth.getHours();
+      var mins = now.getMinutes() - birth.getMinutes();
+
+      if (mins < 0) hours -= 1;
+      if (hours < 0) { hours += 24; days -= 1; }
+      if (days < 0) {
+        var prevMonthLast = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLast;
+        months -= 1;
+      }
+      if (months < 0) { months += 12; years -= 1; }
+      var totalDays = Math.floor((now.getTime() - birth.getTime()) / 86400000);
+
+      // Next birthday countdown (date-only comparison)
+      var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var nextB = new Date(now.getFullYear(), bm, bd);
+      var isToday = (now.getMonth() === bm && now.getDate() === bd);
+      if (!isToday && nextB.getTime() < todayStart.getTime()) {
+        nextB = new Date(now.getFullYear() + 1, bm, bd);
+      }
+      var daysToNext = isToday ? 0 : Math.round((nextB.getTime() - todayStart.getTime()) / 86400000);
+      var weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      return {
+        future: false, years: years, months: months, days: days, hours: hours,
+        totalDays: totalDays, daysToNext: daysToNext, isToday: isToday,
+        weekday: weekdays[birth.getDay()], zodiac: _zodiacV180(bm + 1, bd)
+      };
+    };
+
+    window.applyV180Lang = function() {
+      var t = window._fmTV180();
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      var setPh = function(id, v) { var el = document.getElementById(id); if (el) el.placeholder = v; };
+      set('famTabMembersBtnV180', t.tabLbl);
+      set('fmPageHeadingV180', t.heading);
+      set('fmPageSubV180', t.sub);
+      set('fmOpenFormBtnV180', t.addBtn);
+      set('fmShareAllBtnV180', t.shareAll);
+      set('fmLblRelV180', t.relLbl);
+      set('fmLblBloodV180', t.bloodLbl);
+      set('fmLblDobV180', t.dobLbl);
+      set('fmLblTobV180', t.tobLbl);
+      set('fmSaveBtnV180', t.saveBtn);
+      set('fmCancelBtnV180', t.cancelBtn);
+      set('fmSpecHeadingV180', t.specHeading);
+      set('fmSpecAddBtnV180', t.specAdd);
+      setPh('fmNameV180', t.namePh);
+      setPh('fmPhoneV180', t.phonePh);
+      setPh('fmNoteV180', t.notePh);
+      setPh('fmSpecTitleV180', t.specPh);
+      var sel = document.getElementById('fmRelV180');
+      if (sel) {
+        Array.prototype.forEach.call(sel.options, function(opt) {
+          if (t.rels && t.rels[opt.value]) opt.textContent = t.rels[opt.value];
+        });
+      }
+      renderFamMembersV180();
+    };
+
+    window.toggleFamMemberFormV180 = function(show, member) {
+      var card = document.getElementById('fmFormCardV180');
+      if (!card) return;
+      var t = window._fmTV180();
+      if (!show) {
+        card.classList.add('hidden');
+        document.getElementById('fmEditIdV180').value = '';
+        return;
+      }
+      card.classList.remove('hidden');
+      document.getElementById('fmFormTitleV180').textContent = member ? t.formEdit : t.formAdd;
+      document.getElementById('fmEditIdV180').value = member ? member.id : '';
+      document.getElementById('fmNameV180').value = member ? (member.name || '') : '';
+      document.getElementById('fmRelV180').value = member ? (member.rel || 'Other') : 'Spouse';
+      document.getElementById('fmBloodV180').value = member ? (member.blood || '') : '';
+      document.getElementById('fmDobV180').value = member ? (member.dob || '') : '';
+      document.getElementById('fmTobV180').value = member ? (member.tob || '') : '';
+      document.getElementById('fmPhoneV180').value = member ? (member.phone || '') : '';
+      document.getElementById('fmNoteV180').value = member ? (member.note || '') : '';
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.saveFamMemberV180 = function() {
+      _ensureMembersV180();
+      var t = window._fmTV180();
+      var editId = document.getElementById('fmEditIdV180').value;
+      var name = (document.getElementById('fmNameV180').value || '').trim();
+      var dob = document.getElementById('fmDobV180').value || '';
+      if (!name || !dob) {
+        if (typeof showToast === 'function') showToast(t.needInfo);
+        return;
+      }
+      var rec = {
+        id: editId || ('fm' + Date.now()),
+        name: name,
+        rel: document.getElementById('fmRelV180').value || 'Other',
+        blood: document.getElementById('fmBloodV180').value || '',
+        dob: dob,
+        tob: document.getElementById('fmTobV180').value || '',
+        phone: (document.getElementById('fmPhoneV180').value || '').trim(),
+        note: (document.getElementById('fmNoteV180').value || '').trim()
+      };
+      if (editId) {
+        var idx = state.family.members.findIndex(function(x) { return x.id === editId; });
+        if (idx >= 0) state.family.members[idx] = rec;
+        else state.family.members.push(rec);
+      } else {
+        state.family.members.push(rec);
+      }
+      if (typeof saveState === 'function') saveState();
+      toggleFamMemberFormV180(false);
+      renderFamMembersV180();
+      if (typeof showToast === 'function') showToast(t.savedToast);
+    };
+
+    window.editFamMemberV180 = function(id) {
+      _ensureMembersV180();
+      var m = state.family.members.find(function(x) { return x.id === id; });
+      if (m) toggleFamMemberFormV180(true, m);
+    };
+
+    window.delFamMemberV180 = function(id) {
+      _ensureMembersV180();
+      var t = window._fmTV180();
+      var doDel = function() {
+        state.family.members = state.family.members.filter(function(x) { return x.id !== id; });
+        if (typeof saveState === 'function') saveState();
+        renderFamMembersV180();
+      };
+      if (typeof showAppConfirmV121 === 'function') {
+        showAppConfirmV121({ title: t.delTitle, message: t.delMsg, confirmText: t.delBtn, danger: true }).then(function(ok) { if (ok) doDel(); });
+      } else {
+        doDel();
+      }
+    };
+
+    window.buildYearlyIcsV180 = function(title, dateStr, uidPrefix) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+      var d = new Date();
+      var pad = function(n) { return String(n).padStart(2, '0'); };
+      var dtStart = dateStr.slice(0, 4) + dateStr.slice(5, 7) + dateStr.slice(8, 10);
+      var dtStamp = d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Dincharya Assistant//Family Reminder//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:' + uidPrefix + '-' + dtStart + '@dincharya.app',
+        'DTSTAMP:' + dtStamp,
+        'DTSTART;VALUE=DATE:' + dtStart,
+        'RRULE:FREQ=YEARLY',
+        'SUMMARY:' + title,
+        'BEGIN:VALARM',
+        'TRIGGER:PT9H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:' + title,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+    };
+
+    window.downloadYearlyIcsV180 = function(title, dateStr, slug) {
+      var ics = window.buildYearlyIcsV180(title, dateStr, slug);
+      if (!ics) return;
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (slug || 'reminder') + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 500);
+      var t = window._fmTV180();
+      if (typeof showToast === 'function') showToast(t.icsToast);
+    };
+
+    window.wishMemberWaV180 = function(id) {
+      _ensureMembersV180();
+      var m = state.family.members.find(function(x) { return x.id === id; });
+      if (!m) return;
+      var msg = '🎂 Happy Birthday ' + m.name + '! Wishing you good health, joy & happiness always. 🎉';
+      var num = (m.phone || '').replace(/\D/g, '');
+      if (num.length === 10) num = '91' + num;
+      window.open((num ? ('https://wa.me/' + num + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(msg), '_blank');
+    };
+
+    window.shareFamilyAgesWaV180 = function() {
+      _ensureMembersV180();
+      var t = window._fmTV180();
+      if (!state.family.members.length) {
+        if (typeof showToast === 'function') showToast(t.shareEmpty);
+        return;
+      }
+      var lines = ['👨‍👩‍👧 Family Members & Live Ages'];
+      state.family.members.forEach(function(m) {
+        var a = window.calcExactAgeV180(m.dob, m.tob);
+        var rel = (t.rels && t.rels[m.rel]) ? t.rels[m.rel] : m.rel;
+        if (a) lines.push('• ' + m.name + ' (' + rel + ') — ' + a.years + ' ' + t.yr + ', ' + a.months + ' ' + t.mo + ', ' + a.days + ' ' + t.dy + ', ' + a.hours + ' ' + t.hr + ' (DOB: ' + m.dob + ')');
+      });
+      window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    };
+
+    window.addFamSpecialDateV180 = function() {
+      _ensureMembersV180();
+      var title = (document.getElementById('fmSpecTitleV180').value || '').trim();
+      var date = document.getElementById('fmSpecDateV180').value || '';
+      if (!title || !date) return;
+      state.family.specialDates.push({ id: 'fsd' + Date.now(), title: title, date: date });
+      document.getElementById('fmSpecTitleV180').value = '';
+      document.getElementById('fmSpecDateV180').value = '';
+      if (typeof saveState === 'function') saveState();
+      renderFamMembersV180();
+    };
+
+    window.delFamSpecialDateV180 = function(id) {
+      _ensureMembersV180();
+      var t = window._fmTV180();
+      var doDel = function() {
+        state.family.specialDates = state.family.specialDates.filter(function(x) { return x.id !== id; });
+        if (typeof saveState === 'function') saveState();
+        renderFamMembersV180();
+      };
+      if (typeof showAppConfirmV121 === 'function') {
+        showAppConfirmV121({ title: t.specDelTitle, message: t.specDelMsg, confirmText: t.delBtn, danger: true }).then(function(ok) { if (ok) doDel(); });
+      } else {
+        doDel();
+      }
+    };
+
+    window.renderFamMembersV180 = function() {
+      _ensureMembersV180();
+      var t = window._fmTV180();
+      var listEl = document.getElementById('fmListV180');
+      var cntEl = document.getElementById('fmCountBadgeV180');
+      var nextEl = document.getElementById('fmNextBdayBarV180');
+      var members = state.family.members;
+      if (cntEl) cntEl.textContent = String(members.length);
+
+      var escFn = (typeof esc === 'function') ? esc : function(v) { return String(v || '').replace(/[&<>"']/g, function(c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+
+      // Find soonest birthday
+      var soonest = null;
+      members.forEach(function(m) {
+        var a = window.calcExactAgeV180(m.dob, m.tob);
+        if (!a) return;
+        if (!soonest || a.daysToNext < soonest.days) soonest = { name: m.name, days: a.daysToNext, isToday: a.isToday };
+      });
+      if (nextEl) {
+        if (soonest) {
+          nextEl.innerHTML = soonest.isToday
+            ? ('<span>🎉 ' + escFn(soonest.name) + ' — ' + t.bdayToday + '</span>')
+            : ('<span>🎂 ' + t.nextBday + ': <b>' + escFn(soonest.name) + '</b></span><span class="px-2 py-0.5 rounded-full bg-white/25 font-black">' + soonest.days + ' ' + t.daysLeft + '</span>');
+          nextEl.classList.remove('hidden');
+        } else {
+          nextEl.classList.add('hidden');
+        }
+      }
+
+      if (listEl) {
+        if (!members.length) {
+          listEl.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-5 text-center text-[11.5px] text-slate-500">' + t.empty + '</div>';
+        } else {
+          listEl.innerHTML = members.map(function(m) {
+            var a = window.calcExactAgeV180(m.dob, m.tob);
+            var rel = (t.rels && t.rels[m.rel]) ? t.rels[m.rel] : m.rel;
+            var bloodBadge = m.blood ? ('<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[9.5px] font-black">' + escFn(m.blood) + '</span>') : '';
+            var bdayPill = a && a.isToday
+              ? ('<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[9.5px] font-black">' + t.bdayToday + '</span>')
+              : (a ? ('<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[9.5px] font-bold">🎂 ' + a.daysToNext + ' ' + t.daysLeft + '</span>') : '');
+            var ageGrid = a
+              ? ('<div class="grid grid-cols-4 gap-1.5 text-center">' +
+                 '<div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5"><div class="text-sm font-black text-slate-900">' + a.years + '</div><div class="text-[9.5px] font-bold text-slate-500">' + t.yr + '</div></div>' +
+                 '<div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5"><div class="text-sm font-black text-slate-900">' + a.months + '</div><div class="text-[9.5px] font-bold text-slate-500">' + t.mo + '</div></div>' +
+                 '<div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5"><div class="text-sm font-black text-slate-900">' + a.days + '</div><div class="text-[9.5px] font-bold text-slate-500">' + t.dy + '</div></div>' +
+                 '<div class="bg-teal-50 border border-teal-200 rounded-xl py-1.5"><div class="text-sm font-black text-teal-800">' + a.hours + '</div><div class="text-[9.5px] font-bold text-teal-700">' + t.hr + '</div></div>' +
+                 '</div>' +
+                 '<div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500 font-semibold">' +
+                 '<span>🗓️ ' + escFn(m.dob) + (m.tob ? (' · ' + escFn(m.tob)) : '') + (a.weekday ? (' (' + a.weekday + ')') : '') + '</span>' +
+                 '<span>• ' + a.zodiac + '</span>' +
+                 '<span class="text-teal-700 font-bold">• ' + t.totalDays + ': ' + a.totalDays.toLocaleString('en-IN') + ' ' + t.dy + '</span>' +
+                 '</div>')
+              : '';
+            var callBtn = m.phone ? ('<a href="tel:' + escFn(m.phone.replace(/[^\d+]/g, '')) + '" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">📞 ' + t.callBtn + '</a>') : '';
+            var noteLine = m.note ? ('<p class="text-[10.5px] text-slate-600 bg-slate-50 rounded-lg px-2 py-1">' + escFn(m.note) + '</p>') : '';
+            return '<div class="bg-white rounded-2xl border ' + (a && a.isToday ? 'border-amber-300 ring-2 ring-amber-100' : 'border-slate-200') + ' shadow-sm p-3.5 space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><h4 class="text-xs font-extrabold text-slate-900 truncate">' + escFn(m.name) + '</h4><span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-bold">' + escFn(rel) + '</span>' + bloodBadge + '</div></div>' +
+              bdayPill +
+              '</div>' +
+              ageGrid + noteLine +
+              '<div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100 flex-wrap">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<button type="button" onclick="wishMemberWaV180(\'' + escFn(m.id) + '\')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold">' + t.wishWa + '</button>' +
+              '<button type="button" onclick="downloadYearlyIcsV180(\'Birthday: ' + escFn(m.name).replace(/'/g, '') + '\', \'' + escFn(m.dob) + '\', \'bday-' + escFn(m.id) + '\')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[10px] font-bold">' + t.icsBtn + '</button>' +
+              callBtn +
+              '</div>' +
+              '<div class="flex items-center gap-1">' +
+              '<button type="button" onclick="editFamMemberV180(\'' + escFn(m.id) + '\')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">' + t.editBtn + '</button>' +
+              '<button type="button" onclick="delFamMemberV180(\'' + escFn(m.id) + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold">' + t.delBtn + '</button>' +
+              '</div></div></div>';
+          }).join('');
+        }
+      }
+
+      // Render Special Dates
+      var sdEl = document.getElementById('fmSpecListV180');
+      var sdCnt = document.getElementById('fmSpecCountV180');
+      var sds = state.family.specialDates;
+      if (sdCnt) sdCnt.textContent = String(sds.length);
+      if (sdEl) {
+        sdEl.innerHTML = sds.length ? sds.map(function(sd) {
+          var a = window.calcExactAgeV180(sd.date, '');
+          var sub = a ? (a.years + ' ' + t.yr + ', ' + a.months + ' ' + t.mo + ', ' + a.days + ' ' + t.dy + ' ' + t.specCompleted + ' · ' + (a.isToday ? t.bdayToday : (a.daysToNext + ' ' + t.daysLeft))) : sd.date;
+          return '<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">' +
+            '<div class="min-w-0"><p class="font-bold text-slate-800 truncate">' + escFn(sd.title) + '</p>' +
+            '<p class="text-[10px] text-slate-500">' + escFn(sd.date) + ' · ' + sub + '</p></div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+            '<button type="button" onclick="downloadYearlyIcsV180(\'' + escFn(sd.title).replace(/'/g, '') + '\', \'' + escFn(sd.date) + '\', \'special-' + escFn(sd.id) + '\')" class="px-1.5 py-1 rounded bg-sky-50 text-sky-700 text-[10px] font-bold">📅</button>' +
+            '<button type="button" onclick="delFamSpecialDateV180(\'' + escFn(sd.id) + '\')" class="px-1.5 py-1 rounded text-slate-400 hover:text-rose-600 font-bold">×</button>' +
+            '</div></div>';
+        }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">' + t.specEmpty + '</p>';
+      }
+    };
+
+    // Hook into language sweep & keep live hours ticking every 60s
+    var _origSweepV180 = window.applyFullLangSweepV77;
+    if (typeof _origSweepV180 === 'function') {
+      window.applyFullLangSweepV77 = function() {
+        var r = _origSweepV180.apply(this, arguments);
+        window.applyV180Lang();
+        return r;
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        window.applyV180Lang();
+      }, 300);
+      setInterval(function() {
+        var pane = document.getElementById('famView-members');
+        if (pane && !pane.classList.contains('hidden')) renderFamMembersV180();
+      }, 60000);
     });
   })();
 </script>
