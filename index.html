@@ -1459,6 +1459,23 @@
             <span id="autoFillPastLabel">खाली बीते दिन ऑटो-फिल करें</span>
           </button>
 
+          <!-- v1.9.4: Pure .json File Share / Import right below Milk Calendar -->
+          <div id="milkFileSyncCardV194" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p id="mfSyncTitleV194" class="text-xs font-extrabold text-slate-900">Share / Import Milk Calendar (.json)</p>
+                <p id="mfSyncSubV194" class="text-[10.5px] text-slate-500">Share file with family on WhatsApp or import from phone</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="mfShareBtnV194" onclick="shareSelectiveFileV190(['dairy'], 'dincharya-dairy')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File (.json)</button>
+              <label id="mfImportLblV194" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
+                <span>📥 Import File (.json)</span>
+                <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+              </label>
+            </div>
+          </div>
+
 
         </div>
 
@@ -2050,36 +2067,7 @@
         </div>
 
         <!-- v84: Family WhatsApp Milk Calendar Share & Import -->
-        <div id="milkWaSyncCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h2 id="mwSyncTitle" class="text-sm font-bold text-slate-900">Share / Import Milk Calendar</h2>
-                <button type="button" data-settings-info="milkWaSync" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
-              </div>
-              <p id="mwSyncSub" class="text-[11px] text-slate-500">Sync milk calendar between family phones via WhatsApp</p>
-            </div>
-            <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">WhatsApp</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="mwShareWaBtn" onclick="shareMilkCalendarWaV84()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
-              <span>💬</span><span id="mwShareWaLbl">Send on WA</span>
-            </button>
-            <button type="button" id="mwCopyCodeBtn" onclick="copyMilkCalendarCodeV84()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>📋</span><span id="mwCopyCodeLbl">Copy Code</span>
-            </button>
-          </div>
-
-          <div class="border-t border-slate-100 pt-3 space-y-2">
-            <label for="milkSyncPasteInput" id="mwPasteLbl" class="block text-[11px] font-semibold text-slate-700">Paste WhatsApp Sync Message to Import</label>
-            <textarea id="milkSyncPasteInput" rows="3" placeholder="Paste message starting with DINCHARYA_MILK_SYNC_V1:..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="mwMergeBtn" onclick="importMilkCalendarV84('merge')" class="w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11.5px] font-bold transition">Merge Calendar</button>
-              <button type="button" id="mwReplaceBtn" onclick="importMilkCalendarV84('replace')" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11.5px] font-bold transition">Replace Mine</button>
-            </div>
-          </div>
-        </div>
+        
 
         
         
@@ -2399,21 +2387,58 @@
         <div id="deviceBackupCardV128" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <h2 id="sbTitleV190" class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                 <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600 shrink-0"></i>
-                <span>Device Backup (Offline)</span>
+                <span>Device Backup & Share (.json)</span>
               </h2>
-              <p class="text-[11px] text-slate-500">Download a .json file — safe even after uninstall or phone change</p>
+              <p id="sbSubV190" class="text-[11px] text-slate-500 mt-0.5">All checked = full backup, pick a few = selective • other data stays untouched.</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="setAllSelCheckV190(true)" id="sbAllBtnV190" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">All</button>
+              <button type="button" onclick="setAllSelCheckV190(false)" id="sbNoneBtnV190" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Clear</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="exportBackupBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm transition">Download File (.json)</button>
-            <label class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold py-2.5 px-3 rounded-xl text-center cursor-pointer transition flex items-center justify-center">
-              Restore File (.json)
-              <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden">
+          <div id="sbChecksWrapV190" class="grid grid-cols-1 gap-1.5 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="dairy" checked />
+              <span id="sbLblDairyV190" class="font-bold text-slate-800">🥛 Dairy / Milk Calendar</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="gas" checked />
+              <span id="sbLblGasV190" class="font-bold text-slate-800">🔥 Gas Cylinder Tracker</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="familyHub" checked />
+              <span id="sbLblFamV190" class="font-bold text-slate-800">🏠 Family Hub (Budget, Bills, Parents, Kids, Home)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="members" checked />
+              <span id="sbLblMemV190" class="font-bold text-slate-800">👨‍👩‍👧 Family Members, Ages & Special Dates</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="services" checked />
+              <span id="sbLblSvcV190" class="font-bold text-slate-800">🛠️ Services & On-Call Contacts</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="notes" checked />
+              <span id="sbLblNotesV190" class="font-bold text-slate-800">📝 Notes & Lists</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="sb-sec-chk-v190 accent-teal-600" value="contacts" checked />
+              <span id="sbLblContV190" class="font-bold text-slate-800">👥 Dynamic Contacts & Settings</span>
             </label>
           </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shareSelectedFromCardV190()" id="sbShareBtnV190" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">📤 Share File (WA)</button>
+            <button type="button" onclick="downloadSelectedFromCardV190()" id="sbDlBtnV190" class="py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">⬇️ Download (.json)</button>
+          </div>
+
+          <label id="sbRestoreLblV190" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center cursor-pointer flex items-center justify-center transition">
+            <span>📥 Restore File (.json)</span>
+            <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+          </label>
 
           <div class="border-t border-slate-200 pt-3">
             <details id="localSnapshotsCardV125" class="group">
@@ -2458,12 +2483,12 @@
           </div>
         </div>
 
-        <div id="famSubTabs" class="bg-slate-100 p-1 rounded-xl grid grid-cols-5 gap-1">
-          <button type="button" data-fam-tab="budget" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-bold bg-teal-600 text-white transition truncate">💰 Budget</button>
-          <button type="button" data-fam-tab="parents" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">❤️ Parents</button>
-          <button type="button" data-fam-tab="kids" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">🎒 Kids</button>
-          <button type="button" data-fam-tab="home" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">🛒 Home</button>
-          <button type="button" data-fam-tab="members" id="famTabMembersBtnV180" class="fam-tab-btn py-1.5 rounded-lg text-[10px] font-semibold text-slate-600 transition truncate">👨‍👩‍👧 Members</button>
+        <div id="famSubTabs" class="bg-slate-100 p-1 rounded-xl flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button type="button" data-fam-tab="budget" class="fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition">💰 Budget</button>
+          <button type="button" data-fam-tab="parents" class="fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">❤️ Parents</button>
+          <button type="button" data-fam-tab="kids" class="fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">🎒 Kids</button>
+          <button type="button" data-fam-tab="home" class="fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">🛒 Home</button>
+          <button type="button" data-fam-tab="members" id="famTabMembersBtnV180" class="fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">👨‍👩‍👧 Members</button>
         </div>
 
         <!-- SUB-TAB 1: PERSONAL MONTHLY BUDGET & RECURRING BILLS -->
@@ -2629,16 +2654,15 @@
               </summary>
               <div class="mt-2.5 space-y-2">
                 <p id="gasSyncSubV155" class="text-[10.5px] text-slate-500">Send your gas status & history to family members on WhatsApp so they can import it in 1 tap.</p>
+                <!-- v1.9.0: File-based Share / Import (.json) -->
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="gasSyncWaBtnV155" onclick="shareGasSyncWaV155()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">Send on WA</button>
-                  <button type="button" id="gasSyncCopyBtnV155" onclick="copyGasSyncCodeV155()" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold transition">Copy Code</button>
+                  <button type="button" id="gasFileShareBtnV190" onclick="shareSelectiveFileV190(['gas'], 'dincharya-gas')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File (.json)</button>
+                  <label id="gasFileImportLblV190" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
+                    <span>📥 Import File (.json)</span>
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+                  </label>
                 </div>
-                <textarea id="gasSyncInpV155" rows="2" placeholder="Paste DINCHARYA_GAS_SYNC_V1:... code here" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-[10.5px] font-mono text-slate-800"></textarea>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="gasSyncMergeBtnV155" onclick="importGasSyncV155('merge')" class="py-2 px-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] font-bold transition">Merge</button>
-                  <button type="button" id="gasSyncRepBtnV155" onclick="importGasSyncV155('replace')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold transition">Replace Mine</button>
-                </div>
-              </div>
+                              </div>
             </details>
           </div>
 
@@ -2660,7 +2684,7 @@
               <div id="fBillCyclePreviewV151" class="hidden text-[10.5px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5"></div>
             </div>
             <button type="button" id="fBillAddBtn" class="w-full h-9 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Bill</button>
-            <div id="fBillList" class="space-y-1.5"></div>
+            <div id="fBillList" class="space-y-1.5 max-h-[268px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
         </div>
 
@@ -2682,7 +2706,7 @@
               <input type="number" id="fpMedDays" min="1" placeholder="Days left (e.g. 30)" class="h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-bold" />
               <button type="button" id="fpMedAddBtn" class="h-9 rounded-xl bg-teal-600 text-white text-xs font-bold">+ Add Medicine</button>
             </div>
-            <div id="fpMedList" class="space-y-1.5"></div>
+            <div id="fpMedList" class="space-y-1.5 max-h-[240px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
@@ -2694,7 +2718,7 @@
                 <button type="button" id="fpDocAddBtn" class="h-10 px-4 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
               </div>
             </div>
-            <div id="fpDocList" class="space-y-1.5"></div>
+            <div id="fpDocList" class="space-y-1.5 max-h-[220px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
         </div>
 
@@ -2713,7 +2737,7 @@
               </div>
             </div>
             <button type="button" id="fkFeeAddBtn" class="w-full h-9 rounded-xl bg-teal-600 text-white text-xs font-bold">+ Add Fee Reminder</button>
-            <div id="fkFeeList" class="space-y-1.5"></div>
+            <div id="fkFeeList" class="space-y-1.5 max-h-[240px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
@@ -2771,7 +2795,7 @@
                 <button type="button" id="fhMaintAddBtn" class="h-10 px-4 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
               </div>
             </div>
-            <div id="fhMaintList" class="space-y-1.5"></div>
+            <div id="fhMaintList" class="space-y-1.5 max-h-[240px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
         </div>
 
@@ -2867,7 +2891,7 @@
                 <button type="button" onclick="addFamSpecialDateV180()" id="fmSpecAddBtnV180" class="h-9 px-3.5 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">+ Add</button>
               </div>
             </div>
-            <div id="fmSpecListV180" class="space-y-1.5"></div>
+            <div id="fmSpecListV180" class="space-y-1.5 max-h-[220px] overflow-y-auto pr-1 overscroll-contain"></div>
           </div>
         </div>
       </section>
@@ -13478,8 +13502,8 @@
         const k = btn.dataset.famTab;
         const on = Boolean(mods[k]);
         btn.className = (k === sub
-          ? 'fam-tab-btn py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition truncate'
-          : 'fam-tab-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition truncate') + (!on ? ' opacity-40' : '');
+          ? 'fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition'
+          : 'fam-tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition') + (!on ? ' opacity-40' : '');
       });
     }
 
@@ -13794,7 +13818,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.8.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.9.5</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13841,7 +13865,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.8.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.9.5',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -13948,7 +13972,8 @@
               'डिलीवरी बॉय मल्टी-डिवाइस लॉगिन और लाइव GPS रूट मैप',
               'फ़ोन/OTP लॉगिन, ऑटो क्लाउड बैकअप और AI/OCR बिल स्कैनिंग',
               'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।',
-              'v1.8.0: Family Hub → Members में परिवार के सदस्य (नाम, रिश्ता, जन्मतिथि व समय, ब्लड ग्रुप, नोट), लाइव सटीक उम्र (साल•महीने•दिन•घंटे + कुल दिन), अगला जन्मदिन काउंटडाउन, 1-टैप WhatsApp विश, सालाना .ics रिमाइंडर, और शादी की सालगिरह / खास तारीखें जोड़ें।'
+              'v1.8.0: Family Hub → Members में परिवार के सदस्य (नाम, रिश्ता, जन्मतिथि व समय, ब्लड ग्रुप, नोट), लाइव सटीक उम्र (साल•महीने•दिन•घंटे + कुल दिन), अगला जन्मदिन काउंटडाउन, 1-टैप WhatsApp विश, सालाना .ics रिमाइंडर, और शादी की सालगिरह / खास तारीखें जोड़ें।',
+              'v1.9.0: Selective Backup & Restore (.json) — Backup टैब में चेकबॉक्स से चुनें (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings) और WhatsApp पर सीधे .json फ़ाइल शेयर या डाउनलोड करें। रिस्टोर करते समय सिर्फ़ चुने हुए सेक्शन ही अपडेट होंगे (Replace या Merge), बाकी डेटा सुरक्षित रहेगा।'
             ]
           }
         ]
@@ -13960,7 +13985,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.8.0',
+        modalSub: 'Step-by-step guide for every feature · v1.9.5',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14054,7 +14079,8 @@
               'Utility & Monthly Bills (Multi-Month Cycle): Choose 1, 2 (bi-monthly electricity), 3 (quarterly Wi-Fi), 6, or 12 months while adding a bill. The app shows live monthly equivalent cost (e.g., ₹3,600 / 3m ≈ ₹1,200/mo) and Next Due date.',
               '6 Languages & Single Guide Hub: Switch between Hindi, English, Hinglish, Telugu, Gujarati & Punjabi via the 2×3 grid in Settings → Basic. Onboarding steps and the offline manual live together in one "User Guide & Manual" hub. | Save Plumber, Electrician, Carpenter, Wi-Fi & Landlord numbers under Services & Contacts → On-Call Contacts for 1-tap Call, WhatsApp & Share.',
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.',
-              'v1.8.0: Family Hub → Members — track family members (Name, Relation, DOB + optional Birth Time, Blood Group, Phone, Notes) with live exact age (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac & Birth Weekday, 1-tap WhatsApp Birthday Wish, Yearly .ics Calendar Reminders, Family Ages WA share, and Anniversaries / Special Dates.'
+              'v1.8.0: Family Hub → Members — track family members (Name, Relation, DOB + optional Birth Time, Blood Group, Phone, Notes) with live exact age (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac & Birth Weekday, 1-tap WhatsApp Birthday Wish, Yearly .ics Calendar Reminders, Family Ages WA share, and Anniversaries / Special Dates.',
+              'v1.9.0: Selective Backup & Restore (.json) — pick exact features with checkboxes (Dairy Calendar, Gas, Family Hub, Family Members, Services & Contacts, Notes, Contacts) to share as a .json file on WhatsApp or download. On restore, only checked sections update (Replace or Merge) while all other data stays untouched.'
             ]
           },
 
@@ -14079,7 +14105,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.8.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.9.5',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14173,7 +14199,8 @@
               'Utility & Monthly Bills (Multi-Month Cycle): Bill add karte waqt 1, 2 (Electricity), 3 (Wi-Fi), 6 ya 12 months chunein. App turant monthly equivalent (₹/mo) aur Next Due date dikhayega.',
               '6 Languages & Single Guide Hub: EN, HI, Hinglish, TE, GU aur PA — 2×3 grid in Settings → Basic. Onboarding aur manual ek hi "User Guide & Manual" hub me. | Services & Contacts → On-Call Contacts me Plumber, Electrician, Carpenter, Wi-Fi aur Landlord save karein.',
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.',
-              'v1.8.0: Family Hub → Members mein family members (Naam, Rishta, DOB + optional Birth Time, Blood Group, Note), live exact age (Saal•Mahine•Din•Ghante + Total Days), Next Birthday countdown, 1-tap WhatsApp Wish, Yearly .ics reminders, aur Anniversaries / Special Dates add karein.'
+              'v1.8.0: Family Hub → Members mein family members (Naam, Rishta, DOB + optional Birth Time, Blood Group, Note), live exact age (Saal•Mahine•Din•Ghante + Total Days), Next Birthday countdown, 1-tap WhatsApp Wish, Yearly .ics reminders, aur Anniversaries / Special Dates add karein.',
+              'v1.9.0: Selective Backup & Restore (.json) — checkboxes se sirf chune hue features (Dairy Calendar, Gas, Family Hub, Members, Services & Contacts, Notes, Contacts) .json file ke roop mein WhatsApp pe share ya download karein. Restore mein sirf checked sections hi update honge (Replace ya Merge), baaki data untouched rahega.'
             ]
           },
 
@@ -14198,7 +14225,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.8.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.9.5',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14303,7 +14330,8 @@
               'Multi-Month బిల్ స్ప్రెడ్ (2/3/6/12 నెలలు) & హోమ్ Monthly Total Expenses లో Paid vs Upcoming స్ప్లిట్.',
               'Vehicle / Warranty / AMC: ఐచ్ఛిక Type (Service/Insurance/Warranty/AMC/PUC/Repair) & ₹ మొత్తం.',
               'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).',
-              'v1.8.0: Family Hub → Members — కుటుంబ సభ్యుల పేర్లు, బంధుత్వం, పుట్టిన తేదీ & సమయం, బ్లడ్ గ్రూప్, లైవ్ వయస్సు (సం.•నెలలు•రోజులు•గంటలు + మొత్తం రోజులు), పుట్టినరోజు కౌంట్‌డౌన్, WA విష్, వార్షిక .ics రిమైండర్లు మరియు వార్షికోత్సవాలు.'
+              'v1.8.0: Family Hub → Members — కుటుంబ సభ్యుల పేర్లు, బంధుత్వం, పుట్టిన తేదీ & సమయం, బ్లడ్ గ్రూప్, లైవ్ వయస్సు (సం.•నెలలు•రోజులు•గంటలు + మొత్తం రోజులు), పుట్టినరోజు కౌంట్‌డౌన్, WA విష్, వార్షిక .ics రిమైండర్లు మరియు వార్షికోత్సవాలు.',
+              'v1.9.0: Selective Backup & Restore (.json) — చెక్‌బాక్స్‌లతో కావలసిన ఫీచర్లను మాత్రమే (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp‌లో .json ఫైల్‌గా షేర్ చేయండి లేదా రీస్టోర్ చేయండి (Replace/Merge). మిగిలిన డేటా మారదు.'
             ]
           },
 
@@ -14322,7 +14350,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.8.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.9.5',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14376,14 +14404,15 @@
               'City / Location કેવી રીતે વાપરવું: Today પર "📍 Add City" દબાવીને શહેર/રાજ્ય ઉમેરો (અથવા GPS). ફાયદા: (1) 1-ટેપ પ્રાદેશિક ભાષા સૂચન, (2) Google Maps પર નજીકના 🔥 Gas, 🥛 Dairy અને 💊 Medical લિંક્સ, (3) Reliance Gas નો સાચો પ્રાદેશિક નંબર, અને (4) WhatsApp ગેસ બુકિંગમાં તમારો Area ઓટો ઉમેરાય છે (ફક્ત ફોનમાં સેવ — કોઈ ટ્રેકિંગ નથી).',
               'Multi-Month Utility Bills: બિલ ઉમેરતી વખતે 1, 2 (વીજળી), 3 (Wi-Fi), 6 કે 12 મહિના પસંદ કરો — તરત માસિક ખર્ચ (₹/mo) અને Next Due તારીખ બતાવશે. | Services & Contacts → On-Call Contacts માં પ્લમ્બર, ઇલેક્ટ્રિશિયન, Wi-Fi અને મકાનમાલિકના નંબર સેવ કરો.',
               'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.',
-              'v1.8.0: Family Hub → Members — પરિવારના સભ્યો, લાઇવ ઉંમર (વર્ષ•મહિના•દિવસ•કલાક + કુલ દિવસ), આગામી જન્મદિવસ કાઉન્ટડાઉન, બ્લડ ગ્રુપ, WA વિશ, વાર્ષિક .ics રિમાઇન્ડર અને એનિવર્સરી / ખાસ તારીખો.'
+              'v1.8.0: Family Hub → Members — પરિવારના સભ્યો, લાઇવ ઉંમર (વર્ષ•મહિના•દિવસ•કલાક + કુલ દિવસ), આગામી જન્મદિવસ કાઉન્ટડાઉન, બ્લડ ગ્રુપ, WA વિશ, વાર્ષિક .ics રિમાઇન્ડર અને એનિવર્સરી / ખાસ તારીખો.',
+              'v1.9.0: Selective Backup & Restore (.json) — ચેકબોક્સથી ફક્ત પસંદ કરેલ ફીચર્સ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp પર .json ફાઇલ તરીકે શેર કે રિસ્ટોર કરો (Replace/Merge). બાકીનો ડેટા સુરક્ષિત રહેશે.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.8.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.9.5',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14437,7 +14466,8 @@
               'City / Location ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ: Today ਤੇ "📍 Add City" ਦਬਾ ਕੇ ਸ਼ਹਿਰ/ਰਾਜ ਜੋੜੋ (ਜਾਂ GPS)। ਫਾਇਦੇ: (1) 1-ਟੈਪ ਖੇਤਰੀ ਭਾਸ਼ਾ ਸੁਝਾਅ, (2) Google Maps ਤੇ ਨੇੜੇ ਦੇ 🔥 Gas, 🥛 Dairy ਅਤੇ 💊 Medical ਲਿੰਕ, (3) Reliance Gas ਦਾ ਸਹੀ ਖੇਤਰੀ ਨੰਬਰ, ਅਤੇ (4) WhatsApp ਗੈਸ ਬੁਕਿੰਗ ਵਿੱਚ Area ਆਪਣੇ ਆਪ ਜੁੜਦਾ ਹੈ (ਸਿਰਫ਼ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ — ਕੋਈ ਟਰੈਕਿੰਗ ਨਹੀਂ)।',
               'Multi-Month Utility Bills: ਬਿੱਲ ਜੋੜਦੇ ਸਮੇਂ 1, 2 (ਬਿਜਲੀ), 3 (Wi-Fi), 6 ਜਾਂ 12 ਮਹੀਨੇ ਚੁਣੋ — ਤੁਰੰਤ ਮਹੀਨਾਵਾਰ ਖਰਚ (₹/mo) ਅਤੇ Next Due ਤਰੀਕ ਦਿਖੇਗੀ। | Services & Contacts → On-Call Contacts ਵਿੱਚ ਪਲੰਬਰ, ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ, Wi-Fi ਅਤੇ ਮਕਾਨ ਮਾਲਕ ਦੇ ਨੰਬਰ ਸੇਵ ਕਰੋ।',
               'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.',
-              'v1.8.0: Family Hub → Members — ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ, ਲਾਈਵ ਉਮਰ (ਸਾਲ•ਮਹੀਨੇ•ਦਿਨ•ਘੰਟੇ + ਕੁੱਲ ਦਿਨ), ਅਗਲਾ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ, ਬਲੱਡ ਗਰੁੱਪ, WA ਵਿਸ਼, ਸਾਲਾਨਾ .ics ਰੀਮਾਈਂਡਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ / ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ।'
+              'v1.8.0: Family Hub → Members — ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ, ਲਾਈਵ ਉਮਰ (ਸਾਲ•ਮਹੀਨੇ•ਦਿਨ•ਘੰਟੇ + ਕੁੱਲ ਦਿਨ), ਅਗਲਾ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ, ਬਲੱਡ ਗਰੁੱਪ, WA ਵਿਸ਼, ਸਾਲਾਨਾ .ics ਰੀਮਾਈਂਡਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ / ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ।',
+              'v1.9.0: Selective Backup & Restore (.json) — ਚੈਕਬਾਕਸ ਨਾਲ ਸਿਰਫ਼ ਚੁਣੇ ਫੀਚਰ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp ਤੇ .json ਫ਼ਾਈਲ ਵਜੋਂ ਸ਼ੇਅਰ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ (Replace/Merge)। ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।'
             ]
           }
         ]
@@ -16395,7 +16425,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.8.0';
+    var APP_VERSION = '1.9.5';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16625,6 +16655,12 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.5 — Unified Device & Selective Backup Card', p: 'Merged Device Backup (Offline) and Selective Backup into one clean card (all checked = full backup) and removed the duplicate Share Dairy File shortcut button.' },
+            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File (.json) & Import File (.json) card right below the Milk Calendar in Ledger (all 6 languages).' },
+            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File (.json) & Import File (.json) buttons.' },
+            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import (.json) and Send on WA stay clean and uncluttered.' },
+            { h: 'v1.9.1 — Full Readable Family Tabs & Scrollable Lists', p: 'Fixed truncated Members tab label in Family Daily-Life Hub by switching sub-tabs to a smooth horizontal scroll bar (zero text cutoff in all 6 languages), and added compact ~3–4 item vertical scrolling to Utility Bills, Expenses, Vehicle/AMC, Medicines, Doctor Visits, Fees & Family Members lists.' },
+            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing (.json)', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap .json file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
             { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
@@ -16708,6 +16744,12 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.5 — Unified Device & Selective Backup Card', p: 'Merged Device Backup (Offline) and Selective Backup into one clean card (all checked = full backup) and removed the duplicate Share Dairy File shortcut button.' },
+            { h: 'v1.9.4 — Pure File-Based Dairy Sync Below Milk Calendar', p: 'Removed the legacy Copy Code / text-box Milk Calendar sync card from Settings and added a clean Share File (.json) & Import File (.json) card right below the Milk Calendar in Ledger (all 6 languages).' },
+            { h: 'v1.9.3 — Pure File-Based Gas Sync (.json Only)', p: 'Removed the redundant text paste box, text-code Send on WA, and legacy Merge/Replace buttons inside Gas Cylinder Family Sync — leaving just clean Share File (.json) & Import File (.json) buttons.' },
+            { h: 'v1.9.2 — Cleaner Gas Sync (Removed Copy Code Button)', p: 'Removed the Copy Code button inside Gas Cylinder Family Sync so file-based Share/Import (.json) and Send on WA stay clean and uncluttered.' },
+            { h: 'v1.9.1 — Full Readable Family Tabs & Scrollable Lists', p: 'Fixed truncated Members tab label in Family Daily-Life Hub by switching sub-tabs to a smooth horizontal scroll bar (zero text cutoff in all 6 languages), and added compact ~3–4 item vertical scrolling to Utility Bills, Expenses, Vehicle/AMC, Medicines, Doctor Visits, Fees & Family Members lists.' },
+            { h: 'v1.9.0 — Selective Backup/Restore & File Sharing (.json)', p: 'Added checkbox-based Selective Backup & Restore (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings/Contacts) — export or restore only chosen sections while keeping all other data untouched. Added 1-tap .json file sharing via WhatsApp (with download fallback) and file import for Gas Cylinder & Dairy Calendar in all 6 languages.' },
             { h: 'v1.8.0 — Family Members, Live Exact Age & Special Dates', p: 'Added a full Family Members & Dates tab inside Family Daily-Life Hub with live exact age breakdown (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac sign & birth weekday, optional Birth Time, Blood Group & Notes, 1-tap WhatsApp Birthday Wish, Yearly Birthday & Anniversary .ics Calendar Reminders, Family Ages WhatsApp summary share, Edit/Delete with confirmation, and full 6-language + backup sync.' },
             { h: 'v1.7.0 — Gas Prepaid/COD, Bill Spread, Vehicle Costs & Daily Prompt', p: 'Added Prepaid Online vs Pay on Delivery Gas Booking with Cash/Online delivery mode (zero double-counting in Bills), multi-month bill spread & Paid vs Upcoming split on Home Monthly Total Expenses, optional Type & ₹ Amount on Vehicle/Warranty/AMC, and a smart Log Today\'s Expenses prompt with 1-tap Daily 9 PM Calendar Reminder (.ics) across all 6 languages.' },
             { h: 'v1.6.0 — On-Call Home Contacts Directory', p: 'Added an On-Call Contacts tab inside Services & Contacts for Plumber, Electrician, Carpenter, AC/RO, Wi-Fi, Landlord/Rent, Mechanic & Medical contacts—with category filters, 1-tap Call, WhatsApp, Share to Family, and delete confirmation (all 6 languages, backup-synced).' },
@@ -19850,6 +19892,550 @@
         var pane = document.getElementById('famView-members');
         if (pane && !pane.classList.contains('hidden')) renderFamMembersV180();
       }, 60000);
+    });
+  })();
+</script>
+
+
+  <!-- v1.9.0: Selective Restore Modal -->
+  <div id="selRestoreModalV190" class="hidden fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="srTitleV190" class="text-sm font-extrabold text-slate-900">Selective Restore (.json)</h3>
+          <p id="srMetaV190" class="text-[10.5px] text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeSelRestoreModalV190()" class="text-slate-400 hover:text-slate-700 font-black text-base px-1">×</button>
+      </div>
+      <p id="srHintV190" class="text-[10.5px] text-teal-800 bg-teal-50 border border-teal-200 rounded-xl px-2.5 py-1.5 font-semibold">Only checked sections will be restored. Other data on your phone stays untouched.</p>
+      <div id="srChecksV190" class="space-y-1.5 text-xs"></div>
+      <div class="space-y-1 pt-1 border-t border-slate-100">
+        <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer">
+          <input type="radio" name="srModeV190" value="replace" checked class="accent-teal-600" />
+          <span id="srModeRepV190">Replace checked sections</span>
+        </label>
+        <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer">
+          <input type="radio" name="srModeV190" value="merge" class="accent-teal-600" />
+          <span id="srModeMrgV190">Merge into checked sections (keeps existing)</span>
+        </label>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="applySelectiveRestoreV190()" id="srApplyBtnV190" class="flex-1 h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Restore Checked</button>
+        <button type="button" onclick="closeSelRestoreModalV190()" id="srCancelBtnV190" class="h-9 px-4 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function() {
+    var V190_I18N = {
+      en: {
+        title: '🎯 Selective Backup & Share (.json)',
+        sub: 'Choose exact features to share/download or restore — other data stays untouched.',
+        all: 'All', none: 'Clear',
+        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download (.json)',
+        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective (.json)',
+        mfTitle: 'Share / Import Milk Calendar (.json)', mfSub: 'Share file with family on WhatsApp or import from phone', gasShare: '📤 Share File (.json)', gasImport: '📥 Import File (.json)',
+        srTitle: 'Selective Restore (.json)',
+        srHint: 'Only checked sections will be restored. Other data on your phone stays untouched.',
+        modeRep: 'Replace checked sections', modeMrg: 'Merge into checked sections (keeps existing)',
+        srApply: 'Restore Checked', srCancel: 'Cancel',
+        pickOne: 'Select at least one section first.',
+        sharedOk: 'File ready to share!',
+        dlFallback: 'Downloaded .json file! Share it directly on WhatsApp.',
+        badFile: 'Could not read this .json backup file.',
+        restoredOk: 'Restored selected sections successfully!',
+        notInFile: 'Not in file',
+        secs: {
+          dairy: '🥛 Dairy / Milk Calendar',
+          gas: '🔥 Gas Cylinder Tracker',
+          familyHub: '🏠 Family Hub (Budget, Bills, Parents, Kids, Home)',
+          members: '👨‍👩‍👧 Family Members, Ages & Special Dates',
+          services: '🛠️ Services & On-Call Contacts',
+          notes: '📝 Notes & Lists',
+          contacts: '👥 Dynamic Contacts & Settings'
+        }
+      },
+      hi: {
+        title: '🎯 चुनिंदा बैकअप व शेयर (.json)',
+        sub: 'सिर्फ़ चुने हुए फीचर्स शेयर/डाउनलोड या रिस्टोर करें — बाकी डेटा बिल्कुल सुरक्षित रहेगा।',
+        all: 'सभी', none: 'हटाएँ',
+        shareBtn: '📤 फ़ाइल शेयर (WA)', dlBtn: '⬇️ डाउनलोड (.json)',
+        quickDairy: '🥛 डायरी फ़ाइल शेयर', restoreBtn: '📥 चुनिंदा रिस्टोर (.json)',
+        mfTitle: 'दूध कैलेंडर शेयर / इम्पोर्ट (.json)', mfSub: 'फ़ैमिली को WhatsApp पर फ़ाइल भेजें या फ़ोन से इम्पोर्ट करें', gasShare: '📤 फ़ाइल शेयर (.json)', gasImport: '📥 फ़ाइल इम्पोर्ट (.json)',
+        srTitle: 'चुनिंदा रिस्टोर (.json)',
+        srHint: 'सिर्फ़ टिक किए गए सेक्शन ही अपडेट होंगे। फ़ोन का बाकी डेटा वैसा ही रहेगा।',
+        modeRep: 'चुने हुए सेक्शन बदलें (Replace)', modeMrg: 'मौजूदा डेटा में जोड़ें (Merge)',
+        srApply: 'चुनिंदा रिस्टोर करें', srCancel: 'रद्द करें',
+        pickOne: 'कम से कम एक सेक्शन चुनें।',
+        sharedOk: 'फ़ाइल शेयर के लिए तैयार है!',
+        dlFallback: '.json फ़ाइल डाउनलोड हो गई! इसे WhatsApp पर डॉक्यूमेंट के रूप में भेज दें।',
+        badFile: 'यह .json बैकअप फ़ाइल पढ़ी नहीं जा सकी।',
+        restoredOk: 'चुने हुए सेक्शन सफलतापूर्वक रिस्टोर हो गए!',
+        notInFile: 'फ़ाइल में नहीं',
+        secs: {
+          dairy: '🥛 डायरी / दूध कैलेंडर',
+          gas: '🔥 गैस सिलेंडर ट्रैकर',
+          familyHub: '🏠 फ़ैमिली हब (बजट, बिल, पेरेंट्स, बच्चे, घर)',
+          members: '👨‍👩‍👧 फ़ैमिली मेंबर्स, उम्र व खास तारीखें',
+          services: '🛠️ सर्विसेज़ व ऑन-कॉल कॉन्टैक्ट्स',
+          notes: '📝 नोट्स व लिस्ट',
+          contacts: '👥 डायनेमिक कॉन्टैक्ट्स व सेटिंग्स'
+        }
+      },
+      hinglish: {
+        title: '🎯 Selective Backup & Share (.json)',
+        sub: 'Sirf choose kiye features share/download ya restore karein — baaki data untouched rahega.',
+        all: 'All', none: 'Clear',
+        shareBtn: '📤 Share File (WA)', dlBtn: '⬇️ Download (.json)',
+        quickDairy: '🥛 Share Dairy File', restoreBtn: '📥 Restore Selective (.json)',
+        mfTitle: 'Milk Calendar Share / Import (.json)', mfSub: 'Family ko WhatsApp pe file bhejein ya phone se import karein', gasShare: '📤 Share File (.json)', gasImport: '📥 Import File (.json)',
+        srTitle: 'Selective Restore (.json)',
+        srHint: 'Sirf checked sections hi update honge. Baaki data safe & untouched rahega.',
+        modeRep: 'Checked sections replace karein', modeMrg: 'Existing data mein merge karein',
+        srApply: 'Restore Checked', srCancel: 'Cancel',
+        pickOne: 'Kam se kam ek section select karein.',
+        sharedOk: 'File share ke liye ready hai!',
+        dlFallback: '.json file download ho gayi! Isse seedha WhatsApp pe document bhej dein.',
+        badFile: 'Yeh .json backup file read nahi ho saki.',
+        restoredOk: 'Selected sections restore ho gaye!',
+        notInFile: 'File mein nahi',
+        secs: {
+          dairy: '🥛 Dairy / Milk Calendar',
+          gas: '🔥 Gas Cylinder Tracker',
+          familyHub: '🏠 Family Hub (Budget, Bills, Parents, Kids, Home)',
+          members: '👨‍👩‍👧 Family Members, Ages & Special Dates',
+          services: '🛠️ Services & On-Call Contacts',
+          notes: '📝 Notes & Lists',
+          contacts: '👥 Dynamic Contacts & Settings'
+        }
+      },
+      te: {
+        title: '🎯 ఎంపిక చేసిన బ్యాకప్ & షేర్ (.json)',
+        sub: 'కావలసిన ఫీచర్లను మాత్రమే షేర్ లేదా రీస్టోర్ చేయండి — మిగిలిన డేటా సురక్షితంగా ఉంటుంది.',
+        all: 'అన్నీ', none: 'క్లియర్',
+        shareBtn: '📤 ఫైల్ షేర్ (WA)', dlBtn: '⬇️ డౌన్‌లోడ్ (.json)',
+        quickDairy: '🥛 డెయిరీ ఫైల్ షేర్', restoreBtn: '📥 ఎంపిక రీస్టోర్ (.json)',
+        mfTitle: 'పాల క్యాలెండర్ షేర్ / ఇంపోర్ట్ (.json)', mfSub: 'కుటుంబానికి WhatsApp‌లో ఫైల్ పంపండి లేదా ఫోన్ నుండి ఇంపోర్ట్ చేయండి', gasShare: '📤 ఫైల్ షేర్ (.json)', gasImport: '📥 ఫైల్ ఇంపోర్ట్ (.json)',
+        srTitle: 'ఎంపిక చేసిన రీస్టోర్ (.json)',
+        srHint: 'టిక్ చేసిన విభాగాలు మాత్రమే అప్‌డేట్ అవుతాయి. మిగిలిన డేటా మారదు.',
+        modeRep: 'టిక్ చేసినవి భర్తీ చేయి (Replace)', modeMrg: 'ఉన్న డేటాలో కలుపు (Merge)',
+        srApply: 'ఎంపిక చేసినవి రీస్టోర్', srCancel: 'రద్దు',
+        pickOne: 'కనీసం ఒక విభాగాన్ని ఎంచుకోండి.',
+        sharedOk: 'ఫైల్ షేర్ సిద్ధంగా ఉంది!',
+        dlFallback: '.json ఫైల్ డౌన్‌లోడ్ అయింది! దీన్ని WhatsApp‌లో పంపండి.',
+        badFile: 'ఈ .json బ్యాకప్ ఫైల్ చదవలేకపోయాము.',
+        restoredOk: 'ఎంపిక చేసిన విభాగాలు రీస్టోర్ అయ్యాయి!',
+        notInFile: 'ఫైల్‌లో లేదు',
+        secs: {
+          dairy: '🥛 డెయిరీ / పాల క్యాలెండర్',
+          gas: '🔥 గ్యాస్ సిలిండర్ ట్రాకర్',
+          familyHub: '🏠 ఫ్యామిలీ హబ్ (బడ్జెట్, బిల్లులు, పేరెంట్స్, పిల్లలు)',
+          members: '👨‍👩‍👧 కుటుంబ సభ్యులు & వయస్సు',
+          services: '🛠️ సేవలు & ఆన్-కాల్ కాంటాక్ట్స్',
+          notes: '📝 నోట్స్ & లిస్ట్స్',
+          contacts: '👥 డైనమిక్ కాంటాక్ట్స్ & సెట్టింగ్స్'
+        }
+      },
+      gu: {
+        title: '🎯 પસંદ કરેલ બેકઅપ અને શેર (.json)',
+        sub: 'ફક્ત પસંદ કરેલ ફીચર્સ શેર/ડાઉનલોડ કે રિસ્ટોર કરો — બાકીનો ડેટા સુરક્ષિત રહેશે.',
+        all: 'બધા', none: 'ક્લિયર',
+        shareBtn: '📤 ફાઇલ શેર (WA)', dlBtn: '⬇️ ડાઉનલોડ (.json)',
+        quickDairy: '🥛 ડેરી ફાઇલ શેર', restoreBtn: '📥 પસંદગી મુજબ રિસ્ટોર (.json)',
+        mfTitle: 'દૂધ કેલેન્ડર શેર / ઇમ્પોર્ટ (.json)', mfSub: 'પરિવારને WhatsApp પર ફાઇલ મોકલો અથવા ફોનમાંથી ઇમ્પોર્ટ કરો', gasShare: '📤 ફાઇલ શેર (.json)', gasImport: '📥 ફાઇલ ઇમ્પોર્ટ (.json)',
+        srTitle: 'પસંદગી મુજબ રિસ્ટોર (.json)',
+        srHint: 'ફક્ત ટિક કરેલ વિભાગો જ અપડેટ થશે. બાકીનો ડેટા એવો જ રહેશે.',
+        modeRep: 'પસંદ કરેલ વિભાગો બદલો (Replace)', modeMrg: 'હાલના ડેટામાં ઉમેરો (Merge)',
+        srApply: 'રિસ્ટોર કરો', srCancel: 'રદ કરો',
+        pickOne: 'ઓછામાં ઓછો એક વિભાગ પસંદ કરો.',
+        sharedOk: 'ફાઇલ શેર માટે તૈયાર!',
+        dlFallback: '.json ફાઇલ ડાઉનલોડ થઈ! તેને WhatsApp પર શેર કરો.',
+        badFile: 'આ .json બેકઅપ ફાઇલ વાંચી શકાઈ નથી.',
+        restoredOk: 'પસંદ કરેલ વિભાગો રિસ્ટોર થઈ ગયા!',
+        notInFile: 'ફાઇલમાં નથી',
+        secs: {
+          dairy: '🥛 ડેરી / દૂધ કેલેન્ડર',
+          gas: '🔥 ગેસ સિલિન્ડર ટ્રેકર',
+          familyHub: '🏠 ફેમિલી હબ (બજેટ, બિલ, પેરેન્ટ્સ, બાળકો)',
+          members: '👨‍👩‍👧 પરિવારના સભ્યો અને ઉંમર',
+          services: '🛠️ સર્વિસિસ અને ઓન-કોલ કોન્ટેક્ટ્સ',
+          notes: '📝 નોટ્સ અને લિસ્ટ',
+          contacts: '👥 ડાયનેમિક કોન્ટેક્ટ્સ અને સેટિંગ્સ'
+        }
+      },
+      pa: {
+        title: '🎯 ਚੋਣਵਾਂ ਬੈਕਅੱਪ ਤੇ ਸ਼ੇਅਰ (.json)',
+        sub: 'ਸਿਰਫ਼ ਚੁਣੇ ਹੋਏ ਫੀਚਰ ਸ਼ੇਅਰ/ਡਾਊਨਲੋਡ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ — ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।',
+        all: 'ਸਾਰੇ', none: 'ਹਟਾਓ',
+        shareBtn: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ (WA)', dlBtn: '⬇️ ਡਾਊਨਲੋਡ (.json)',
+        quickDairy: '🥛 ਡੇਅਰੀ ਫ਼ਾਈਲ ਸ਼ੇਅਰ', restoreBtn: '📥 ਚੋਣਵਾਂ ਰੀਸਟੋਰ (.json)',
+        mfTitle: 'ਦੁੱਧ ਕੈਲੰਡਰ ਸ਼ੇਅਰ / ਇੰਪੋਰਟ (.json)', mfSub: 'ਪਰਿਵਾਰ ਨੂੰ WhatsApp ਤੇ ਫ਼ਾਈਲ ਭੇਜੋ ਜਾਂ ਫ਼ੋਨ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ', gasShare: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ (.json)', gasImport: '📥 ਫ਼ਾਈਲ ਇੰਪੋਰਟ (.json)',
+        srTitle: 'ਚੋਣਵਾਂ ਰੀਸਟੋਰ (.json)',
+        srHint: 'ਸਿਰਫ਼ ਟਿੱਕ ਕੀਤੇ ਸੈਕਸ਼ਨ ਹੀ ਅਪਡੇਟ ਹੋਣਗੇ। ਬਾਕੀ ਡੇਟਾ ਬਿਲਕੁਲ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।',
+        modeRep: 'ਚੁਣੇ ਸੈਕਸ਼ਨ ਬਦਲੋ (Replace)', modeMrg: 'ਮੌਜੂਦਾ ਡੇਟਾ ਵਿੱਚ ਜੋੜੋ (Merge)',
+        srApply: 'ਰੀਸਟੋਰ ਕਰੋ', srCancel: 'ਰੱਦ ਕਰੋ',
+        pickOne: 'ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੈਕਸ਼ਨ ਚੁਣੋ।',
+        sharedOk: 'ਫ਼ਾਈਲ ਸ਼ੇਅਰ ਲਈ ਤਿਆਰ ਹੈ!',
+        dlFallback: '.json ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ! ਇਸਨੂੰ WhatsApp ਤੇ ਭੇਜ ਦਿਓ।',
+        badFile: 'ਇਹ .json ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।',
+        restoredOk: 'ਚੁਣੇ ਹੋਏ ਸੈਕਸ਼ਨ ਰੀਸਟੋਰ ਹੋ ਗਏ!',
+        notInFile: 'ਫ਼ਾਈਲ ਵਿੱਚ ਨਹੀਂ',
+        secs: {
+          dairy: '🥛 ਡੇਅਰੀ / ਦੁੱਧ ਕੈਲੰਡਰ',
+          gas: '🔥 ਗੈਸ ਸਿਲੰਡਰ ਟਰੈਕਰ',
+          familyHub: '🏠 ਫੈਮਿਲੀ ਹੱਬ (ਬਜਟ, ਬਿੱਲ, ਮਾਪੇ, ਬੱਚੇ)',
+          members: '👨‍👩‍👧 ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ ਤੇ ਉਮਰ',
+          services: '🛠️ ਸਰਵਿਸਿਜ਼ ਤੇ ਆਨ-ਕਾਲ ਕਾਂਟੈਕਟ',
+          notes: '📝 ਨੋਟਸ ਤੇ ਲਿਸਟਾਂ',
+          contacts: '👥 ਡਾਇਨਾਮਿਕ ਕਾਂਟੈਕਟ ਤੇ ਸੈਟਿੰਗਾਂ'
+        }
+      }
+    };
+
+    var _pendingRestoreSectionsV190 = null;
+    var FAM_HUB_KEYS = ['modules', 'budgetLimit', 'fixedDaily', 'carryForward', 'expenses', 'bills', 'medicines', 'doctors', 'fees', 'shopping', 'sizes', 'maint'];
+
+    window._v190T = function() {
+      var l = (typeof getCustomerLang === 'function') ? getCustomerLang() : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      return V190_I18N[l] || V190_I18N.en;
+    };
+
+    window.applyV190Lang = function() {
+      var t = window._v190T();
+      var set = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      set('sbTitleV190', t.title);
+      set('sbSubV190', t.sub);
+      set('sbAllBtnV190', t.all);
+      set('sbNoneBtnV190', t.none);
+      set('sbLblDairyV190', t.secs.dairy);
+      set('sbLblGasV190', t.secs.gas);
+      set('sbLblFamV190', t.secs.familyHub);
+      set('sbLblMemV190', t.secs.members);
+      set('sbLblSvcV190', t.secs.services);
+      set('sbLblNotesV190', t.secs.notes);
+      set('sbLblContV190', t.secs.contacts);
+      set('sbShareBtnV190', t.shareBtn);
+      set('sbDlBtnV190', t.dlBtn);
+      set('sbQuickDairyBtnV190', t.quickDairy);
+      var rLbl = document.querySelector('#sbRestoreLblV190 span'); if (rLbl) rLbl.textContent = t.restoreBtn;
+      set('gasFileShareBtnV190', t.gasShare);
+      if (t.mfTitle) set('mfSyncTitleV194', t.mfTitle);
+      if (t.mfSub) set('mfSyncSubV194', t.mfSub);
+      set('mfShareBtnV194', t.gasShare);
+      var mfImpLbl = document.querySelector('#mfImportLblV194 span'); if (mfImpLbl) mfImpLbl.textContent = t.gasImport;
+      var gLbl = document.querySelector('#gasFileImportLblV190 span'); if (gLbl) gLbl.textContent = t.gasImport;
+      set('srTitleV190', t.srTitle);
+      set('srHintV190', t.srHint);
+      set('srModeRepV190', t.modeRep);
+      set('srModeMrgV190', t.modeMrg);
+      set('srApplyBtnV190', t.srApply);
+      set('srCancelBtnV190', t.srCancel);
+    };
+
+    window.setAllSelCheckV190 = function(checked) {
+      document.querySelectorAll('.sb-sec-chk-v190').forEach(function(cb) { cb.checked = !!checked; });
+    };
+
+    function _getCheckedCardSecsV190() {
+      var out = [];
+      document.querySelectorAll('.sb-sec-chk-v190:checked').forEach(function(cb) { out.push(cb.value); });
+      return out;
+    }
+
+    function _cloneObj(o) { return JSON.parse(JSON.stringify(o === undefined ? null : o)); }
+
+    window.buildSelectivePayloadV190 = function(sectionsList) {
+      if (typeof state === 'undefined' || !state) return null;
+      var sections = {};
+      var fam = state.family || {};
+      (sectionsList || []).forEach(function(sec) {
+        if (sec === 'dairy') {
+          sections.dairy = {
+            entries: _cloneObj(state.entries || {}),
+            payments: _cloneObj(state.payments || []),
+            milkStock: _cloneObj(state.milkStock || null),
+            dairyStock: _cloneObj(state.dairyStock || null),
+            rate: (state.settings && state.settings.rate) || undefined,
+            defaultQty: (state.settings && state.settings.defaultQty) || undefined
+          };
+        } else if (sec === 'gas') {
+          sections.gas = _cloneObj(fam.gas || {});
+        } else if (sec === 'familyHub') {
+          var fh = {};
+          FAM_HUB_KEYS.forEach(function(k) { if (fam[k] !== undefined) fh[k] = _cloneObj(fam[k]); });
+          sections.familyHub = fh;
+        } else if (sec === 'members') {
+          sections.members = {
+            members: _cloneObj(fam.members || []),
+            specialDates: _cloneObj(fam.specialDates || [])
+          };
+        } else if (sec === 'services') {
+          sections.services = {
+            services: _cloneObj(state.services || []),
+            homeContacts: _cloneObj(fam.homeContacts || [])
+          };
+        } else if (sec === 'notes') {
+          sections.notes = _cloneObj(state.notes || []);
+        } else if (sec === 'contacts') {
+          sections.contacts = {
+            contacts: _cloneObj(state.contacts || []),
+            settings: _cloneObj(state.settings || {})
+          };
+        }
+      });
+      return {
+        app: 'Dincharya Assistant',
+        format: 'DINCHARYA_SELECTIVE_V1',
+        version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.9.0'),
+        date: new Date().toISOString().slice(0, 10),
+        savedAt: new Date().toISOString(),
+        sections: sections
+      };
+    };
+
+    window.extractSectionsFromAnyBackupV190 = function(parsed) {
+      if (!parsed || typeof parsed !== 'object') return null;
+      if (parsed.format === 'DINCHARYA_SELECTIVE_V1' && parsed.sections && typeof parsed.sections === 'object') {
+        return { version: parsed.version || '', date: parsed.date || '', sections: parsed.sections };
+      }
+      // Handle full backup (`storage.dincharya_prd_app_v3`) or raw state object
+      var rawState = null;
+      if (parsed.storage && typeof parsed.storage === 'object' && parsed.storage.dincharya_prd_app_v3) {
+        try { rawState = JSON.parse(parsed.storage.dincharya_prd_app_v3); } catch(e) {}
+      } else if (parsed.entries || parsed.family || parsed.services || parsed.notes) {
+        rawState = parsed;
+      }
+      if (!rawState || typeof rawState !== 'object') return null;
+      var fam = rawState.family || {};
+      var secs = {};
+      if (rawState.entries || rawState.payments) {
+        secs.dairy = { entries: rawState.entries || {}, payments: rawState.payments || [], milkStock: rawState.milkStock || null, dairyStock: rawState.dairyStock || null };
+      }
+      if (fam.gas) secs.gas = fam.gas;
+      var hasFh = FAM_HUB_KEYS.some(function(k) { return fam[k] !== undefined; });
+      if (hasFh) {
+        var fh = {};
+        FAM_HUB_KEYS.forEach(function(k) { if (fam[k] !== undefined) fh[k] = fam[k]; });
+        secs.familyHub = fh;
+      }
+      if (Array.isArray(fam.members) || Array.isArray(fam.specialDates)) {
+        secs.members = { members: fam.members || [], specialDates: fam.specialDates || [] };
+      }
+      if (Array.isArray(rawState.services) || Array.isArray(fam.homeContacts)) {
+        secs.services = { services: rawState.services || [], homeContacts: fam.homeContacts || [] };
+      }
+      if (Array.isArray(rawState.notes)) secs.notes = rawState.notes;
+      if (Array.isArray(rawState.contacts) || rawState.settings) {
+        secs.contacts = { contacts: rawState.contacts || [], settings: rawState.settings || {} };
+      }
+      return { version: parsed.version || '', date: parsed.date || '', sections: secs };
+    };
+
+    function _downloadBlobV190(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 600);
+    }
+
+    window.shareSelectiveFileV190 = function(sectionsList, slugPrefix) {
+      var t = window._v190T();
+      if (!sectionsList || !sectionsList.length) {
+        if (typeof showToast === 'function') showToast(t.pickOne);
+        return;
+      }
+      var payload = window.buildSelectivePayloadV190(sectionsList);
+      var dateStr = payload.date || 'backup';
+      var filename = (slugPrefix || 'dincharya-selective') + '-' + dateStr + '.json';
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      try {
+        if (typeof File === 'function' && navigator.share && navigator.canShare) {
+          var file = new File([blob], filename, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: 'Dincharya Assistant Backup', text: 'Dincharya Backup: ' + sectionsList.join(', ') })
+              .then(function() { if (typeof showToast === 'function') showToast(t.sharedOk); })
+              .catch(function() {});
+            return;
+          }
+        }
+      } catch(e) {}
+      _downloadBlobV190(blob, filename);
+      if (typeof showToast === 'function') showToast(t.dlFallback);
+    };
+
+    window.downloadSelectiveFileV190 = function(sectionsList, slugPrefix) {
+      var t = window._v190T();
+      if (!sectionsList || !sectionsList.length) {
+        if (typeof showToast === 'function') showToast(t.pickOne);
+        return;
+      }
+      var payload = window.buildSelectivePayloadV190(sectionsList);
+      var filename = (slugPrefix || 'dincharya-selective') + '-' + (payload.date || 'backup') + '.json';
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      _downloadBlobV190(blob, filename);
+      if (typeof showToast === 'function') showToast(t.dlFallback);
+    };
+
+    window.shareSelectedFromCardV190 = function() {
+      window.shareSelectiveFileV190(_getCheckedCardSecsV190(), 'dincharya-selective');
+    };
+    window.downloadSelectedFromCardV190 = function() {
+      window.downloadSelectiveFileV190(_getCheckedCardSecsV190(), 'dincharya-selective');
+    };
+
+    window.handleSelectiveFileInputV190 = function(inputEl) {
+      var t = window._v190T();
+      var file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var parsed = JSON.parse(String(reader.result || ''));
+          var extracted = window.extractSectionsFromAnyBackupV190(parsed);
+          if (!extracted || !Object.keys(extracted.sections).length) {
+            if (typeof showToast === 'function') showToast(t.badFile);
+            return;
+          }
+          _openSelRestoreModalV190(extracted, file.name);
+        } catch(e) {
+          if (typeof showToast === 'function') showToast(t.badFile);
+        } finally {
+          inputEl.value = '';
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function _openSelRestoreModalV190(extracted, filename) {
+      _pendingRestoreSectionsV190 = extracted.sections;
+      var t = window._v190T();
+      var metaEl = document.getElementById('srMetaV190');
+      if (metaEl) metaEl.textContent = (filename || '') + (extracted.version ? (' · v' + extracted.version) : '') + (extracted.date ? (' · ' + extracted.date) : '');
+      var wrap = document.getElementById('srChecksV190');
+      var order = ['dairy', 'gas', 'familyHub', 'members', 'services', 'notes', 'contacts'];
+      if (wrap) {
+        wrap.innerHTML = order.map(function(k) {
+          var present = !!extracted.sections[k];
+          return '<label class="flex items-center justify-between gap-2 p-2 rounded-xl border ' + (present ? 'bg-slate-50 border-slate-200 cursor-pointer' : 'bg-slate-50/50 border-slate-100 opacity-50') + '">' +
+            '<span class="flex items-center gap-2 min-w-0">' +
+            '<input type="checkbox" class="sr-sec-chk-v190 accent-teal-600" value="' + k + '" ' + (present ? 'checked' : 'disabled') + ' />' +
+            '<span class="font-bold text-slate-800 truncate">' + (t.secs[k] || k) + '</span></span>' +
+            (present ? '' : ('<span class="text-[9.5px] text-slate-400 shrink-0">' + t.notInFile + '</span>')) +
+            '</label>';
+        }).join('');
+      }
+      var m = document.getElementById('selRestoreModalV190');
+      if (m) m.classList.remove('hidden');
+    }
+
+    window.closeSelRestoreModalV190 = function() {
+      var m = document.getElementById('selRestoreModalV190');
+      if (m) m.classList.add('hidden');
+      _pendingRestoreSectionsV190 = null;
+    };
+
+    function _mergeById(existingArr, incomingArr) {
+      var res = Array.isArray(existingArr) ? existingArr.slice() : [];
+      var seen = {};
+      res.forEach(function(x) { if (x && x.id) seen[x.id] = true; });
+      (incomingArr || []).forEach(function(x) {
+        if (x && (!x.id || !seen[x.id])) { res.push(x); if (x.id) seen[x.id] = true; }
+      });
+      return res;
+    }
+
+    window.applySelectiveRestoreV190 = function() {
+      var t = window._v190T();
+      if (!_pendingRestoreSectionsV190) return;
+      var chosen = [];
+      document.querySelectorAll('.sr-sec-chk-v190:checked').forEach(function(cb) { chosen.push(cb.value); });
+      if (!chosen.length) {
+        if (typeof showToast === 'function') showToast(t.pickOne);
+        return;
+      }
+      var modeEl = document.querySelector('input[name="srModeV190"]:checked');
+      var isMerge = modeEl && modeEl.value === 'merge';
+      if (!state.family) state.family = {};
+
+      chosen.forEach(function(k) {
+        var data = _pendingRestoreSectionsV190[k];
+        if (!data) return;
+        if (k === 'dairy') {
+          if (isMerge) {
+            state.entries = Object.assign({}, state.entries || {}, data.entries || {});
+            state.payments = _mergeById(state.payments, data.payments);
+          } else {
+            state.entries = _cloneObj(data.entries || {});
+            state.payments = _cloneObj(data.payments || []);
+          }
+          if (data.milkStock) state.milkStock = _cloneObj(data.milkStock);
+          if (data.dairyStock) state.dairyStock = _cloneObj(data.dairyStock);
+        } else if (k === 'gas') {
+          if (isMerge && state.family.gas) {
+            var g = state.family.gas;
+            g.history = _mergeById(g.history, data.history);
+            if (typeof data.activeInstalledDate === 'string' && data.activeInstalledDate) g.activeInstalledDate = data.activeInstalledDate;
+            if (typeof data.backupCount === 'number') g.backupCount = data.backupCount;
+            if (typeof data.emptyCount === 'number') g.emptyCount = data.emptyCount;
+          } else {
+            state.family.gas = _cloneObj(data);
+          }
+        } else if (k === 'familyHub') {
+          FAM_HUB_KEYS.forEach(function(fk) {
+            if (data[fk] === undefined) return;
+            if (isMerge && Array.isArray(data[fk])) state.family[fk] = _mergeById(state.family[fk], data[fk]);
+            else state.family[fk] = _cloneObj(data[fk]);
+          });
+        } else if (k === 'members') {
+          if (isMerge) {
+            state.family.members = _mergeById(state.family.members, data.members);
+            state.family.specialDates = _mergeById(state.family.specialDates, data.specialDates);
+          } else {
+            state.family.members = _cloneObj(data.members || []);
+            state.family.specialDates = _cloneObj(data.specialDates || []);
+          }
+        } else if (k === 'services') {
+          if (isMerge) {
+            state.services = _mergeById(state.services, data.services);
+            state.family.homeContacts = _mergeById(state.family.homeContacts, data.homeContacts);
+          } else {
+            state.services = _cloneObj(data.services || []);
+            state.family.homeContacts = _cloneObj(data.homeContacts || []);
+          }
+        } else if (k === 'notes') {
+          state.notes = isMerge ? _mergeById(state.notes, data) : _cloneObj(data || []);
+        } else if (k === 'contacts') {
+          state.contacts = isMerge ? _mergeById(state.contacts, data.contacts) : _cloneObj(data.contacts || []);
+          if (!isMerge && data.settings) state.settings = _cloneObj(data.settings);
+        }
+      });
+
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderAll === 'function') renderAll();
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+      if (typeof renderGasCylinderV130 === 'function') renderGasCylinderV130();
+      if (typeof renderHomeContactsV160 === 'function') renderHomeContactsV160();
+      if (typeof renderFamMembersV180 === 'function') renderFamMembersV180();
+      if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+      window.closeSelRestoreModalV190();
+      if (typeof showToast === 'function') showToast(t.restoredOk);
+    };
+
+    var _origSweepV190 = window.applyFullLangSweepV77;
+    if (typeof _origSweepV190 === 'function') {
+      window.applyFullLangSweepV77 = function() {
+        var r = _origSweepV190.apply(this, arguments);
+        window.applyV190Lang();
+        return r;
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(window.applyV190Lang, 350);
     });
   })();
 </script>
