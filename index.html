@@ -2817,7 +2817,11 @@
             <div id="fmNextBdayBarV180" class="hidden text-[10.5px] font-bold bg-white/15 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2"></div>
             <div class="flex items-center gap-2 pt-0.5">
               <button type="button" onclick="toggleFamMemberFormV180(true)" id="fmOpenFormBtnV180" class="flex-1 h-8 rounded-xl bg-white text-teal-800 text-[11px] font-extrabold shadow-xs hover:bg-teal-50 transition">+ Add Member</button>
-              <button type="button" onclick="shareFamilyAgesWaV180()" id="fmShareAllBtnV180" class="h-8 px-3 rounded-xl bg-emerald-800/60 hover:bg-emerald-800/80 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0">📲 Share WA</button>
+              <button type="button" onclick="shareSelectiveFileV190(['members'], 'dincharya-family-members')" id="fmShareAllBtnV180" class="h-8 px-2.5 rounded-xl bg-emerald-800/60 hover:bg-emerald-800/80 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0">📤 Share File</button>
+              <label id="fmImportLblV1914" class="h-8 px-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0 flex items-center cursor-pointer">
+                <span>📥 Import</span>
+                <input type="file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+              </label>
             </div>
           </div>
 
@@ -13860,7 +13864,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.9.13</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.9.14</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13907,7 +13911,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.9.13',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.9.14',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -14027,7 +14031,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.9.13',
+        modalSub: 'Step-by-step guide for every feature · v1.9.14',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14147,7 +14151,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.9.13',
+        modalSub: 'Saare features ki step-by-step guide · v1.9.14',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14267,7 +14271,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.9.13',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.9.14',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14392,7 +14396,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.9.13',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.9.14',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14454,7 +14458,7 @@
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.9.13',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.9.14',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -16497,7 +16501,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.9.13';
+    var APP_VERSION = '1.9.14';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16727,6 +16731,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.14 — File-Based Share & Import for Family Members', p: 'Switched Family Members Share WA button from text message to real backup file sharing (with automatic fallback download) and added a 1-tap Import File button right inside Family Hub → Members (all 6 languages, zero JSON jargon).' },
             { h: 'v1.9.13 — Fixed All Share File Buttons (Gas, Milk & Backup)', p: 'Fixed silent failure in shareSelectiveFileV190 when Android Chrome / WebView rejects application/json sharing: added automatic text/plain MIME retry + guaranteed file download fallback with toast instead of swallowing errors silently.' },
             { h: 'v1.9.12 — 5-Item Pagination for Utility & Monthly Bills', p: 'Replaced inner vertical scroll on Utility & Monthly Bills with clean 5-per-page pagination (Prev / Page X of Y / Next) across all 6 languages.' },
             { h: 'v1.9.11 — Real Back History Stack & Dynamic Contacts on Partner Page', p: 'Fixed Vacation Auto-Pause (and all sub-pages) Back button to return to the exact previous page you came from via a real navigation history stack (fallback: settings). Moved Dynamic Contacts out of Settings directly onto the Partner page.' },
@@ -16824,6 +16829,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.9.14 — File-Based Share & Import for Family Members', p: 'Switched Family Members Share WA button from text message to real backup file sharing (with automatic fallback download) and added a 1-tap Import File button right inside Family Hub → Members (all 6 languages, zero JSON jargon).' },
             { h: 'v1.9.13 — Fixed All Share File Buttons (Gas, Milk & Backup)', p: 'Fixed silent failure in shareSelectiveFileV190 when Android Chrome / WebView rejects application/json sharing: added automatic text/plain MIME retry + guaranteed file download fallback with toast instead of swallowing errors silently.' },
             { h: 'v1.9.12 — 5-Item Pagination for Utility & Monthly Bills', p: 'Replaced inner vertical scroll on Utility & Monthly Bills with clean 5-per-page pagination (Prev / Page X of Y / Next) across all 6 languages.' },
             { h: 'v1.9.11 — Real Back History Stack & Dynamic Contacts on Partner Page', p: 'Fixed Vacation Auto-Pause (and all sub-pages) Back button to return to the exact previous page you came from via a real navigation history stack (fallback: settings). Moved Dynamic Contacts out of Settings directly onto the Partner page.' },
@@ -19447,7 +19453,7 @@
         tabLbl: '👨‍👩‍👧 Members',
         heading: 'Family Members & Live Age',
         sub: 'Years, Months, Days, Hours & Birthday Countdown',
-        addBtn: '+ Add Member', shareAll: '📲 Share WA',
+        addBtn: '+ Add Member', shareAll: '📤 Share File', importBtn: '📥 Import',
         formAdd: 'Add Family Member', formEdit: 'Edit Family Member',
         namePh: 'Full Name', relLbl: 'Relation', bloodLbl: 'Blood Group',
         dobLbl: 'Date of Birth *', tobLbl: 'Birth Time (Optional)',
@@ -19471,7 +19477,7 @@
         tabLbl: '👨‍👩‍👧 सदस्य',
         heading: 'परिवार के सदस्य व लाइव उम्र',
         sub: 'साल, महीने, दिन, घंटे और जन्मदिन काउंटडाउन',
-        addBtn: '+ सदस्य जोड़ें', shareAll: '📲 WA शेयर',
+        addBtn: '+ सदस्य जोड़ें', shareAll: '📤 फ़ाइल शेयर', importBtn: '📥 इम्पोर्ट',
         formAdd: 'परिवार का सदस्य जोड़ें', formEdit: 'सदस्य एडिट करें',
         namePh: 'पूरा नाम', relLbl: 'रिश्ता', bloodLbl: 'ब्लड ग्रुप',
         dobLbl: 'जन्म तिथि *', tobLbl: 'जन्म समय (वैकल्पिक)',
@@ -19495,7 +19501,7 @@
         tabLbl: '👨‍👩‍👧 Members',
         heading: 'Family Members & Live Age',
         sub: 'Saal, Mahine, Din, Ghante aur Birthday Countdown',
-        addBtn: '+ Add Member', shareAll: '📲 Share WA',
+        addBtn: '+ Add Member', shareAll: '📤 Share File', importBtn: '📥 Import',
         formAdd: 'Family Member Add Karein', formEdit: 'Member Edit Karein',
         namePh: 'Poora Naam', relLbl: 'Rishta', bloodLbl: 'Blood Group',
         dobLbl: 'Date of Birth *', tobLbl: 'Birth Time (Optional)',
@@ -19519,7 +19525,7 @@
         tabLbl: '👨‍👩‍👧 సభ్యులు',
         heading: 'కుటుంబ సభ్యులు & లైవ్ వయస్సు',
         sub: 'సంవత్సరాలు, నెలలు, రోజులు, గంటలు & పుట్టినరోజు',
-        addBtn: '+ సభ్యుడిని జోడించు', shareAll: '📲 WA షేర్',
+        addBtn: '+ సభ్యుడిని జోడించు', shareAll: '📤 ఫైల్ షేర్', importBtn: '📥 ఇంపోర్ట్',
         formAdd: 'కుటుంబ సభ్యుడిని జోడించండి', formEdit: 'సభ్యుడిని ఎడిట్ చేయండి',
         namePh: 'పూర్తి పేరు', relLbl: 'బంధుత్వం', bloodLbl: 'బ్లడ్ గ్రూప్',
         dobLbl: 'పుట్టిన తేదీ *', tobLbl: 'పుట్టిన సమయం (ఐచ్ఛికం)',
@@ -19543,7 +19549,7 @@
         tabLbl: '👨‍👩‍👧 સભ્યો',
         heading: 'પરિવારના સભ્યો અને લાઇવ ઉંમર',
         sub: 'વર્ષ, મહિના, દિવસ, કલાક અને જન્મદિવસ કાઉન્ટડાઉન',
-        addBtn: '+ સભ્ય ઉમેરો', shareAll: '📲 WA શેર',
+        addBtn: '+ સભ્ય ઉમેરો', shareAll: '📤 ફાઇલ શેર', importBtn: '📥 ઇમ્પોર્ટ',
         formAdd: 'પરિવારના સભ્ય ઉમેરો', formEdit: 'સભ્ય એડિટ કરો',
         namePh: 'પૂરું નામ', relLbl: 'સંબંધ', bloodLbl: 'બ્લડ ગ્રુપ',
         dobLbl: 'જન્મ તારીખ *', tobLbl: 'જન્મ સમય (વૈકલ્પિક)',
@@ -19567,7 +19573,7 @@
         tabLbl: '👨‍👩‍👧 ਮੈਂਬਰ',
         heading: 'ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ ਤੇ ਲਾਈਵ ਉਮਰ',
         sub: 'ਸਾਲ, ਮਹੀਨੇ, ਦਿਨ, ਘੰਟੇ ਅਤੇ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ',
-        addBtn: '+ ਮੈਂਬਰ ਜੋੜੋ', shareAll: '📲 WA ਸ਼ੇਅਰ',
+        addBtn: '+ ਮੈਂਬਰ ਜੋੜੋ', shareAll: '📤 ਫ਼ਾਈਲ ਸ਼ੇਅਰ', importBtn: '📥 ਇੰਪੋਰਟ',
         formAdd: 'ਪਰਿਵਾਰ ਦਾ ਮੈਂਬਰ ਜੋੜੋ', formEdit: 'ਮੈਂਬਰ ਐਡਿਟ ਕਰੋ',
         namePh: 'ਪੂਰਾ ਨਾਮ', relLbl: 'ਰਿਸ਼ਤਾ', bloodLbl: 'ਬਲੱਡ ਗਰੁੱਪ',
         dobLbl: 'ਜਨਮ ਤਾਰੀਖ਼ *', tobLbl: 'ਜਨਮ ਸਮਾਂ (ਵਿਕਲਪਿਕ)',
@@ -19675,6 +19681,7 @@
       set('fmPageSubV180', t.sub);
       set('fmOpenFormBtnV180', t.addBtn);
       set('fmShareAllBtnV180', t.shareAll);
+      var fmImpSp = document.querySelector('#fmImportLblV1914 span'); if (fmImpSp && t.importBtn) fmImpSp.textContent = t.importBtn;
       set('fmLblRelV180', t.relLbl);
       set('fmLblBloodV180', t.bloodLbl);
       set('fmLblDobV180', t.dobLbl);
