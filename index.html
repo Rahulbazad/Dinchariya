@@ -2072,7 +2072,7 @@
               </div>
               <p id="aboutSubV110" class="text-[11px] text-slate-500">Offline-first daily routine & family tracker</p>
             </div>
-            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.21.0</span>
+            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.21.1</span>
           </div>
 
           <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
@@ -2096,9 +2096,9 @@
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.21.0)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
+              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.21.1)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
               <a id="aboutCallLinkV110" href="tel:+919812367557" class="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[10.5px] font-bold text-center transition">Call</a>
-              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.21.0)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
+              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.21.1)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
             </div>
           </div>
         </div>
@@ -4395,7 +4395,7 @@
         <!-- Drawer Footer (v1.1.0: Live Version + Tap to Open About) -->
         <button type="button" id="drawerFooterV110" onclick="openAboutFromDrawerV110()" class="w-full text-left border-t border-slate-100 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0 transition">
           <div class="min-w-0">
-            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.21.0</span></div>
+            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.21.1</span></div>
             <div class="text-[10px] text-slate-400">Offline-First • Private • Tap for About</div>
           </div>
           <span id="drawerLangPill" class="font-bold text-teal-700 shrink-0">हिं</span>
@@ -4409,7 +4409,7 @@
         <div class="px-4 py-3.5 bg-teal-800 text-white flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 id="aboutModalTitleV110" class="text-sm font-extrabold truncate">About Dincharya</h3>
-            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.21.0</p>
+            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.21.1</p>
           </div>
           <button type="button" onclick="closeAboutPolicyModalV110()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" aria-label="Close">×</button>
         </div>
@@ -6211,22 +6211,24 @@
       if (document.getElementById('goCalendarBtn')) document.getElementById('goCalendarBtn').textContent = tr.fullCalBtn;
 
       const recentEl = document.getElementById('recentList');
-      recentEl.innerHTML = '';
-      for (let i = 0; i < 5; i++) {
-        const d = new Date(tDt); d.setDate(tDt.getDate() - i);
-        const key = fmtKey(d.getFullYear(), d.getMonth(), d.getDate());
-        const e = state.entries[key];
-        const dot = !e ? 'bg-blue-400' : (e.qty === 0 ? 'bg-rose-500' : (e.status === 'changed' ? 'bg-amber-500' : 'bg-teal-500'));
-        const row = document.createElement('button');
-        row.className = 'w-full px-4 py-2 flex items-center justify-between hover:bg-slate-50 text-left';
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-2 h-2 rounded-full ${dot} shrink-0"></span>
-            <p class="text-xs font-semibold text-slate-800 truncate">${i === 0 ? tr.todayPrefix : ''}${d.getDate()} ${tr.months[d.getMonth()]} <span class="text-slate-400 font-normal">(${tr.daysShort[d.getDay()]})</span></p>
-          </div>
-          <span class="text-xs font-bold text-slate-900 shrink-0">${!e ? tr.statusPending : (e.qty === 0 ? tr.statusSkipped : `${fmtQty(e.qty)} ${s.unit}`)}</span>`;
-        row.addEventListener('click', () => openEditModal(key));
-        recentEl.appendChild(row);
+      if (recentEl) {
+        recentEl.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+          const d = new Date(tDt); d.setDate(tDt.getDate() - i);
+          const key = fmtKey(d.getFullYear(), d.getMonth(), d.getDate());
+          const e = state.entries[key];
+          const dot = !e ? 'bg-blue-400' : (e.qty === 0 ? 'bg-rose-500' : (e.status === 'changed' ? 'bg-amber-500' : 'bg-teal-500'));
+          const row = document.createElement('button');
+          row.className = 'w-full px-4 py-2 flex items-center justify-between hover:bg-slate-50 text-left';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full ${dot} shrink-0"></span>
+              <p class="text-xs font-semibold text-slate-800 truncate">${i === 0 ? tr.todayPrefix : ''}${d.getDate()} ${tr.months[d.getMonth()]} <span class="text-slate-400 font-normal">(${tr.daysShort[d.getDay()]})</span></p>
+            </div>
+            <span class="text-xs font-bold text-slate-900 shrink-0">${!e ? tr.statusPending : (e.qty === 0 ? tr.statusSkipped : `${fmtQty(e.qty)} ${s.unit}`)}</span>`;
+          row.addEventListener('click', () => openEditModal(key));
+          recentEl.appendChild(row);
+        }
       }
 
       // Ledger & Calendar
@@ -16644,7 +16646,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.21.0';
+    var APP_VERSION = '1.21.1';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
