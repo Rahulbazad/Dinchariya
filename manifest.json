@@ -1,7 +1,7 @@
 {
   "name": "Dincharya Assistant — दिनचर्या",
   "short_name": "Dincharya",
-  "description": "Adaptive daily milk tracker, voice commands, kids essentials & partner quick messages.",
+  "description": "Offline-first daily routine, milk tracker, monthly budget, utility bills, gas cylinder tracker, and family essentials.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

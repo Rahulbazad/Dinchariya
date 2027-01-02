@@ -1321,7 +1321,7 @@
             <div class="shrink-0 flex items-center gap-1.5">
               <div class="flex items-center gap-1 bg-teal-50 border border-teal-200 rounded-full px-1 py-0.5" id="aggMonthNavV97" onclick="event.stopPropagation()">
                 <button type="button" id="aggPrevMonthBtnV97" onclick="stepAggMonthV97(-1)" class="w-5 h-5 rounded-full hover:bg-teal-100 text-teal-800 text-xs font-black flex items-center justify-center leading-none transition" aria-label="Previous Month">‹</button>
-                <span id="aggMonthBadge" class="text-[10px] font-bold px-1 text-teal-800 whitespace-nowrap">Jan 2027</span>
+                <span id="aggMonthBadge" class="text-[10px] font-bold px-1 text-teal-800 whitespace-nowrap">—</span>
                 <button type="button" id="aggNextMonthBtnV97" onclick="stepAggMonthV97(1)" class="w-5 h-5 rounded-full hover:bg-teal-100 text-teal-800 text-xs font-black flex items-center justify-center leading-none transition" aria-label="Next Month">›</button>
               </div>
               <button type="button" id="aggToggleBtnV1170" onclick="event.stopPropagation(); toggleMonthlyAggV1170();" aria-expanded="false" aria-label="Toggle Monthly Total Expenses" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center text-xs font-black transition">▾</button>
@@ -1365,7 +1365,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <p id="todayCardKicker" class="text-[11px] font-medium text-slate-500">ऑटो-फिल डेली रूटीन • आज</p>
-              <h2 id="todayDateLabel" onclick="if(typeof switchTab==='function')switchTab('ledger');if(typeof setLedgerSubTab==='function')setLedgerSubTab('calendar');" class="text-base font-bold text-slate-900 cursor-pointer hover:text-teal-700 underline decoration-dotted decoration-teal-500/50 underline-offset-4 transition" title="Open Full Calendar">29 दिसंबर 2026</h2>
+              <h2 id="todayDateLabel" onclick="if(typeof switchTab==='function')switchTab('ledger');if(typeof setLedgerSubTab==='function')setLedgerSubTab('calendar');" class="text-base font-bold text-slate-900 cursor-pointer hover:text-teal-700 underline decoration-dotted decoration-teal-500/50 underline-offset-4 transition" title="Open Full Calendar">—</h2>
             </div>
             <span id="todayStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0"></span>
           </div>
@@ -1455,7 +1455,7 @@
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
               </button>
               <div class="text-center">
-                <h2 id="calendarMonthLabel" class="text-sm font-bold text-slate-900">दिसंबर 2026</h2>
+                <h2 id="calendarMonthLabel" class="text-sm font-bold text-slate-900">—</h2>
                 <p id="calendarTapHint" class="text-[11px] text-slate-500">तारीख टैप करके बदलें</p>
               </div>
               <button id="nextMonthBtn" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700" aria-label="Next Month">
@@ -1502,7 +1502,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p id="billKicker" class="text-[11px] text-slate-500">मासिक बिल सारांश</p>
-                <h2 id="billMonthTitle" class="text-base font-bold text-slate-900">दिसंबर 2026</h2>
+                <h2 id="billMonthTitle" class="text-base font-bold text-slate-900">—</h2>
               </div>
               <p id="billRateLabel" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">₹65 / L</p>
             </div>
@@ -2182,7 +2182,7 @@
               </div>
               <p id="aboutSubV110" class="text-[11px] text-slate-500">Offline-first daily routine & family tracker</p>
             </div>
-            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.27.0</span>
+            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v—</span>
           </div>
 
           <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
@@ -2206,9 +2206,9 @@
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.27.0)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
+              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
               <a id="aboutCallLinkV110" href="tel:+919812367557" class="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[10.5px] font-bold text-center transition">Call</a>
-              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.27.0)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
+              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
             </div>
           </div>
         </div>
@@ -2329,11 +2329,11 @@
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label for="vacStartInput" class="block text-[10px] text-slate-500 mb-0.5">From</label>
-                <input id="vacStartInput" type="date" value="2026-12-30" class="min-w-0 max-w-full w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+                <input id="vacStartInput" type="date" value="" class="min-w-0 max-w-full w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
               </div>
               <div>
                 <label for="vacEndInput" class="block text-[10px] text-slate-500 mb-0.5">To</label>
-                <input id="vacEndInput" type="date" value="2027-01-02" class="min-w-0 max-w-full w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+                <input id="vacEndInput" type="date" value="" class="min-w-0 max-w-full w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
               </div>
             </div>
             <button id="applyVacationBtn" class="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold py-2 rounded-xl transition">
@@ -2359,7 +2359,7 @@
             <p class="text-xs font-bold text-amber-900">मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)</p>
             <p class="text-[10px] text-amber-800/80">पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।</p>
             <div class="grid grid-cols-2 gap-2">
-              <input id="revDateInput" type="date" value="2026-12-16" class="min-w-0 max-w-full bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-medium">
+              <input id="revDateInput" type="date" value="" class="min-w-0 max-w-full bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-medium">
               <input id="revRateInput" type="number" min="1" placeholder="नया रेट (₹)" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
             </div>
             <button type="button" id="addRateRevBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-1.5 rounded-lg transition">नया रेट जोड़ें</button>
@@ -2557,8 +2557,8 @@
                 <p id="fbSub" class="text-[10.5px] text-slate-500">Eating out, chai, travel & pocket spend</p>
               </div>
               <div class="shrink-0 flex items-center gap-1.5">
-                <span id="fbMonthBadgeV98" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">Jan 2027</span>
-                <span id="fbAlertBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">80% Used</span>
+                <span id="fbMonthBadgeV98" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">—</span>
+                <span id="fbAlertBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200"></span>
               </div>
             </div>
 
@@ -2581,7 +2581,7 @@
               <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                 <div id="fbProgressBar" class="h-full bg-teal-600 rounded-full transition-all" style="width:0%"></div>
               </div>
-              <p id="fbSafeLimitText" class="text-[11px] font-semibold text-teal-700">Safe daily limit: ₹0 / day</p>
+              <p id="fbSafeLimitText" class="text-[11px] font-semibold text-teal-700">—</p>
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
@@ -3608,7 +3608,7 @@
         <div class="flex items-start justify-between">
           <div>
             <p id="modalKicker" class="text-xs font-medium text-teal-700">दूध की मात्रा बदलें</p>
-            <h3 id="modalDateTitle" class="text-lg font-bold text-slate-900">29 दिसंबर 2026</h3>
+            <h3 id="modalDateTitle" class="text-lg font-bold text-slate-900">—</h3>
           </div>
           <button id="modalCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
@@ -4527,7 +4527,7 @@
         <!-- Drawer Footer (v1.1.0: Live Version + Tap to Open About) -->
         <button type="button" id="drawerFooterV110" onclick="openAboutFromDrawerV110()" class="w-full text-left border-t border-slate-100 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0 transition">
           <div class="min-w-0">
-            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.27.0</span></div>
+            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v—</span></div>
             <div class="text-[10px] text-slate-400">Offline-First • Private • Tap for About</div>
           </div>
           <span id="drawerLangPill" class="font-bold text-teal-700 shrink-0">हिं</span>
@@ -4541,7 +4541,7 @@
         <div class="px-4 py-3.5 bg-teal-800 text-white flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 id="aboutModalTitleV110" class="text-sm font-extrabold truncate">About Dincharya</h3>
-            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.27.0</p>
+            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant</p>
           </div>
           <button type="button" onclick="closeAboutPolicyModalV110()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" aria-label="Close">×</button>
         </div>
@@ -4574,6 +4574,39 @@
   </div>
 
   <script>
+
+    const APP_VERSION = '1.30.0';
+    window.APP_VERSION = APP_VERSION;
+
+    function syncAppVersionUI() {
+      var v = 'v' + APP_VERSION;
+      var aboutBadge = document.getElementById('aboutVerBadgeV110');
+      if (aboutBadge) aboutBadge.textContent = v;
+      var drawerPill = document.getElementById('drawerVersionPillV110');
+      if (drawerPill) drawerPill.textContent = v;
+      var aboutSub = document.getElementById('aboutModalSubV110');
+      if (aboutSub) aboutSub.textContent = 'Dincharya Assistant • ' + v;
+      document.querySelectorAll('a[href*="wa.me/919812367557"]').forEach(function(a) {
+        a.setAttribute('href', 'https://wa.me/919812367557?text=' + encodeURIComponent('Hi Rahul, I need help with Dincharya Assistant (' + v + ').'));
+      });
+      document.querySelectorAll('a[href*="mailto:Rahulbazad@gmail.com"]').forEach(function(a) {
+        a.setAttribute('href', 'mailto:Rahulbazad@gmail.com?subject=' + encodeURIComponent('Dincharya Assistant Support (' + v + ')'));
+      });
+    }
+
+    function syncLiveDatesUI() {
+      var todayStr = (typeof getLocalTodayStrV81 === 'function')
+        ? getLocalTodayStrV81()
+        : (function() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+      ['vacStartInput', 'vacEndInput', 'revDateInput'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el.value) el.value = todayStr;
+      });
+    }
+    window.syncAppVersionUI = syncAppVersionUI;
+    window.syncLiveDatesUI = syncLiveDatesUI;
+
+
     /* v1.27.1: Global currency rounding (max 2 decimals, eliminates IEEE-754 float tails) */
     function _roundAmtV1271(n) {
       var v = Number(n);
@@ -4801,8 +4834,8 @@
         tplMilk: 'दूध अपडेट',
         includePending: 'बाकी Kids & Essentials आइटम अपने आप जोड़ें',
         partnerPreviewLbl: 'मैसेज प्रीव्यू (भेजने से पहले बदल सकते हैं)',
-        setLangTitle: 'भाषा / Language',
-        setLangSub: 'हिंदी या English चुनें',
+        setLangTitle: 'भाषा / Language (6 भाषाएँ)',
+        setLangSub: 'हिंदी • English • Hinglish • తెలుగు • ગુજરાતી • ਪੰਜਾਬੀ',
         setBaselineTitle: 'डेली बेसलाइन (Auto-Fill)',
         lblSetQty: 'मात्रा',
         lblSetUnit: 'यूनिट',
@@ -4989,8 +5022,8 @@
         tplMilk: 'Milk update',
         includePending: 'Auto-include pending Kids & Essentials items',
         partnerPreviewLbl: 'Message preview (editable before sending)',
-        setLangTitle: 'Language / भाषा',
-        setLangSub: 'Choose English or Hindi',
+        setLangTitle: 'Language / भाषा (6 Languages)',
+        setLangSub: 'English • हिंदी • Hinglish • తెలుగు • ગુજરાતી • ਪੰਜਾਬੀ',
         setBaselineTitle: 'Daily Baseline (Auto-Fill)',
         lblSetQty: 'Quantity',
         lblSetUnit: 'Unit',
@@ -5177,8 +5210,8 @@
         tplMilk: 'Doodh update',
         includePending: 'Baaki Kids & Essentials items auto-add karein',
         partnerPreviewLbl: 'Message preview (bhejne se pehle edit kar sakte ho)',
-        setLangTitle: 'Language / Bhasha',
-        setLangSub: 'Hindi, English, Hinglish ya Telugu chunein',
+        setLangTitle: 'Language / Bhasha (6 Languages)',
+        setLangSub: 'Hinglish • हिंदी • English • తెలుగు • ગુજરાતી • ਪੰਜਾਬੀ',
         setBaselineTitle: 'Daily Baseline (Auto-Fill)',
         lblSetQty: 'Quantity',
         lblSetUnit: 'Unit',
@@ -5365,8 +5398,8 @@
         tplMilk: 'పాల అప్‌డేట్',
         includePending: 'పెండింగ్ Kids & Essentials అంశాలను ఆటోమేటిక్‌గా జోడించు',
         partnerPreviewLbl: 'మెసేజ్ ప్రివ్యూ (పంపే ముందు మార్చుకోవచ్చు)',
-        setLangTitle: 'భాష / Language',
-        setLangSub: 'తెలుగు, English, हिंदी లేదా Hinglish ఎంచుకోండి',
+        setLangTitle: 'భాష / Language (6 భాషలు)',
+        setLangSub: 'తెలుగు • English • हिंदी • Hinglish • ગુજરાતી • ਪੰਜਾਬੀ',
         setBaselineTitle: 'రోజువారీ డిఫాల్ట్ (Auto-Fill)',
         lblSetQty: 'పరిమాణం',
         lblSetUnit: 'యూనిట్',
@@ -13790,7 +13823,7 @@
       setTxt('fbSpentVal', '₹' + _fmtMoneyV1271(spent, true));
       setTxt('fbLeftVal', (left < 0 ? '-₹' : '₹') + _fmtMoneyV1271(Math.abs(left), true));
       setTxt('fbSafeLimitText', left >= 0
-        ? `Safe daily limit: ₹${safeDaily}/day (${daysLeft} days left)`
+        ? `Safe daily limit: ₹${_fmtMoneyV1271(safeDaily, true)}/day (${daysLeft} days left)`
         : `Over budget by ₹${_fmtMoneyV1271(Math.abs(left), true)}!`);
       const bar = document.getElementById('fbProgressBar');
       if (bar) {
@@ -17139,7 +17172,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.30.0';
+    /* APP_VERSION defined at top of script_0 */
 
 
 
@@ -24555,6 +24588,45 @@
         var _origLang1300 = setLanguage;
         setLanguage = function() { var r = _origLang1300.apply(this, arguments); setTimeout(renderShareAppCardV1300, 30); return r; };
         setLanguage._v1300Wrapped = true;
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function unifyI18nAndSyncMeta() {
+      try {
+        if (typeof I18N !== 'undefined' && I18N) {
+          var langs = ['en', 'hi', 'hinglish', 'te', 'gu', 'pa'];
+          langs.forEach(function(l) {
+            if (!I18N[l]) I18N[l] = Object.assign({}, I18N.en || {});
+            if (typeof HEADER_TAGLINE_V1280 !== 'undefined' && HEADER_TAGLINE_V1280[l]) {
+              I18N[l].appTagline = HEADER_TAGLINE_V1280[l];
+            }
+            if (typeof V1290_I18N !== 'undefined' && V1290_I18N[l]) {
+              Object.assign(I18N[l], V1290_I18N[l]);
+            }
+            if (typeof V1300_I18N !== 'undefined' && V1300_I18N[l]) {
+              I18N[l].shareTitle = V1300_I18N[l].title;
+              I18N[l].shareSub = V1300_I18N[l].sub;
+              I18N[l].shareBtn = V1300_I18N[l].shareBtn;
+              I18N[l].copyBtn = V1300_I18N[l].copyBtn;
+              I18N[l].linkCopied = V1300_I18N[l].copied;
+              I18N[l].linkCopyFail = V1300_I18N[l].copyFail;
+              I18N[l].shareAppText = V1300_I18N[l].shareText;
+            }
+            I18N[l].setLangTitle = I18N[l].setLangTitle || 'Language / भाषा (6 Languages)';
+            I18N[l].setLangSub = I18N[l].setLangSub || 'English • हिंदी • Hinglish • తెలుగు • ગુજરાતી • ਪੰਜਾਬੀ';
+          });
+        }
+      } catch (e) {}
+      if (typeof syncAppVersionUI === 'function') syncAppVersionUI();
+      if (typeof syncLiveDatesUI === 'function') syncLiveDatesUI();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          if (typeof syncAppVersionUI === 'function') syncAppVersionUI();
+          if (typeof syncLiveDatesUI === 'function') syncLiveDatesUI();
+        });
       }
     })();
   </script>
