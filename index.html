@@ -2378,6 +2378,7 @@
             <span id="gdStatusBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">Not Connected</span>
           </div>
 
+          <div id="gdAccountCardV1294" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 flex items-center gap-2.5"></div>
           <div id="gdriveClientIdWrap" class="hidden space-y-1.5">
             <label for="gdriveClientIdInput" id="gdClientLbl" class="block text-[10.5px] font-semibold text-slate-600">Google OAuth Client ID (one-time setup)</label>
             <div class="flex gap-1.5">
@@ -14313,6 +14314,7 @@
               'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
               'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
               'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।',
+              'v1.29.4: Google Drive कार्ड में साफ़ रंगीन स्टेटस पैनल (हरा = Connected + Gmail पता, पीला = Session Expired, ग्रे = Not Connected) जोड़ा गया।',
               'v1.29.3: Google Drive कनेक्ट फिक्स — सुरक्षा पॉलिसी (_headers CSP) में accounts.google.com और apis.google.com को अनुमति दी गई ताकि Google Sign-In लोड हो सके।',
               'v1.29.2: Prev / Next पेजिनेशन और Month-switcher (‹ / ›) बटनों को नए teal pill डिज़ाइन (Light/Dark दोनों थीम में साफ कॉन्ट्रास्ट व tap-feedback) के साथ अपग्रेड किया गया।',
               'v1.29.1: Utility Bills और Gas Cylinder Tracker से Month/All टॉगल हटाकर तीनों सेक्शन को साफ़ Month-wise (‹ Jan 2027 ›) रखा गया।',
@@ -14444,6 +14446,7 @@
               'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
               'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
               'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).',
+              'v1.29.4: Added a clear Google Drive account status panel showing Connected (green + Gmail address), Session Expired (amber), or Not Connected (slate) with last backup time.',
               'v1.29.3: Fixed Google Drive Sign-In by allowing accounts.google.com and apis.google.com in _headers CSP (script-src and frame-src).',
               'v1.29.2: Upgraded Prev / Next pagination and Month-switcher (‹ / ›) buttons with polished teal pill styling, page-number badges, and full Light/Dark mode contrast.',
               'v1.29.1: Removed the Month/All toggle from Utility Bills and Gas Cylinder Tracker so all three sections stay strictly clean month-wise (‹ Jan 2027 ›).',
@@ -14588,6 +14591,7 @@
               'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
               'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
               'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).',
+              'v1.29.4: Google Drive card mein clear color-coded status panel (Green = Connected + Gmail email, Amber = Session Expired, Slate = Not Connected) add kiya gaya.',
               'v1.29.3: Google Drive connect fix — _headers CSP mein accounts.google.com aur apis.google.com allow kiye gaye taaki Google Sign-In load ho sake.',
               'v1.29.2: Prev / Next pagination aur Month-switcher (‹ / ›) buttons ko naye teal pill design (Light/Dark mode high-contrast) ke saath upgrade kiya gaya.',
               'v1.29.1: Utility Bills aur Gas Cylinder Tracker se Month/All toggle hata kar teeno sections ko clean month-wise (‹ Jan 2027 ›) rakha gaya.',
@@ -14743,6 +14747,7 @@
               'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
               'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
               'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.',
+              'v1.29.4: Google Drive కార్డ్‌లో స్పష్టమైన స్థితి ప్యానెల్ (ఆకుపచ్చ = Connected + Gmail, పసుపు = Session Expired, గ్రే = Not Connected) జోడించాము.',
               'v1.29.3: Google Drive కనెక్ట్ పరిష్కారం — _headers CSP లో accounts.google.com మరియు apis.google.com ను అనుమతించాము.',
               'v1.29.2: Prev / Next మరియు Month-switcher (‹ / ›) బటన్లను కొత్త teal pill డిజైన్‌తో (Light/Dark మోడ్ కాంట్రాస్ట్‌తో) అప్‌గ్రేడ్ చేశాము.',
               'v1.29.1: Utility Bills మరియు Gas Cylinder Tracker నుండి Month/All టోగుల్ తీసివేసి అన్నింటినీ నెలవారీగా (‹ Jan 2027 ›) సులభంగా ఉంచాము.',
@@ -14841,6 +14846,7 @@
               'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
               'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
               'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.',
+              'v1.29.4: Google Drive કાર્ડમાં સ્પષ્ટ રંગીન સ્ટેટસ પેનલ (લીલો = Connected + Gmail, પીળો = Session Expired, ગ્રે = Not Connected) ઉમેરી.',
               'v1.29.3: Google Drive કનેક્ટ ફિક્સ — _headers CSP માં accounts.google.com અને apis.google.com ને મંજૂરી આપી.',
               'v1.29.2: Prev / Next અને Month-switcher (‹ / ›) બટનોને નવી teal pill ડિઝાઇન (Light/Dark મોડ કોન્ટ્રાસ્ટ) સાથે અપગ્રેડ કર્યા.',
               'v1.29.1: Utility Bills અને Gas Cylinder Tracker માંથી Month/All ટોગલ હટાવીને ત્રણેય સેક્શન સરળ મહિના-વાર (‹ Jan 2027 ›) રાખ્યા.',
@@ -14927,6 +14933,7 @@
               'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
               'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
               'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।',
+              'v1.29.4: Google Drive ਕਾਰਡ ਵਿੱਚ ਸਾਫ਼ ਰੰਗਦਾਰ ਸਟੇਟਸ ਪੈਨਲ (ਹਰਾ = Connected + Gmail, ਪੀਲਾ = Session Expired, ਗ੍ਰੇ = Not Connected) ਜੋੜਿਆ ਗਿਆ।',
               'v1.29.3: Google Drive ਕਨੈਕਟ ਫਿਕਸ — _headers CSP ਵਿੱਚ accounts.google.com ਅਤੇ apis.google.com ਨੂੰ ਇਜਾਜ਼ਤ ਦਿੱਤੀ ਗਈ।',
               'v1.29.2: Prev / Next ਅਤੇ Month-switcher (‹ / ›) ਬਟਨਾਂ ਨੂੰ ਨਵੇਂ teal pill ਡਿਜ਼ਾਈਨ (Light/Dark ਮੋਡ ਕੰਟ੍ਰਾਸਟ) ਨਾਲ ਅੱਪਗ੍ਰੇਡ ਕੀਤਾ।',
               'v1.29.1: Utility Bills ਅਤੇ Gas Cylinder Tracker ਤੋਂ Month/All ਟੌਗਲ ਹਟਾ ਕੇ ਤਿੰਨਾਂ ਸੈਕਸ਼ਨਾਂ ਨੂੰ ਸਾਫ਼ ਮਹੀਨਾ-ਵਾਰ (‹ Jan 2027 ›) ਰੱਖਿਆ।',
@@ -16047,6 +16054,75 @@
       fileId: 'dincharya_gdrive_file_id',
       linked: 'dincharya_gdrive_linked'
     };
+
+    var GD_EMAIL_KEY_V1294 = 'dincharya_gdrive_email';
+    var GD_NAME_KEY_V1294 = 'dincharya_gdrive_name';
+    var GD_V1294_I18N = {
+      en: { connTitle: 'Connected to Google Drive', expTitle: 'Session Expired — Reconnect', offTitle: 'Not Connected', offSub: 'Connect your Gmail account to enable cloud backup', lastBk: 'Last backup', unknownMail: 'Google account linked', tapRecon: 'Tap Reconnect to resume live sync' },
+      hi: { connTitle: 'Google Drive से कनेक्ट है', expTitle: 'सेशन समाप्त — दोबारा कनेक्ट करें', offTitle: 'कनेक्ट नहीं है', offSub: 'क्लाउड बैकअप के लिए अपना Gmail कनेक्ट करें', lastBk: 'आखिरी बैकअप', unknownMail: 'Google अकाउंट जुड़ा है', tapRecon: 'सिंक चालू रखने के लिए Reconnect दबाएँ' },
+      hinglish: { connTitle: 'Google Drive se Connected hai', expTitle: 'Session Expired — Reconnect karein', offTitle: 'Connected nahi hai', offSub: 'Cloud backup ke liye apna Gmail connect karein', lastBk: 'Last backup', unknownMail: 'Google account linked', tapRecon: 'Live sync ke liye Reconnect dabayein' },
+      te: { connTitle: 'Google Drive కనెక్ట్ అయింది', expTitle: 'సెషన్ ముగిసింది — మళ్లీ కనెక్ట్ చేయండి', offTitle: 'కనెక్ట్ కాలేదు', offSub: 'క్లౌడ్ బ్యాకప్ కోసం మీ Gmail కనెక్ట్ చేయండి', lastBk: 'చివరి బ్యాకప్', unknownMail: 'Google ఖాతా లింక్ అయింది', tapRecon: 'సింక్ కోసం Reconnect నొక్కండి' },
+      gu: { connTitle: 'Google Drive સાથે જોડાયેલ છે', expTitle: 'સેશન સમાપ્ત — ફરી કનેક્ટ કરો', offTitle: 'કનેક્ટ નથી', offSub: 'ક્લાઉડ બેકઅપ માટે તમારું Gmail કનેક્ટ કરો', lastBk: 'છેલ્લો બેકઅપ', unknownMail: 'Google ખાતું જોડાયેલ છે', tapRecon: 'સિંક માટે Reconnect દબાવો' },
+      pa: { connTitle: 'Google Drive ਨਾਲ ਕਨੈਕਟ ਹੈ', expTitle: 'ਸੈਸ਼ਨ ਖਤਮ — ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰੋ', offTitle: 'ਕਨੈਕਟ ਨਹੀਂ ਹੈ', offSub: 'ਕਲਾਊਡ ਬੈਕਅੱਪ ਲਈ ਆਪਣਾ Gmail ਕਨੈਕਟ ਕਰੋ', lastBk: 'ਆਖਰੀ ਬੈਕਅੱਪ', unknownMail: 'Google ਖਾਤਾ ਜੁੜਿਆ ਹੈ', tapRecon: 'ਸਿੰਕ ਲਈ Reconnect ਦਬਾਓ' }
+    };
+    function _gdV1294T() {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      return GD_V1294_I18N[l] || GD_V1294_I18N.en;
+    }
+    var _gdFetchingProfileV1294 = false;
+    async function _gdFetchProfileV1294(token) {
+      if (!token || _gdFetchingProfileV1294) return;
+      _gdFetchingProfileV1294 = true;
+      try {
+        var r = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)', {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        if (!r.ok) return;
+        var j = await r.json();
+        if (j && j.user) {
+          if (j.user.emailAddress) localStorage.setItem(GD_EMAIL_KEY_V1294, j.user.emailAddress);
+          if (j.user.displayName) localStorage.setItem(GD_NAME_KEY_V1294, j.user.displayName);
+          if (typeof renderGDriveCardV82 === 'function') renderGDriveCardV82();
+        }
+      } catch (e) {} finally { _gdFetchingProfileV1294 = false; }
+    }
+    function _gdRenderAccountCardV1294(isConn, isLinked, lastDate, lastTime) {
+      var el = document.getElementById('gdAccountCardV1294');
+      if (!el) return;
+      var t = _gdV1294T();
+      var email = localStorage.getItem(GD_EMAIL_KEY_V1294) || '';
+      var name = localStorage.getItem(GD_NAME_KEY_V1294) || '';
+      var esc = function(s) { return String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+      var metaLine = lastDate ? (t.lastBk + ': ' + esc(lastDate) + (lastTime ? ' • ' + esc(lastTime) : '')) : '';
+      if (isConn) {
+        el.className = 'rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2.5 flex items-start gap-2.5';
+        el.innerHTML =
+          '<span class="mt-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-200 shrink-0"></span>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="text-[11.5px] font-extrabold text-emerald-900">' + t.connTitle + '</div>' +
+            '<div class="text-[11px] font-bold text-emerald-800 truncate">📧 ' + esc(email || name || t.unknownMail) + '</div>' +
+            (metaLine ? '<div class="text-[10px] text-emerald-700 mt-0.5">' + metaLine + '</div>' : '') +
+          '</div>';
+      } else if (isLinked) {
+        el.className = 'rounded-xl border-2 border-amber-300 bg-amber-50 px-3 py-2.5 flex items-start gap-2.5';
+        el.innerHTML =
+          '<span class="mt-1 w-2.5 h-2.5 rounded-full bg-amber-500 ring-4 ring-amber-200 shrink-0"></span>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="text-[11.5px] font-extrabold text-amber-900">' + t.expTitle + '</div>' +
+            (email ? '<div class="text-[11px] font-bold text-amber-800 truncate">📧 ' + esc(email) + '</div>' : '') +
+            '<div class="text-[10px] text-amber-700 mt-0.5">' + (metaLine || t.tapRecon) + '</div>' +
+          '</div>';
+      } else {
+        el.className = 'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 flex items-start gap-2.5';
+        el.innerHTML =
+          '<span class="mt-1 w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="text-[11.5px] font-extrabold text-slate-800">' + t.offTitle + '</div>' +
+            '<div class="text-[10.5px] text-slate-500 mt-0.5">' + t.offSub + '</div>' +
+          '</div>';
+      }
+    }
+
     var GD_BACKUP_FILENAME_V82 = 'dincharya-backup.json';
     var GD_SCOPE_V82 = 'https://www.googleapis.com/auth/drive.appdata';
 
@@ -16118,7 +16194,13 @@
       var lastDate = localStorage.getItem(GD_KEYS_V82.lastDate);
       var lastTime = localStorage.getItem(GD_KEYS_V82.lastTime);
       var today = (typeof TODAY_STR !== 'undefined') ? TODAY_STR : new Date().toISOString().slice(0, 10);
-      if (_gdHasValidToken()) {
+      var _gdIsConn1294 = _gdHasValidToken();
+      var _gdIsLinked1294 = (localStorage.getItem(GD_KEYS_V82.linked) === '1' || !!lastDate);
+      if (_gdIsConn1294 && !localStorage.getItem(GD_EMAIL_KEY_V1294)) {
+        _gdFetchProfileV1294(localStorage.getItem(GD_KEYS_V82.token));
+      }
+      _gdRenderAccountCardV1294(_gdIsConn1294, _gdIsLinked1294, lastDate, lastTime);
+      if (_gdIsConn1294) {
         if (badge) { badge.textContent = (lastDate === today) ? t.doneToday : t.conn; badge.className = 'shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold'; }
         if (disc) disc.classList.remove('hidden');
         if (connLbl) connLbl.textContent = t.reconnect;
@@ -16155,6 +16237,8 @@
       localStorage.removeItem(GD_KEYS_V82.token);
       localStorage.removeItem(GD_KEYS_V82.tokenExp);
       localStorage.removeItem(GD_KEYS_V82.linked);
+          localStorage.removeItem(GD_EMAIL_KEY_V1294);
+          localStorage.removeItem(GD_NAME_KEY_V1294);
       if (typeof showToast === 'function') showToast(_gdT().disconnected);
       renderGDriveCardV82();
     }
@@ -16200,6 +16284,7 @@
             if (resp && resp.access_token) {
               localStorage.setItem(GD_KEYS_V82.token, resp.access_token);
             localStorage.setItem(GD_KEYS_V82.linked, '1');
+              _gdFetchProfileV1294(resp.access_token);
               localStorage.setItem(GD_KEYS_V82.tokenExp, String(Date.now() + Number(resp.expires_in || 3500) * 1000));
               renderGDriveCardV82();
               if (typeof onReady === 'function') onReady();
@@ -17027,7 +17112,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.29.3';
+    var APP_VERSION = '1.29.4';
 
 
 
@@ -17278,7 +17363,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
+            { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
+        { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
         { h: 'v1.29.2 — Polished Prev/Next & Month Pill Buttons', p: 'Upgraded Prev/Next pagination buttons and month-switcher arrows with crisp teal pill styling, page-indicator badges, tactile tap feedback, and full Light/Dark mode contrast.' },
         { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
         { h: 'v1.29.0 — Home Tab, Month Selectors & Split Total Tabs', p: 'Removed Home search Examples chips; removed inner scroll on Monthly Budget Expenses; added independent Month-wise Calendar selectors to Monthly Budget, Utility Bills (with All toggle), and Gas Cylinder Tracker; renamed Today nav tab to Home; split Monthly Total Expenses into separate Monthly Budget, Utility Bills, and Gas Cylinder tabs.' },
@@ -17400,7 +17486,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
+            { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
+        { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
         { h: 'v1.29.2 — Polished Prev/Next & Month Pill Buttons', p: 'Upgraded Prev/Next pagination buttons and month-switcher arrows with crisp teal pill styling, page-indicator badges, tactile tap feedback, and full Light/Dark mode contrast.' },
         { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
         { h: 'v1.29.0 — Home Tab, Month Selectors & Split Total Tabs', p: 'Removed Home search Examples chips; removed inner scroll on Monthly Budget Expenses; added independent Month-wise Calendar selectors to Monthly Budget, Utility Bills (with All toggle), and Gas Cylinder Tracker; renamed Today nav tab to Home; split Monthly Total Expenses into separate Monthly Budget, Utility Bills, and Gas Cylinder tabs.' },
