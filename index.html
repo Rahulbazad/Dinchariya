@@ -2090,7 +2090,7 @@
               </div>
               <p id="aboutSubV110" class="text-[11px] text-slate-500">Offline-first daily routine & family tracker</p>
             </div>
-            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.25.0</span>
+            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.26.1</span>
           </div>
 
           <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
@@ -2114,9 +2114,9 @@
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.25.0)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
+              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.26.1)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
               <a id="aboutCallLinkV110" href="tel:+919812367557" class="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[10.5px] font-bold text-center transition">Call</a>
-              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.25.0)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
+              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.26.1)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
             </div>
           </div>
         </div>
@@ -2525,6 +2525,29 @@
             <div id="fbExpList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
           </div>
 
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 data-fam-i="billsH" class="text-xs font-bold text-slate-900">Utility & Monthly Bills</h3>
+            <div class="space-y-2">
+              <input type="text" id="fBillName" placeholder="Electricity / Wi-Fi / Water / Rent" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-medium" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" id="fBillAmt" oninput="updateBillCyclePreviewV151()" placeholder="₹ Amount" class="w-full min-w-0 h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" />
+                <input type="date" id="fBillDate" onchange="updateBillCyclePreviewV151()" class="w-full min-w-0 h-10 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
+              </div>
+              <select id="fBillCycleV151" onchange="updateBillCyclePreviewV151()" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-semibold text-slate-700">
+                <option value="1">1 Month (Monthly)</option>
+                <option value="2">2 Months (Bi-monthly — e.g. Electricity)</option>
+                <option value="3">3 Months (Quarterly — e.g. Wi-Fi)</option>
+                <option value="6">6 Months (Half-yearly)</option>
+                <option value="12">12 Months (Yearly)</option>
+              </select>
+              <div id="fBillCyclePreviewV151" class="hidden text-[10.5px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5"></div>
+            </div>
+            <button type="button" id="fBillAddBtn" class="w-full h-9 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Bill</button>
+            <div id="fBillSummaryV1100" class="hidden grid grid-cols-3 gap-1.5 text-center text-[10.5px] font-bold"></div>
+            <div id="fBillList" class="space-y-1.5"></div>
+            <div id="fBillPagerV1912" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-slate-100"></div>
+          </div>
+
           <!-- v130: Dedicated Gas Cylinder Lifecycle Tracker -->
           <div id="gasCylinderCardV130" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
@@ -2630,28 +2653,6 @@
             </details>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-            <h3 data-fam-i="billsH" class="text-xs font-bold text-slate-900">Utility & Monthly Bills</h3>
-            <div class="space-y-2">
-              <input type="text" id="fBillName" placeholder="Electricity / Wi-Fi / Water / Rent" class="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-medium" />
-              <div class="grid grid-cols-2 gap-2">
-                <input type="number" id="fBillAmt" oninput="updateBillCyclePreviewV151()" placeholder="₹ Amount" class="w-full min-w-0 h-10 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs font-bold" />
-                <input type="date" id="fBillDate" onchange="updateBillCyclePreviewV151()" class="w-full min-w-0 h-10 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs" />
-              </div>
-              <select id="fBillCycleV151" onchange="updateBillCyclePreviewV151()" class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 text-xs font-semibold text-slate-700">
-                <option value="1">1 Month (Monthly)</option>
-                <option value="2">2 Months (Bi-monthly — e.g. Electricity)</option>
-                <option value="3">3 Months (Quarterly — e.g. Wi-Fi)</option>
-                <option value="6">6 Months (Half-yearly)</option>
-                <option value="12">12 Months (Yearly)</option>
-              </select>
-              <div id="fBillCyclePreviewV151" class="hidden text-[10.5px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5"></div>
-            </div>
-            <button type="button" id="fBillAddBtn" class="w-full h-9 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Bill</button>
-            <div id="fBillSummaryV1100" class="hidden grid grid-cols-3 gap-1.5 text-center text-[10.5px] font-bold"></div>
-            <div id="fBillList" class="space-y-1.5"></div>
-            <div id="fBillPagerV1912" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-slate-100"></div>
-          </div>
         </div>
 
         <!-- SUB-TAB 2: PARENTS & HEALTH CARE HUB -->
@@ -4410,10 +4411,22 @@
           </div>
         </div>
 
+                <!-- v1.26.0: Quick Drawer Shortcuts (Addresses & Holidays) -->
+        <div class="px-3 pb-2 space-y-1 shrink-0 border-t border-slate-100 pt-2">
+          <button type="button" id="drwAddrBtnV1260" onclick="openModalFromDrawerV1260('addr')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <span class="text-sm shrink-0">📍</span>
+            <span id="drwAddrLblV1260">Saved Addresses</span>
+          </button>
+          <button type="button" id="drwHolBtnV1260" onclick="openModalFromDrawerV1260('hol')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-slate-800 text-xs font-semibold transition text-left">
+            <span class="text-sm shrink-0">🗓️</span>
+            <span id="drwHolLblV1260">Gazetted Holidays</span>
+          </button>
+        </div>
+
         <!-- Drawer Footer (v1.1.0: Live Version + Tap to Open About) -->
         <button type="button" id="drawerFooterV110" onclick="openAboutFromDrawerV110()" class="w-full text-left border-t border-slate-100 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0 transition">
           <div class="min-w-0">
-            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.25.0</span></div>
+            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.26.1</span></div>
             <div class="text-[10px] text-slate-400">Offline-First • Private • Tap for About</div>
           </div>
           <span id="drawerLangPill" class="font-bold text-teal-700 shrink-0">हिं</span>
@@ -4427,7 +4440,7 @@
         <div class="px-4 py-3.5 bg-teal-800 text-white flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 id="aboutModalTitleV110" class="text-sm font-extrabold truncate">About Dincharya</h3>
-            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.25.0</p>
+            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.26.1</p>
           </div>
           <button type="button" onclick="closeAboutPolicyModalV110()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" aria-label="Close">×</button>
         </div>
@@ -13556,7 +13569,7 @@
           `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
           `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(x.note)}</p><p class="text-[10px] text-slate-400">${esc(x.date)}</p></div>` +
           `<div class="flex items-center gap-2 shrink-0"><span class="font-extrabold text-rose-600">-₹${x.amt}</span>` +
-          `<button type="button" data-fam-del="expenses|${x.id}" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">×</button></div></div>`
+          `<button type="button" onclick="moveExpToBillV1260('${x.id}')" class="px-1.5 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[9px] font-bold" title="Move to Bills">↘ Bill</button>` + `<button type="button" data-fam-del="expenses|${x.id}" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">×</button></div></div>`
         ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No expenses logged this month — full budget intact!</p>';
       }
 
@@ -13609,7 +13622,7 @@
             `<div class="min-w-0"><p class="font-bold ${b.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(b.name)}</p>` +
             `<p class="text-[10px] ${!b.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-400'}">₹${b.amt || 0}${(b.cycleMonths && b.cycleMonths > 1) ? ` • ${b.cycleMonths}m (~₹${Math.round((b.amt || 0) / b.cycleMonths)}/mo)` : ''} • ${esc(b.date || '')}${b.payMode ? ` • ${esc(b.payMode)}` : ''}${(b.cycleMonths && b.cycleMonths > 1 && typeof _addMonthsV151 === 'function') ? ` • Next: ${_addMonthsV151(b.date, b.cycleMonths)}` : ''}${!b.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
             `<div class="flex items-center gap-1 shrink-0">${b.paid ? `<button type="button" onclick="cyclePaidByV1140('bills','${b.id}')" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200" title="Tap to change who paid">👤 ${esc(b.paidBy || 'UPI')}</button><a href="${typeof buildPaymentReceiptUrlV1140==='function'?buildPaymentReceiptUrlV1140(b):'#'}" target="_blank" rel="noopener noreferrer" onclick="if(!this.href||this.href.endsWith('#')){sendPaymentReceiptWAV1140('bills','${b.id}');return false;}" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center" title="Send WA Receipt">WA</a>` : ''}<button type="button" data-fam-tog="bills|${b.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${b.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${b.paid ? 'Paid ✓' : 'Pay'}</button>` +
-            `<button type="button" data-fam-del="bills|${b.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
+            `<button type="button" onclick="moveBillToExpV1260('${b.id}')" class="px-1.5 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[9px] font-bold" title="Move to Budget Expenses">↗ Exp</button>` + `<button type="button" data-fam-del="bills|${b.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No recurring bills added yet.</p>';
       }
 
@@ -14047,6 +14060,7 @@
               'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
               'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
               'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।',
+              'v1.26.0: साइड मेन्यू में Saved Addresses व Gazetted Holidays शॉर्टकट जोड़े गए; Monthly Budget खर्च और Utility Bills के बीच 1-टैप Move (↘ Bill / ↗ Exp) + 6-सेकंड Undo बार जोड़ा गया।',
               'v1.25.0: Saved Addresses में PIN को City/State से ऊपर रखा गया, पतों के लिए Prev/Next कैरोसेल, प्रॉपर Delete कन्फर्मेशन पॉपअप, Edit पर ऑटो स्क्रॉल/फोकस, और Today सर्च में Addresses, Holidays व Security पेज जोड़े गए।',
               'v1.24.0: पते में अलग City, State (36 राज्य/UT) व 6-अंक PIN फ़ील्ड और लाइव ऑटो-सजेशन (RO→Rohtak) जोड़े गए; Holidays में 1 Jan को Restricted/Optional टैग, Sync बटन स्पिन एनीमेशन, और सभी पॉपअप के ऊपर टोस्ट फिक्स किया गया।',
               'v1.23.0: Settings में Saved Addresses (मल्टीपल पते, Copy व WhatsApp शेयर) और India Gazetted Holidays 2027 (नया साल आने पर ऑनलाइन ऑटो-सिंक + प्रमुख त्योहारों पर वन-टाइम विश पॉपअप) जोड़े गए।',
@@ -14170,6 +14184,7 @@
               'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
               'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
               'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).',
+              'v1.26.0: Added Saved Addresses & Gazetted Holidays shortcuts to the side menu; added 1-tap Move (↘ Bill / ↗ Exp) with a 6-second Undo bar between Monthly Budget Expenses and Utility Bills.',
               'v1.25.0: Moved PIN Code above City/State, added Prev/Next carousel for saved addresses, proper Delete confirmation popup, auto scroll/focus to form on Edit, and indexed Addresses, Holidays & Security in Today Quick Search.',
               'v1.24.0: Added separate City, State (all 36 States/UTs), and 6-digit PIN fields with live auto-suggestions (e.g. RO→Rohtak) & optional online PIN auto-fill; tagged Jan 1 as Restricted/Optional in Holidays; fixed Sync button spin animation and toast z-index above modals.',
               'v1.23.0: Added Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and India Gazetted Holidays 2027 (auto-syncs online when the year changes + one-time major festival wish popup) in Settings.',
@@ -14306,6 +14321,7 @@
               'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
               'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
               'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).',
+              'v1.26.0: Side menu mein Saved Addresses & Gazetted Holidays shortcuts jode gaye; Monthly Budget Expenses aur Utility Bills ke beech 1-tap Move (↘ Bill / ↗ Exp) + Undo bar add kiya gaya.',
               'v1.25.0: PIN ko City/State se upar rakha gaya, addresses ke liye Prev/Next carousel, proper Delete confirmation popup, Edit par auto scroll/focus, aur Today search mein Addresses, Holidays & Security add kiye gaye.',
               'v1.24.0: Address mein alag City, State (36 States/UTs) aur 6-digit PIN fields + live auto-suggestions (RO→Rohtak) jode gaye; Holidays mein 1 Jan Restricted/Optional tag, Sync button spin animation, aur modals ke upar toast fix kiya gaya.',
               'v1.23.0: Settings mein Saved Addresses (multiple addresses, Copy & WhatsApp share) aur India Gazetted Holidays 2027 (year change par auto online sync + major festival wish popup) jode gaye.',
@@ -14453,6 +14469,7 @@
               'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
               'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
               'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.',
+              'v1.26.0: సైడ్ మెనూలో Saved Addresses & Gazetted Holidays షార్ట్‌కట్‌లు; Monthly Budget మరియు Utility Bills మధ్య 1-ట్యాప్ Move (↘ Bill / ↗ Exp) + Undo బార్ జోడించాము.',
               'v1.25.0: PIN ను City/State పైన పెట్టాము, చిరునామాలకు Prev/Next క్యారోసెల్, Delete కన్ఫర్మేషన్ పాప్‌అప్, Edit పై ఆటో స్క్రోల్/ఫోకస్, మరియు Today సెర్చ్‌లో Addresses, Holidays & Security జోడించాము.',
               'v1.24.0: చిరునామాలో వేరుగా City, State (36 రాష్ట్రాలు/UTలు) & 6-అంకెల PIN, లైవ్ ఆటో-సజెషన్లు; Holidays లో Jan 1 Restricted/Optional ట్యాగ్, Sync బటన్ స్పిన్ యానిమేషన్ మరియు మోడల్స్ పైన టోస్ట్ ఫిక్స్ చేశాము.',
               'v1.23.0: Settings లో Saved Addresses (బహుళ చిరునామాలు, Copy & WhatsApp షేర్) మరియు India Gazetted Holidays 2027 (సంవత్సరం మారగానే ఆటో ఆన్‌లైన్ సింక్ + పండుగ శుభాకాంక్షల పాప్‌అప్) జోడించాము.',
@@ -14543,6 +14560,7 @@
               'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
               'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
               'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.',
+              'v1.26.0: સાઇડ મેનૂમાં Saved Addresses અને Gazetted Holidays શોર્ટકટ; Monthly Budget અને Utility Bills વચ્ચે 1-ટેપ Move (↘ Bill / ↗ Exp) + Undo બાર ઉમેર્યું.',
               'v1.25.0: PIN ને City/State ઉપર મૂક્યો, સરનામાં માટે Prev/Next કેરોસેલ, Delete કન્ફર્મેશન પોપઅપ, Edit પર ઓટો સ્ક્રોલ/ફોકસ, અને Today સર્ચમાં Addresses, Holidays અને Security ઉમેર્યા.',
               'v1.24.0: સરનામામાં અલગ City, State (36 રાજ્યો/UT) અને 6-અંકનો PIN, લાઇવ ઓટો-સજેશન; Holidays માં 1 Jan Restricted/Optional ટેગ, Sync બટન સ્પિન એનિમેશન અને મોડલ્સ ઉપર ટોસ્ટ ફિક્સ કર્યું.',
               'v1.23.0: Settings માં Saved Addresses (બહુવિધ સરનામાં, Copy અને WhatsApp શેર) અને India Gazetted Holidays 2027 (નવા વર્ષે ઓટો ઓનલાઇન સિંક + તહેવાર શુભેચ્છા પોપઅપ) ઉમેર્યા.',
@@ -14621,6 +14639,7 @@
               'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
               'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
               'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।',
+              'v1.26.0: ਸਾਈਡ ਮੈਨੂ ਵਿੱਚ Saved Addresses ਤੇ Gazetted Holidays ਸ਼ਾਰਟਕੱਟ; Monthly Budget ਅਤੇ Utility Bills ਵਿਚਕਾਰ 1-ਟੈਪ Move (↘ Bill / ↗ Exp) + Undo ਬਾਰ ਜੋੜਿਆ।',
               'v1.25.0: PIN ਨੂੰ City/State ਉੱਤੇ ਰੱਖਿਆ, ਪਤਿਆਂ ਲਈ Prev/Next ਕੈਰੋਸੈਲ, Delete ਪੁਸ਼ਟੀ ਪੌਪਅੱਪ, Edit ਤੇ ਆਟੋ ਸਕ੍ਰੋਲ/ਫੋਕਸ, ਅਤੇ Today ਸਰਚ ਵਿੱਚ Addresses, Holidays ਤੇ Security ਜੋੜੇ।',
               'v1.24.0: ਪਤੇ ਵਿੱਚ ਵੱਖਰੇ City, State (36 ਰਾਜ/UT) ਤੇ 6-ਅੰਕੀ PIN, ਲਾਈਵ ਆਟੋ-ਸੁਝਾਅ; Holidays ਵਿੱਚ 1 Jan Restricted/Optional ਟੈਗ, Sync ਬਟਨ ਸਪਿਨ ਐਨੀਮੇਸ਼ਨ ਤੇ ਮੋਡਲਜ਼ ਉੱਤੇ ਟੋਸਟ ਫਿਕਸ ਕੀਤਾ।',
               'v1.23.0: Settings ਵਿੱਚ Saved Addresses (ਕਈ ਪਤੇ, Copy ਤੇ WhatsApp ਸ਼ੇਅਰ) ਅਤੇ India Gazetted Holidays 2027 (ਸਾਲ ਬਦਲਣ ਤੇ ਆਟੋ ਆਨਲਾਈਨ ਸਿੰਕ + ਤਿਉਹਾਰ ਵਧਾਈ ਪੌਪਅੱਪ) ਜੋੜੇ ਗਏ।',
@@ -16688,7 +16707,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.25.0';
+    var APP_VERSION = '1.26.1';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16935,7 +16954,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.25.0 — Address Carousel, Delete Popup, PIN-First Form & Quick Search Sync', p: 'Moved PIN Code above City/State; switched saved addresses list to a Prev/Next carousel; added a proper Delete confirmation modal; auto-scrolls & focuses the form on Edit; added Saved Addresses, Gazetted Holidays, Security & live saved addresses to Today Quick Search.' },
+            { h: 'v1.26.0 — Drawer Shortcuts & 1-Tap Budget ↔ Bills Move with Undo', p: 'Added Saved Addresses and Gazetted Holidays shortcuts directly in the side menu; added 1-tap Move buttons (↘ Bill / ↗ Exp) between Monthly Budget Expenses and Utility Bills with a 6-second Undo bar and live total sync.' },
+        { h: 'v1.25.0 — Address Carousel, Delete Popup, PIN-First Form & Quick Search Sync', p: 'Moved PIN Code above City/State; switched saved addresses list to a Prev/Next carousel; added a proper Delete confirmation modal; auto-scrolls & focuses the form on Edit; added Saved Addresses, Gazetted Holidays, Security & live saved addresses to Today Quick Search.' },
         { h: 'v1.24.0 — City/State/PIN Auto-Suggestions, Sync Animation & Toast Fix', p: 'Added separate City, State (all 36 Indian States/UTs), and 6-digit PIN fields with custom autocomplete dropdowns and optional online PIN auto-fill in Saved Addresses; added Jan 1 (Restricted/Optional) to Holidays; fixed Holiday Sync button spin/loading state; raised toast z-index above all modals; fixed Gujarati/Punjabi Calendar sub-tab labels.' },
         { h: 'v1.23.0 — Saved Addresses & Auto-Sync Gazetted Holidays', p: 'Added Settings → Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and Settings → Gazetted Holidays (2027 DoPT list offline, automatic online sync on year rollover, and one-time major festival wish popup with Share Wish button) in all 6 languages.' },
         { h: 'v1.22.0 — One-Time Happy New Year Greeting Popup', p: 'Added a festive one-time Happy New Year popup from Dincharya Assistant (active Jan 1–7 each year) in all 6 languages; once skipped or closed, it will not reappear for that year.' },
@@ -17049,7 +17069,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.25.0 — Address Carousel, Delete Popup, PIN-First Form & Quick Search Sync', p: 'Moved PIN Code above City/State; switched saved addresses list to a Prev/Next carousel; added a proper Delete confirmation modal; auto-scrolls & focuses the form on Edit; added Saved Addresses, Gazetted Holidays, Security & live saved addresses to Today Quick Search.' },
+            { h: 'v1.26.0 — Drawer Shortcuts & 1-Tap Budget ↔ Bills Move with Undo', p: 'Added Saved Addresses and Gazetted Holidays shortcuts directly in the side menu; added 1-tap Move buttons (↘ Bill / ↗ Exp) between Monthly Budget Expenses and Utility Bills with a 6-second Undo bar and live total sync.' },
+        { h: 'v1.25.0 — Address Carousel, Delete Popup, PIN-First Form & Quick Search Sync', p: 'Moved PIN Code above City/State; switched saved addresses list to a Prev/Next carousel; added a proper Delete confirmation modal; auto-scrolls & focuses the form on Edit; added Saved Addresses, Gazetted Holidays, Security & live saved addresses to Today Quick Search.' },
         { h: 'v1.24.0 — City/State/PIN Auto-Suggestions, Sync Animation & Toast Fix', p: 'Added separate City, State (all 36 Indian States/UTs), and 6-digit PIN fields with custom autocomplete dropdowns and optional online PIN auto-fill in Saved Addresses; added Jan 1 (Restricted/Optional) to Holidays; fixed Holiday Sync button spin/loading state; raised toast z-index above all modals; fixed Gujarati/Punjabi Calendar sub-tab labels.' },
         { h: 'v1.23.0 — Saved Addresses & Auto-Sync Gazetted Holidays', p: 'Added Settings → Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and Settings → Gazetted Holidays (2027 DoPT list offline, automatic online sync on year rollover, and one-time major festival wish popup with Share Wish button) in all 6 languages.' },
         { h: 'v1.22.0 — One-Time Happy New Year Greeting Popup', p: 'Added a festive one-time Happy New Year popup from Dincharya Assistant (active Jan 1–7 each year) in all 6 languages; once skipped or closed, it will not reappear for that year.' },
@@ -22448,7 +22469,7 @@
         <button type="button" onclick="closeAddrModalV1230()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0" aria-label="Close">✕</button>
       </div>
       <div id="addrModalBodyV1250" class="p-4 overflow-y-auto space-y-3 flex-1">
-        <div id="addrFormCardV1250" class="bg-slate-50 rounded-2xl border border-slate-200 p-3 space-y-2">
+        <div id="addrFormCardV1250" class="bg-slate-50 rounded-2xl border border-slate-200 p-3 space-y-2 overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <p id="addrFormHeadingV1230" class="text-xs font-bold text-slate-800">Add New Address</p>
             <button type="button" id="addrCancelEditV1230" onclick="resetAddrFormV1230()" class="hidden text-[10px] font-bold text-slate-500 hover:text-slate-700">Cancel</button>
@@ -22460,13 +22481,13 @@
           </div>
           <input type="text" id="addrLabelV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Label (e.g. Home, Office)">
           <textarea id="addrFullV1230" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Complete address (House/Flat, Street, Area, City, PIN)"></textarea>
-          <div class="flex gap-2">
-            <input type="text" id="addrPinV1240" inputmode="numeric" maxlength="6" oninput="onAddrPinInputV1240()" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 tracking-wider" placeholder="PIN Code (6 digits)">
-            <button type="button" id="addrPinFillBtnV1240" onclick="lookupPinV1240(true)" class="shrink-0 px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-bold">PIN → City</button>
+          <div class="flex items-center gap-2 w-full min-w-0">
+            <input type="text" id="addrPinV1240" inputmode="numeric" maxlength="6" oninput="onAddrPinInputV1240()" class="flex-1 min-w-0 w-0 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 tracking-wide" placeholder="PIN (6 digits)">
+            <button type="button" id="addrPinFillBtnV1240" onclick="lookupPinV1240(true)" class="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-bold">PIN → City</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="relative">
-              <input type="text" id="addrCityV1240" autocomplete="off" oninput="onAddrCityInputV1240()" onfocus="onAddrCityInputV1240()" onblur="setTimeout(function(){hideAddrSugV1240('addrCitySugV1240')},180)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="City (e.g. Rohtak)">
+              <input type="text" id="addrCityV1240" autocomplete="off" oninput="onAddrCityInputV1240()" onfocus="onAddrCityInputV1240()" onblur="setTimeout(function(){hideAddrSugV1240('addrCitySugV1240')},180)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="City">
               <div id="addrCitySugV1240" class="hidden absolute left-0 right-0 top-full mt-1 max-h-40 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-30 divide-y divide-slate-100"></div>
             </div>
             <div class="relative">
@@ -22476,7 +22497,7 @@
           </div>
           <input type="text" id="addrLandmarkV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Landmark (optional)">
           <input type="url" id="addrMapV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Google Maps link (optional)">
-          <input type="text" id="addrContactV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Contact Name / Phone (optional)">
+          <input type="text" id="addrContactV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Contact / Phone (opt.)">
           <button type="button" id="addrSaveBtnV1230" onclick="saveAddressV1230()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Save Address</button>
         </div>
         <div id="addrListV1230" class="space-y-2.5"></div>
@@ -22539,7 +22560,7 @@
         manage: 'Manage', modalTitle: 'Saved Addresses', privacy: 'Stored locally on your device',
         addHead: 'Add New Address', editHead: 'Edit Address', cancel: 'Cancel',
         phLabel: 'Label (e.g. Home, Office)', phFull: 'Complete address (House/Flat, Street, Area, City, PIN)',
-        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact Name / Phone (optional)',
+        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact / Phone (opt.)',
         save: 'Save Address', update: 'Update Address', copy: 'Copy', share: 'WhatsApp',
         edit: 'Edit', del: 'Delete', sure: 'Sure?', defBadge: 'Default', setDef: 'Set Default',
         empty: 'No saved addresses yet. Add your home or office address above!',
@@ -22565,7 +22586,7 @@
         manage: 'Manage', modalTitle: 'Saved Addresses', privacy: 'Sirf aapke phone mein locally saved',
         addHead: 'Naya Address Jodein', editHead: 'Address Edit Karein', cancel: 'Cancel',
         phLabel: 'Label (jaise Home, Office)', phFull: 'Poora address (House/Flat, Street, Area, City, PIN)',
-        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact Name / Phone (optional)',
+        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact / Phone (opt.)',
         save: 'Address Save Karein', update: 'Update Karein', copy: 'Copy', share: 'WhatsApp',
         edit: 'Edit', del: 'Delete', sure: 'Pakka?', defBadge: 'Default', setDef: 'Default Banayein',
         empty: 'Abhi koi address saved nahi hai. Upar apna Home ya Office address jodein!',
@@ -23161,9 +23182,9 @@
     };
 
     var V1240_ADDR_I18N = {
-      en: { phCity: 'City (e.g. Rohtak)', phState: 'State / UT', phPin: 'PIN Code (6 digits)', pinBtn: 'PIN → City', pinInvalid: 'Enter a valid 6-digit PIN code.', pinOk: 'City & State filled from PIN!', pinFail: 'PIN lookup unavailable offline.', optTag: 'Optional / Restricted', syncingBtn: 'Syncing...' },
-      hi: { phCity: 'शहर (जैसे Rohtak)', phState: 'राज्य / UT', phPin: 'पिनकोड (6 अंक)', pinBtn: 'PIN → शहर', pinInvalid: 'सही 6-अंक का पिनकोड लिखें।', pinOk: 'PIN से शहर व राज्य भर गया!', pinFail: 'ऑफ़लाइन में PIN खोज उपलब्ध नहीं।', optTag: 'ऐच्छिक / Restricted', syncingBtn: 'सिंक...' },
-      hinglish: { phCity: 'City (jaise Rohtak)', phState: 'State / UT', phPin: 'PIN Code (6 digits)', pinBtn: 'PIN → City', pinInvalid: 'Sahi 6-digit PIN likhein.', pinOk: 'PIN se City & State fill ho gaya!', pinFail: 'Offline mein PIN lookup nahi ho saka.', optTag: 'Optional / Restricted', syncingBtn: 'Syncing...' },
+      en: { phCity: 'City', phState: 'State / UT', phPin: 'PIN Code (6 digits)', pinBtn: 'PIN → City', pinInvalid: 'Enter a valid 6-digit PIN code.', pinOk: 'City & State filled from PIN!', pinFail: 'PIN lookup unavailable offline.', optTag: 'Optional / Restricted', syncingBtn: 'Syncing...' },
+      hi: { phCity: 'शहर', phState: 'राज्य / UT', phPin: 'पिनकोड (6 अंक)', pinBtn: 'PIN → शहर', pinInvalid: 'सही 6-अंक का पिनकोड लिखें।', pinOk: 'PIN से शहर व राज्य भर गया!', pinFail: 'ऑफ़लाइन में PIN खोज उपलब्ध नहीं।', optTag: 'ऐच्छिक / Restricted', syncingBtn: 'सिंक...' },
+      hinglish: { phCity: 'City', phState: 'State / UT', phPin: 'PIN Code (6 digits)', pinBtn: 'PIN → City', pinInvalid: 'Sahi 6-digit PIN likhein.', pinOk: 'PIN se City & State fill ho gaya!', pinFail: 'Offline mein PIN lookup nahi ho saka.', optTag: 'Optional / Restricted', syncingBtn: 'Syncing...' },
       te: { phCity: 'నగరం (ఉదా: Hyderabad)', phState: 'రాష్ట్రం / UT', phPin: 'PIN కోడ్ (6 అంకెలు)', pinBtn: 'PIN → నగరం', pinInvalid: 'సరైన 6-అంకెల PIN కోడ్ నమోదు చేయండి.', pinOk: 'PIN నుండి నగరం & రాష్ట్రం నింపబడింది!', pinFail: 'ఆఫ్‌లైన్‌లో PIN శోధన అందుబాటులో లేదు.', optTag: 'ఐచ్ఛికం / Restricted', syncingBtn: 'సింక్...' },
       gu: { phCity: 'શહેર (દા.ત. Surat)', phState: 'રાજ્ય / UT', phPin: 'PIN કોડ (6 અંક)', pinBtn: 'PIN → શહેર', pinInvalid: 'સાચો 6-અંકનો PIN લખો.', pinOk: 'PIN થી શહેર અને રાજ્ય ભરાયું!', pinFail: 'ઓફલાઇનમાં PIN શોધ ઉપલબ્ધ નથી.', optTag: 'વૈકલ્પિક / Restricted', syncingBtn: 'સિંક...' },
       pa: { phCity: 'ਸ਼ਹਿਰ (ਜਿਵੇਂ Ludhiana)', phState: 'ਰਾਜ / UT', phPin: 'PIN ਕੋਡ (6 ਅੰਕ)', pinBtn: 'PIN → ਸ਼ਹਿਰ', pinInvalid: 'ਸਹੀ 6-ਅੰਕੀ PIN ਦਰਜ ਕਰੋ।', pinOk: 'PIN ਤੋਂ ਸ਼ਹਿਰ ਤੇ ਰਾਜ ਭਰਿਆ ਗਿਆ!', pinFail: 'ਆਫ਼ਲਾਈਨ ਵਿੱਚ PIN ਖੋਜ ਉਪਲਬਧ ਨਹੀਂ।', optTag: 'ਵਿਕਲਪਿਕ / Restricted', syncingBtn: 'ਸਿੰਕ...' }
@@ -23703,6 +23724,151 @@
           setTimeout(function() { if (typeof window.openHolModalV1230 === 'function') window.openHolModalV1230(); }, 80);
         }
       };
+    }
+  </script>
+
+
+  <!-- v1.26.0: Undo Bar for 1-Tap Expense ↔ Bill Move -->
+  <div id="moveUndoBarV1260" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[115] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-3 max-w-[92vw]">
+    <span id="moveUndoMsgV1260" class="truncate">Moved!</span>
+    <button type="button" id="moveUndoBtnV1260" onclick="undoLastMoveV1260()" class="px-2.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-black shrink-0">Undo</button>
+  </div>
+
+  <script>
+    var _lastMoveUndoV1260 = null;
+    var _moveUndoTimerV1260 = null;
+
+    var V1260_I18N = {
+      en: { addr: 'Saved Addresses', hol: 'Gazetted Holidays', toBill: 'Moved to Utility Bills!', toExp: 'Moved to Monthly Budget!', undo: 'Undo', undone: 'Restored back!' },
+      hi: { addr: 'सेव किए गए पते', hol: 'राजपत्रित अवकाश', toBill: 'Utility Bills में मूव हुआ!', toExp: 'Monthly Budget में मूव हुआ!', undo: 'Undo', undone: 'वापस पहले जैसा हो गया!' },
+      hinglish: { addr: 'Saved Addresses', hol: 'Gazetted Holidays', toBill: 'Utility Bills mein move ho gaya!', toExp: 'Monthly Budget mein move ho gaya!', undo: 'Undo', undone: 'Wapas pehle jaisa ho gaya!' },
+      te: { addr: 'సేవ్ చేసిన చిరునామాలు', hol: 'ప్రభుత్వ సెలవులు', toBill: 'Utility Bills కు మార్చబడింది!', toExp: 'Monthly Budget కు మార్చబడింది!', undo: 'Undo', undone: 'తిరిగి పునరుద్ధరించబడింది!' },
+      gu: { addr: 'સેવ કરેલા સરનામાં', hol: 'જાહેર રજાઓ', toBill: 'Utility Bills માં મૂવ થયું!', toExp: 'Monthly Budget માં મૂવ થયું!', undo: 'Undo', undone: 'પાછું મૂકી દીધું!' },
+      pa: { addr: 'ਸੇਵ ਕੀਤੇ ਪਤੇ', hol: 'ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ', toBill: 'Utility Bills ਵਿੱਚ ਮੂਵ ਹੋਇਆ!', toExp: 'Monthly Budget ਵਿੱਚ ਮੂਵ ਹੋਇਆ!', undo: 'Undo', undone: 'ਵਾਪਸ ਪਹਿਲਾਂ ਵਾਂਗ ਹੋ ਗਿਆ!' }
+    };
+
+    function _v1260T() {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : 'en';
+      return V1260_I18N[l] || V1260_I18N.en;
+    }
+
+    window.applyDrawerV1260 = function() {
+      var t = _v1260T();
+      var a = document.getElementById('drwAddrLblV1260'); if (a) a.textContent = t.addr;
+      var h = document.getElementById('drwHolLblV1260'); if (h) h.textContent = t.hol;
+      var u = document.getElementById('moveUndoBtnV1260'); if (u) u.textContent = t.undo;
+    };
+
+    window.openModalFromDrawerV1260 = function(which) {
+      if (typeof closeDrawer === 'function') {
+        try { closeDrawer(); } catch (e) {}
+      } else {
+        var sd = document.getElementById('sideDrawer');
+        if (sd) sd.classList.remove('open');
+      }
+      setTimeout(function() {
+        if (which === 'addr' && typeof window.openAddrModalV1230 === 'function') window.openAddrModalV1230();
+        if (which === 'hol' && typeof window.openHolModalV1230 === 'function') window.openHolModalV1230();
+      }, 120);
+    };
+
+    function _showMoveUndoV1260(msg) {
+      var bar = document.getElementById('moveUndoBarV1260');
+      var mEl = document.getElementById('moveUndoMsgV1260');
+      var bEl = document.getElementById('moveUndoBtnV1260');
+      if (!bar || !mEl) return;
+      mEl.textContent = msg;
+      if (bEl) bEl.textContent = _v1260T().undo;
+      bar.classList.remove('hidden');
+      if (_moveUndoTimerV1260) clearTimeout(_moveUndoTimerV1260);
+      _moveUndoTimerV1260 = setTimeout(function() {
+        bar.classList.add('hidden');
+      }, 6000);
+    }
+
+    function _syncAfterMoveV1260() {
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+      if (typeof window.syncAllLiveTotalsV1110 === 'function') {
+        try { window.syncAllLiveTotalsV1110(); } catch (e) {}
+      }
+    }
+
+    window.moveExpToBillV1260 = function(id) {
+      if (typeof state === 'undefined' || !state.family || !Array.isArray(state.family.expenses)) return false;
+      var idx = state.family.expenses.findIndex(function(x) { return String(x.id) === String(id); });
+      if (idx === -1) return false;
+      var exp = state.family.expenses[idx];
+      var origCopy = JSON.parse(JSON.stringify(exp));
+      var newBillId = 'fbm' + Date.now();
+      var newBill = {
+        id: newBillId,
+        name: exp.note || 'Expense',
+        amt: Number(exp.amt || 0),
+        due: exp.date || (new Date().toISOString().slice(0, 10)),
+        paid: true,
+        paidBy: 'UPI'
+      };
+      state.family.expenses.splice(idx, 1);
+      if (!Array.isArray(state.family.bills)) state.family.bills = [];
+      state.family.bills.push(newBill);
+      _lastMoveUndoV1260 = { dir: 'expToBill', origItem: origCopy, origIdx: idx, createdId: newBillId };
+      _syncAfterMoveV1260();
+      _showMoveUndoV1260(_v1260T().toBill);
+      return true;
+    };
+
+    window.moveBillToExpV1260 = function(id) {
+      if (typeof state === 'undefined' || !state.family || !Array.isArray(state.family.bills)) return false;
+      var idx = state.family.bills.findIndex(function(b) { return String(b.id) === String(id); });
+      if (idx === -1) return false;
+      var bill = state.family.bills[idx];
+      var origCopy = JSON.parse(JSON.stringify(bill));
+      var newExpId = 'fem' + Date.now();
+      var newExp = {
+        id: newExpId,
+        amt: Number(bill.amt || 0),
+        note: bill.name || 'Bill',
+        date: bill.due || (new Date().toISOString().slice(0, 10))
+      };
+      state.family.bills.splice(idx, 1);
+      if (!Array.isArray(state.family.expenses)) state.family.expenses = [];
+      state.family.expenses.push(newExp);
+      _lastMoveUndoV1260 = { dir: 'billToExp', origItem: origCopy, origIdx: idx, createdId: newExpId };
+      _syncAfterMoveV1260();
+      _showMoveUndoV1260(_v1260T().toExp);
+      return true;
+    };
+
+    window.undoLastMoveV1260 = function() {
+      var u = _lastMoveUndoV1260;
+      if (!u || typeof state === 'undefined' || !state.family) return false;
+      if (u.dir === 'expToBill') {
+        state.family.bills = (state.family.bills || []).filter(function(b) { return String(b.id) !== String(u.createdId); });
+        state.family.expenses.splice(Math.min(u.origIdx, state.family.expenses.length), 0, u.origItem);
+      } else if (u.dir === 'billToExp') {
+        state.family.expenses = (state.family.expenses || []).filter(function(x) { return String(x.id) !== String(u.createdId); });
+        state.family.bills.splice(Math.min(u.origIdx, state.family.bills.length), 0, u.origItem);
+      }
+      _lastMoveUndoV1260 = null;
+      var bar = document.getElementById('moveUndoBarV1260');
+      if (bar) bar.classList.add('hidden');
+      _syncAfterMoveV1260();
+      if (typeof showToast === 'function') showToast(_v1260T().undone);
+      return true;
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() { try { window.applyDrawerV1260(); } catch (e) {} }, 200);
+    });
+    if (typeof setLanguage === 'function' && !setLanguage._v1260Wrapped) {
+      var _origLangV1260 = setLanguage;
+      setLanguage = function() {
+        var r = _origLangV1260.apply(this, arguments);
+        try { window.applyDrawerV1260(); } catch (e) {}
+        return r;
+      };
+      setLanguage._v1260Wrapped = true;
     }
   </script>
 
