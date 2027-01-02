@@ -2067,6 +2067,23 @@
         
 
                 <!-- v1.23.0: Compact Saved Addresses & Gazetted Holidays Card -->
+                <!-- v1.30.0: Share App Link Card (100% Privacy-Safe) -->
+        <div id="shareAppCardV1300" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+          <div class="min-w-0">
+            <h2 id="shareAppTitleV1300" class="text-sm font-bold text-slate-900 flex items-center gap-1.5"><span>📤</span><span id="shareAppTitleTxtV1300">Share App</span></h2>
+            <p id="shareAppSubV1300" class="text-[11px] text-slate-500">Share link with family & friends (no personal data shared)</p>
+          </div>
+          <div id="shareAppUrlV1300" class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-[10.5px] font-mono text-slate-700 truncate select-all">https://dinchariya-assistant.stagiing.workers.dev/</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="shareAppBtnV1300" onclick="shareAppLinkV1300()" class="py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <span>📤</span><span id="shareAppBtnLblV1300">Share App</span>
+            </button>
+            <button type="button" id="copyAppBtnV1300" onclick="copyAppLinkV1300()" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 border border-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>📋</span><span id="copyAppBtnLblV1300">Copy Link</span>
+            </button>
+          </div>
+        </div>
+
         <div id="addrHolCardV1230" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div class="min-w-0">
@@ -4500,6 +4517,10 @@
           <button type="button" id="drwHolBtnV1260" onclick="openModalFromDrawerV1260('hol')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-amber-50 text-slate-800 text-xs font-semibold transition text-left">
             <span class="text-sm shrink-0">🗓️</span>
             <span id="drwHolLblV1260">Gazetted Holidays</span>
+          </button>
+          <button type="button" id="drwShareBtnV1300" onclick="if(typeof closeDrawer==='function')closeDrawer();shareAppLinkV1300();" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+            <span class="text-sm shrink-0">📤</span>
+            <span id="drwShareLblV1300">Share App</span>
           </button>
         </div>
 
@@ -14314,6 +14335,7 @@
               'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
               'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
               'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।',
+              'v1.30.0: Settings और Side Menu में 1-टैप Share App कार्ड (native Share Sheet + Copy Link, 6 भाषाएँ, 100% privacy-safe) जोड़ा गया।',
               'v1.29.4: Google Drive कार्ड में साफ़ रंगीन स्टेटस पैनल (हरा = Connected + Gmail पता, पीला = Session Expired, ग्रे = Not Connected) जोड़ा गया।',
               'v1.29.3: Google Drive कनेक्ट फिक्स — सुरक्षा पॉलिसी (_headers CSP) में accounts.google.com और apis.google.com को अनुमति दी गई ताकि Google Sign-In लोड हो सके।',
               'v1.29.2: Prev / Next पेजिनेशन और Month-switcher (‹ / ›) बटनों को नए teal pill डिज़ाइन (Light/Dark दोनों थीम में साफ कॉन्ट्रास्ट व tap-feedback) के साथ अपग्रेड किया गया।',
@@ -14446,6 +14468,7 @@
               'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
               'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
               'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).',
+              'v1.30.0: Added a privacy-safe Share App card in Settings and Side Menu with 1-tap native Share Sheet and Copy Link fallback (6 languages).',
               'v1.29.4: Added a clear Google Drive account status panel showing Connected (green + Gmail address), Session Expired (amber), or Not Connected (slate) with last backup time.',
               'v1.29.3: Fixed Google Drive Sign-In by allowing accounts.google.com and apis.google.com in _headers CSP (script-src and frame-src).',
               'v1.29.2: Upgraded Prev / Next pagination and Month-switcher (‹ / ›) buttons with polished teal pill styling, page-number badges, and full Light/Dark mode contrast.',
@@ -14591,6 +14614,7 @@
               'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
               'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
               'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).',
+              'v1.30.0: Settings aur Side Menu mein 1-tap Share App card (native Share Sheet + Copy Link, 6 languages, 100% privacy-safe) add kiya gaya.',
               'v1.29.4: Google Drive card mein clear color-coded status panel (Green = Connected + Gmail email, Amber = Session Expired, Slate = Not Connected) add kiya gaya.',
               'v1.29.3: Google Drive connect fix — _headers CSP mein accounts.google.com aur apis.google.com allow kiye gaye taaki Google Sign-In load ho sake.',
               'v1.29.2: Prev / Next pagination aur Month-switcher (‹ / ›) buttons ko naye teal pill design (Light/Dark mode high-contrast) ke saath upgrade kiya gaya.',
@@ -14747,6 +14771,7 @@
               'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
               'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
               'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.',
+              'v1.30.0: Settings మరియు Side Menu లో 1-ట్యాప్ Share App కార్డు (native Share Sheet + Copy Link, 6 భాషలు) జోడించాము.',
               'v1.29.4: Google Drive కార్డ్‌లో స్పష్టమైన స్థితి ప్యానెల్ (ఆకుపచ్చ = Connected + Gmail, పసుపు = Session Expired, గ్రే = Not Connected) జోడించాము.',
               'v1.29.3: Google Drive కనెక్ట్ పరిష్కారం — _headers CSP లో accounts.google.com మరియు apis.google.com ను అనుమతించాము.',
               'v1.29.2: Prev / Next మరియు Month-switcher (‹ / ›) బటన్లను కొత్త teal pill డిజైన్‌తో (Light/Dark మోడ్ కాంట్రాస్ట్‌తో) అప్‌గ్రేడ్ చేశాము.',
@@ -14846,6 +14871,7 @@
               'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
               'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
               'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.',
+              'v1.30.0: Settings અને Side Menu માં 1-ટેપ Share App કાર્ડ (native Share Sheet + Copy Link, 6 ભાષાઓ) ઉમેર્યું.',
               'v1.29.4: Google Drive કાર્ડમાં સ્પષ્ટ રંગીન સ્ટેટસ પેનલ (લીલો = Connected + Gmail, પીળો = Session Expired, ગ્રે = Not Connected) ઉમેરી.',
               'v1.29.3: Google Drive કનેક્ટ ફિક્સ — _headers CSP માં accounts.google.com અને apis.google.com ને મંજૂરી આપી.',
               'v1.29.2: Prev / Next અને Month-switcher (‹ / ›) બટનોને નવી teal pill ડિઝાઇન (Light/Dark મોડ કોન્ટ્રાસ્ટ) સાથે અપગ્રેડ કર્યા.',
@@ -14933,6 +14959,7 @@
               'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
               'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
               'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।',
+              'v1.30.0: Settings ਅਤੇ Side Menu ਵਿੱਚ 1-ਟੈਪ Share App ਕਾਰਡ (native Share Sheet + Copy Link, 6 ਭਾਸ਼ਾਵਾਂ) ਜੋੜਿਆ ਗਿਆ।',
               'v1.29.4: Google Drive ਕਾਰਡ ਵਿੱਚ ਸਾਫ਼ ਰੰਗਦਾਰ ਸਟੇਟਸ ਪੈਨਲ (ਹਰਾ = Connected + Gmail, ਪੀਲਾ = Session Expired, ਗ੍ਰੇ = Not Connected) ਜੋੜਿਆ ਗਿਆ।',
               'v1.29.3: Google Drive ਕਨੈਕਟ ਫਿਕਸ — _headers CSP ਵਿੱਚ accounts.google.com ਅਤੇ apis.google.com ਨੂੰ ਇਜਾਜ਼ਤ ਦਿੱਤੀ ਗਈ।',
               'v1.29.2: Prev / Next ਅਤੇ Month-switcher (‹ / ›) ਬਟਨਾਂ ਨੂੰ ਨਵੇਂ teal pill ਡਿਜ਼ਾਈਨ (Light/Dark ਮੋਡ ਕੰਟ੍ਰਾਸਟ) ਨਾਲ ਅੱਪਗ੍ਰੇਡ ਕੀਤਾ।',
@@ -17112,7 +17139,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.29.4';
+    var APP_VERSION = '1.30.0';
 
 
 
@@ -17363,7 +17390,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
+            { h: 'v1.30.0 — Share App Card & Side Menu Shortcut', p: 'Added a privacy-safe Share App card in Settings and Side Menu featuring live URL preview, 1-tap native Share Sheet, and Copy Link fallback across all 6 languages.' },
+        { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
         { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
         { h: 'v1.29.2 — Polished Prev/Next & Month Pill Buttons', p: 'Upgraded Prev/Next pagination buttons and month-switcher arrows with crisp teal pill styling, page-indicator badges, tactile tap feedback, and full Light/Dark mode contrast.' },
         { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
@@ -17486,7 +17514,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
+            { h: 'v1.30.0 — Share App Card & Side Menu Shortcut', p: 'Added a privacy-safe Share App card in Settings and Side Menu featuring live URL preview, 1-tap native Share Sheet, and Copy Link fallback across all 6 languages.' },
+        { h: 'v1.29.4 — Clear Google Drive Connection Status Card', p: 'Added a prominent color-coded account status panel showing Green (Connected + linked Gmail address), Amber (Session Expired — Reconnect), or Slate (Not Connected) with last backup time across all 6 languages.' },
         { h: 'v1.29.3 — Google Drive Sign-In CSP Fix', p: 'Added https://accounts.google.com and https://apis.google.com to script-src and frame-src in _headers CSP so Google Identity Services loads properly for Google Drive backup.' },
         { h: 'v1.29.2 — Polished Prev/Next & Month Pill Buttons', p: 'Upgraded Prev/Next pagination buttons and month-switcher arrows with crisp teal pill styling, page-indicator badges, tactile tap feedback, and full Light/Dark mode contrast.' },
         { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
@@ -24394,6 +24423,140 @@
       }
       if (typeof showToast === 'function') showToast(_v1270T().deleted);
     };
+  </script>
+
+
+  <script>
+    /* v1.30.0: Share App Link (6/6 languages, 100% privacy-safe) */
+    var V1300_FALLBACK_URL = 'https://dinchariya-assistant.stagiing.workers.dev/';
+    var V1300_I18N = {
+      en: {
+        title: 'Share App',
+        sub: 'Share link with family & friends (no personal data shared)',
+        shareBtn: 'Share App',
+        copyBtn: 'Copy Link',
+        copied: 'App link copied!',
+        copyFail: 'Could not copy link',
+        shareText: 'Try Dincharya Assistant — your smart daily companion for milk, budget, bills, gas & more!'
+      },
+      hi: {
+        title: 'ऐप शेयर करें',
+        sub: 'परिवार और दोस्तों के साथ लिंक शेयर करें (कोई पर्सनल डेटा नहीं जाता)',
+        shareBtn: 'ऐप शेयर करें',
+        copyBtn: 'लिंक कॉपी करें',
+        copied: 'ऐप का लिंक कॉपी हो गया!',
+        copyFail: 'लिंक कॉपी नहीं हो सका',
+        shareText: 'Dincharya Assistant ट्राई करें — दूध, बजट, बिल, गैस और रोज़ाना के कामों के लिए आपका स्मार्ट साथी!'
+      },
+      hinglish: {
+        title: 'App Share Karein',
+        sub: 'Family & doston ke saath link share karein (koi personal data nahi jata)',
+        shareBtn: 'Share App',
+        copyBtn: 'Copy Link',
+        copied: 'App link copy ho gaya!',
+        copyFail: 'Link copy nahi ho saka',
+        shareText: 'Dincharya Assistant try karein — doodh, budget, bills, gas aur daily kaamon ke liye smart saathi!'
+      },
+      te: {
+        title: 'యాప్ షేర్ చేయండి',
+        sub: 'కుటుంబం & స్నేహితులతో లింక్ షేర్ చేయండి (వ్యక్తిగత డేటా పంపబడదు)',
+        shareBtn: 'షేర్ చేయండి',
+        copyBtn: 'లింక్ కాపీ',
+        copied: 'యాప్ లింక్ కాపీ అయింది!',
+        copyFail: 'లింక్ కాపీ కాలేదు',
+        shareText: 'Dincharya Assistant ప్రయత్నించండి — పాలు, బడ్జెట్, బిల్లులు & గ్యాస్ కోసం మీ స్మార్ట్ సహాయకుడు!'
+      },
+      gu: {
+        title: 'એપ શેર કરો',
+        sub: 'પરિવાર અને મિત્રો સાથે લિંક શેર કરો (કોઈ વ્યક્તિગત ડેટા જતો નથી)',
+        shareBtn: 'શેર કરો',
+        copyBtn: 'લિંક કોપી',
+        copied: 'એપ લિંક કોપી થઈ ગઈ!',
+        copyFail: 'લિંક કોપી થઈ શકી નથી',
+        shareText: 'Dincharya Assistant ટ્રાય કરો — દૂધ, બજેટ, બિલ અને ગેસ માટે તમારો સ્માર્ટ સાથી!'
+      },
+      pa: {
+        title: 'ਐਪ ਸ਼ੇਅਰ ਕਰੋ',
+        sub: 'ਪਰਿਵਾਰ ਤੇ ਦੋਸਤਾਂ ਨਾਲ ਲਿੰਕ ਸ਼ੇਅਰ ਕਰੋ (ਕੋਈ ਨਿੱਜੀ ਡੇਟਾ ਨਹੀਂ ਜਾਂਦਾ)',
+        shareBtn: 'ਸ਼ੇਅਰ ਕਰੋ',
+        copyBtn: 'ਲਿੰਕ ਕਾਪੀ',
+        copied: 'ਐਪ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!',
+        copyFail: 'ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ',
+        shareText: 'Dincharya Assistant ਟ੍ਰਾਈ ਕਰੋ — ਦੁੱਧ, ਬਜਟ, ਬਿੱਲ ਅਤੇ ਗੈਸ ਲਈ ਤੁਹਾਡਾ ਸਮਾਰਟ ਸਾਥੀ!'
+      }
+    };
+    function _v1300T() {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : (localStorage.getItem('dincharya_lang_customer') || 'en');
+      return V1300_I18N[l] || V1300_I18N.en;
+    }
+    function _getAppShareUrlV1300() {
+      try {
+        if (typeof location !== 'undefined' && location.origin && /^https?:\/\//.test(location.origin)) {
+          return location.origin + '/';
+        }
+      } catch (e) {}
+      return V1300_FALLBACK_URL;
+    }
+    function renderShareAppCardV1300() {
+      var t = _v1300T();
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('shareAppTitleTxtV1300', t.title);
+      setTxt('shareAppSubV1300', t.sub);
+      setTxt('shareAppBtnLblV1300', t.shareBtn);
+      setTxt('copyAppBtnLblV1300', t.copyBtn);
+      setTxt('drwShareLblV1300', t.shareBtn);
+      setTxt('shareAppUrlV1300', _getAppShareUrlV1300());
+    }
+    function copyAppLinkV1300() {
+      var url = _getAppShareUrlV1300();
+      var t = _v1300T();
+      var fallbackCopy = function() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (typeof showToast === 'function') showToast(ok ? t.copied : t.copyFail);
+        } catch (e) {
+          if (typeof showToast === 'function') showToast(t.copyFail);
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(url).then(function() {
+          if (typeof showToast === 'function') showToast(t.copied);
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+    function shareAppLinkV1300() {
+      var url = _getAppShareUrlV1300();
+      var t = _v1300T();
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        navigator.share({ title: 'Dincharya Assistant', text: t.shareText, url: url }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          copyAppLinkV1300();
+        });
+      } else {
+        copyAppLinkV1300();
+      }
+    }
+    window.renderShareAppCardV1300 = renderShareAppCardV1300;
+    window.copyAppLinkV1300 = copyAppLinkV1300;
+    window.shareAppLinkV1300 = shareAppLinkV1300;
+    (function initShareAppV1300() {
+      renderShareAppCardV1300();
+      if (typeof setLanguage === 'function' && !setLanguage._v1300Wrapped) {
+        var _origLang1300 = setLanguage;
+        setLanguage = function() { var r = _origLang1300.apply(this, arguments); setTimeout(renderShareAppCardV1300, 30); return r; };
+        setLanguage._v1300Wrapped = true;
+      }
+    })();
   </script>
 
 </body>
