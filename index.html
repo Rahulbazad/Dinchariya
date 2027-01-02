@@ -1169,9 +1169,9 @@
               <i data-lucide="sparkles" class="w-3 h-3 text-amber-300 shrink-0"></i>
               <span id="voiceBarTitle" class="truncate">Quick Search / Smart Command</span>
             </p>
-            <button type="button" id="toggleCmdChipsBtn" class="shrink-0 text-[10px] font-semibold bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-full transition">Examples ▾</button>
+            <button type="button" id="toggleCmdChipsBtn" class="hidden" aria-hidden="true"></button>
           </div>
-          <div id="cmdChipsWrap" class="hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          <div id="cmdChipsWrap" class="hidden" style="display:none !important" aria-hidden="true"></div>
         </div>
 
 
@@ -2522,7 +2522,8 @@
               <button type="button" id="fbExpAddBtn" class="h-9 px-3 rounded-xl bg-teal-600 text-white text-xs font-bold shrink-0">+ Add</button>
             </div>
 
-            <div id="fbExpList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+            <div id="fbMonthBarV1290" class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5"></div>
+            <div id="fbExpList" class="space-y-1.5"></div>
             <div id="fbExpPagerV1270" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-slate-100"></div>
           </div>
 
@@ -2544,6 +2545,7 @@
               <div id="fBillCyclePreviewV151" class="hidden text-[10.5px] font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5"></div>
             </div>
             <button type="button" id="fBillAddBtn" class="w-full h-9 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Bill</button>
+            <div id="fBillMonthBarV1290" class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5"></div>
             <div id="fBillSummaryV1100" class="hidden grid grid-cols-3 gap-1.5 text-center text-[10.5px] font-bold"></div>
             <div id="fBillList" class="space-y-1.5"></div>
             <div id="fBillPagerV1912" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-slate-100"></div>
@@ -2629,6 +2631,7 @@
                 </div>
               </summary>
               <div class="mt-2.5 space-y-2.5">
+                <div id="gasMonthBarV1290" class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5"></div>
                 <div id="gasMonthlySumV130" class="space-y-1"></div>
                 <div id="gasHistListV130" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
               </div>
@@ -3476,7 +3479,7 @@
     <!-- Bottom Navigation Bar -->
     <nav id="customerNav" class="fixed-bottom-nav bg-white border-t border-slate-200 px-1.5 pt-1.5 grid grid-cols-5 gap-1 shrink-0 z-30 shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
       <button data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-teal-700 bg-teal-50 font-semibold text-[10px] gap-0.5 transition">
-        <i data-lucide="home" class="w-5 h-5"></i><span id="navHome">आज</span>
+        <i data-lucide="home" class="w-5 h-5"></i><span id="navHome">होम</span>
       </button>
       <button data-tab="ledger" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition">
         <i data-lucide="calendar-days" class="w-5 h-5"></i><span id="navLedger">हिसाब</span>
@@ -4505,6 +4508,117 @@
     }
     window._headerTaglineV1280 = _headerTaglineV1280;
 
+    /* v1.29.0: Independent Month Selectors (Budget, Bills, Gas) + 6-lang labels */
+    var V1290_I18N = {
+      en: { all: 'All', month: 'Month', noExp: 'No expenses recorded in this month.', noBills: 'No bills found in this month.', noGas: 'No gas cylinder activity in this month.', gasCat: 'Gas Cylinder', billsCat: 'Utility Bills', budgetCat: 'Monthly Budget' },
+      hi: { all: 'सभी', month: 'महीना', noExp: 'इस महीने कोई खर्च दर्ज नहीं है।', noBills: 'इस महीने कोई बिल नहीं मिला।', noGas: 'इस महीने कोई गैस सिलेंडर एंट्री नहीं है।', gasCat: 'गैस सिलेंडर', billsCat: 'यूटिलिटी बिल', budgetCat: 'मंथली बजट' },
+      hinglish: { all: 'Sabhi', month: 'Mahina', noExp: 'Is mahine koi kharcha darj nahi hai.', noBills: 'Is mahine koi bill nahi mila.', noGas: 'Is mahine koi gas cylinder entry nahi hai.', gasCat: 'Gas Cylinder', billsCat: 'Utility Bills', budgetCat: 'Monthly Budget' },
+      te: { all: 'అన్నీ', month: 'నెల', noExp: 'ఈ నెలలో ఖర్చులు నమోదు కాలేదు.', noBills: 'ఈ నెలలో బిల్లులు లేవు.', noGas: 'ఈ నెలలో గ్యాస్ సిలిండర్ వివరాలు లేవు.', gasCat: 'గ్యాస్ సిలిండర్', billsCat: 'యుటిలిటీ బిల్లులు', budgetCat: 'నెలవారీ బడ్జెట్' },
+      gu: { all: 'બધા', month: 'મહિનો', noExp: 'આ મહિને કોઈ ખર્ચ નોંધાયો નથી.', noBills: 'આ મહિને કોઈ બિલ મળ્યું નથી.', noGas: 'આ મહિને કોઈ ગેસ સિલિન્ડર એન્ટ્રી નથી.', gasCat: 'ગેસ સિલિન્ડર', billsCat: 'યુટિલિટી બિલ', budgetCat: 'મંથલી બજેટ' },
+      pa: { all: 'ਸਭ', month: 'ਮਹੀਨਾ', noExp: 'ਇਸ ਮਹੀਨੇ ਕੋਈ ਖਰਚ ਦਰਜ ਨਹੀਂ ਹੈ।', noBills: 'ਇਸ ਮਹੀਨੇ ਕੋਈ ਬਿੱਲ ਨਹੀਂ ਮਿਲਿਆ।', noGas: 'ਇਸ ਮਹੀਨੇ ਕੋਈ ਗੈਸ ਸਿਲੰਡਰ ਐਂਟਰੀ ਨਹੀਂ ਹੈ।', gasCat: 'ਗੈਸ ਸਿਲੰਡਰ', billsCat: 'ਯੂਟિਲਿਟੀ ਬਿੱਲ', budgetCat: 'ਮੰਥਲੀ ਬਜਟ' }
+    };
+    function _v1290T() {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : 'en';
+      return V1290_I18N[l] || V1290_I18N.en;
+    }
+    function _ymNowV1290() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+    function _shiftYmV1290(ym, delta) {
+      var p = String(ym || _ymNowV1290()).split('-');
+      var y = parseInt(p[0], 10) || new Date().getFullYear();
+      var m = (parseInt(p[1], 10) || 1) - 1 + delta;
+      var d = new Date(y, m, 1);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+    function _fmtYmLabelV1290(ym) {
+      var p = String(ym || _ymNowV1290()).split('-');
+      var y = parseInt(p[0], 10) || new Date().getFullYear();
+      var m = Math.max(0, Math.min(11, (parseInt(p[1], 10) || 1) - 1));
+      var names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return names[m] + ' ' + y;
+    }
+    window._fbViewYmV1290 = _ymNowV1290();
+    window._fBillViewYmV1290 = _ymNowV1290();
+    window._fBillModeV1290 = 'month';
+    window._gasViewYmV1290 = _ymNowV1290();
+    window._gasModeV1290 = 'month';
+
+    function _renderMonthBarHtmlV1290(ym, shiftFn, setFn, modeOpt) {
+      var t = _v1290T();
+      var showAllBtn = '';
+      if (modeOpt) {
+        var isAll = (modeOpt.mode === 'all');
+        showAllBtn = '<button type="button" onclick="' + modeOpt.toggleFn + '" class="px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ' + (isAll ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100') + '">' + (isAll ? t.all : t.month) + '</button>';
+      }
+      return (
+        '<button type="button" onclick="' + shiftFn + '(-1)" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-black text-xs shrink-0" aria-label="Previous Month">‹</button>' +
+        '<label class="flex-1 flex items-center justify-center gap-1 cursor-pointer min-w-0">' +
+          '<span class="text-[11px] font-extrabold text-slate-800 truncate">📅 ' + _fmtYmLabelV1290(ym) + '</span>' +
+          '<input type="month" value="' + ym + '" onchange="' + setFn + '(this.value)" class="sr-only" />' +
+        '</label>' +
+        showAllBtn +
+        '<button type="button" onclick="' + shiftFn + '(1)" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-black text-xs shrink-0" aria-label="Next Month">›</button>'
+      );
+    }
+
+    window.shiftFbMonthV1290 = function(delta) {
+      window._fbViewYmV1290 = _shiftYmV1290(window._fbViewYmV1290, delta);
+      window._fbExpPageV1270 = 1;
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+    };
+    window.setFbMonthV1290 = function(val) {
+      if (/^\d{4}-\d{2}$/.test(val || '')) {
+        window._fbViewYmV1290 = val;
+        window._fbExpPageV1270 = 1;
+        if (typeof renderFamilyHub === 'function') renderFamilyHub();
+      }
+    };
+    window.shiftBillMonthV1290 = function(delta) {
+      window._fBillModeV1290 = 'month';
+      window._fBillViewYmV1290 = _shiftYmV1290(window._fBillViewYmV1290, delta);
+      if (typeof _fBillPageV1912 !== 'undefined') _fBillPageV1912 = 1;
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+    };
+    window.setBillMonthV1290 = function(val) {
+      if (/^\d{4}-\d{2}$/.test(val || '')) {
+        window._fBillModeV1290 = 'month';
+        window._fBillViewYmV1290 = val;
+        if (typeof _fBillPageV1912 !== 'undefined') _fBillPageV1912 = 1;
+        if (typeof renderFamilyHub === 'function') renderFamilyHub();
+      }
+    };
+    window.toggleBillModeV1290 = function() {
+      window._fBillModeV1290 = 'month';
+      if (typeof _fBillPageV1912 !== 'undefined') _fBillPageV1912 = 1;
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+    };
+    window.shiftGasMonthV1290 = function(delta) {
+      window._gasModeV1290 = 'month';
+      window._gasViewYmV1290 = _shiftYmV1290(window._gasViewYmV1290, delta);
+      var det = document.getElementById('gasHistoryDetailsV130');
+      if (det) det.open = true;
+      if (typeof renderGasTrackerV130 === 'function') renderGasTrackerV130();
+      else if (typeof renderGasCardV130 === 'function') renderGasCardV130();
+    };
+    window.setGasMonthV1290 = function(val) {
+      if (/^\d{4}-\d{2}$/.test(val || '')) {
+        window._gasModeV1290 = 'month';
+        window._gasViewYmV1290 = val;
+        var det = document.getElementById('gasHistoryDetailsV130');
+        if (det) det.open = true;
+        if (typeof renderGasTrackerV130 === 'function') renderGasTrackerV130();
+        else if (typeof renderGasCardV130 === 'function') renderGasCardV130();
+      }
+    };
+    window.toggleGasModeV1290 = function() {
+      window._gasModeV1290 = 'month';
+      if (typeof renderGasTrackerV130 === 'function') renderGasTrackerV130();
+      else if (typeof renderGasCardV130 === 'function') renderGasCardV130();
+    };
+
+
     const STORAGE_KEY = 'dincharya_prd_app_v3';
     function getLocalTodayStrV81() {
       const _d = new Date();
@@ -4609,7 +4723,7 @@
         saveSettings: 'सभी सेटिंग्स सेव करें',
         loadSample: 'सैंपल डेटा रीलोड',
         clearData: 'सारा डेटा मिटाएं',
-        nav: { home: 'आज', ledger: 'हिसाब', notes: 'नोट्स', partner: 'पार्टनर', settings: 'सेटिंग्स' },
+        nav: { home: 'होम', ledger: 'हिसाब', notes: 'नोट्स', partner: 'पार्टनर', settings: 'सेटिंग्स' },
         modalKicker: 'दूध की मात्रा बदलें',
         modalVoiceTitle: 'बोलकर बताएं',
         modalVoiceHint: '“आज दो लीटर आया” या “डेढ़” या “नहीं आया”',
@@ -4797,7 +4911,7 @@
         saveSettings: 'Save All Settings',
         loadSample: 'Reload Sample Data',
         clearData: 'Clear All Data',
-        nav: { home: 'Today', ledger: 'Ledger', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
+        nav: { home: 'Home', ledger: 'Ledger', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
         modalKicker: 'Change Milk Quantity',
         modalVoiceTitle: 'Speak to Update',
         modalVoiceHint: 'Say “2 L today”, “1.5”, or “no milk”',
@@ -4985,7 +5099,7 @@
         saveSettings: 'Saari Settings Save Karein',
         loadSample: 'Sample Data Reload',
         clearData: 'Saara Data Mitayein',
-        nav: { home: 'Aaj', ledger: 'Hisaab', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
+        nav: { home: 'Home', ledger: 'Hisaab', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
         modalKicker: 'Doodh ki Quantity Badlein',
         modalVoiceTitle: 'Bolkar Batayein',
         modalVoiceHint: 'Bolein “Aaj 2 L aaya”, “dedh”, ya “nahi aaya”',
@@ -5173,7 +5287,7 @@
         saveSettings: 'సెట్టింగ్స్ సేవ్ చేయండి',
         loadSample: 'శాంపిల్ డేటా రీలోడ్',
         clearData: 'మొత్తం డేటా తొలగించు',
-        nav: { home: 'ఈరోజు', ledger: 'లెక్క', notes: 'నోట్స్', partner: 'పార్ట్నర్', settings: 'సెట్టింగ్స్' },
+        nav: { home: 'హోమ్', ledger: 'లెక్క', notes: 'నోట్స్', partner: 'పార్ట్నర్', settings: 'సెట్టింగ్స్' },
         modalKicker: 'పాల పరిమాణం మార్చండి',
         modalVoiceTitle: 'మాట్లాడి మార్చండి',
         modalVoiceHint: 'చెప్పండి: “2 L పాలు” లేదా “పాలు రాలేదు”',
@@ -13559,11 +13673,14 @@
       ensureFamilyState();
       renderFamilyHomeCard();
       setFamilySubTab(_famActiveSub);
-      const ym = _famCurYM();
+      const ym = (/^\d{4}-\d{2}$/.test(window._fbViewYmV1290 || '')) ? window._fbViewYmV1290 : _famCurYM();
       const today = _famToday();
 
       const lim = Number(state.family.budgetLimit || 0);
-      const spent = _famMonthSpent();
+      const spent = _roundAmtV1271(
+        (state.family.expenses || []).reduce((s, x) => s + ((x.date || '').startsWith(ym) ? Number(x.amt || 0) : 0), 0)
+        + (ym === _famCurYM() ? (Number(state.family.fixedDaily || 0) * Math.max(1, parseInt((_famToday() || '').slice(8, 10), 10) || 1)) : 0)
+      );
       const left = lim - spent;
       const dt = new Date(today + 'T00:00:00');
       const daysInMonth = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
@@ -13603,6 +13720,8 @@
         if (window._fbExpPageV1270 > _expTotalPagesV1270) window._fbExpPageV1270 = _expTotalPagesV1270;
         const _expStartV1270 = (window._fbExpPageV1270 - 1) * _expPageSizeV1270;
         const _expPageSliceV1270 = list.slice(_expStartV1270, _expStartV1270 + _expPageSizeV1270);
+        const _fbMB1290 = document.getElementById('fbMonthBarV1290');
+        if (_fbMB1290) _fbMB1290.innerHTML = _renderMonthBarHtmlV1290(ym, 'shiftFbMonthV1290', 'setFbMonthV1290');
         const _expPagerElV1270 = document.getElementById('fbExpPagerV1270');
         if (_expPagerElV1270) {
           if (list.length > _expPageSizeV1270) {
@@ -13622,27 +13741,34 @@
           `<div class="min-w-0"><p class="font-bold text-slate-800 truncate">${esc(x.note)}</p><p class="text-[10px] text-slate-400">${esc(x.date)}</p></div>` +
           `<div class="flex items-center gap-2 shrink-0"><span class="font-extrabold text-rose-600">-₹${_fmtMoneyV1271(x.amt)}</span>` +
           `<button type="button" onclick="moveExpToBillV1260('${x.id}')" class="px-1.5 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[9px] font-bold" title="Move to Bills">↘ Bill</button>` + `<button type="button" onclick="openFamDelModalV1270('expenses','${x.id}')" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">×</button></div></div>`
-        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No expenses logged this month — full budget intact!</p>';
+        ).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">' + _v1290T().noExp + '</p>';
       }
 
       const billEl = document.getElementById('fBillList');
       if (billEl) {
         const _billPageSizeV1912 = 5;
-        const _billTotalV1912 = state.family.bills.length;
+        const _bYm1290 = (/^\d{4}-\d{2}$/.test(window._fBillViewYmV1290 || '')) ? window._fBillViewYmV1290 : _famCurYM();
+        const _bMode1290 = 'month';
+        const _bMB1290 = document.getElementById('fBillMonthBarV1290');
+        if (_bMB1290) _bMB1290.innerHTML = _renderMonthBarHtmlV1290(_bYm1290, 'shiftBillMonthV1290', 'setBillMonthV1290');
+        const _bListFiltered1290 = (_bMode1290 === 'all')
+          ? state.family.bills
+          : state.family.bills.filter(bx => (bx.date || '').startsWith(_bYm1290));
+        const _billTotalV1912 = _bListFiltered1290.length;
         const _bSumElV1100 = document.getElementById('fBillSummaryV1100');
         if (_bSumElV1100) {
           if (_billTotalV1912 > 0) {
             let _bAll = 0, _bPaid = 0, _bPend = 0;
-            state.family.bills.forEach(bx => {
+            _bListFiltered1290.forEach(bx => {
               const a = Number(bx.amt || 0);
               _bAll += a;
               if (bx.paid) _bPaid += a; else _bPend += a;
             });
             const _t1100 = (typeof _v1100T === 'function') ? _v1100T() : { total: 'Total', paid: 'Paid', pending: 'Pending' };
             _bSumElV1100.innerHTML =
-              '<div class="rounded-xl bg-slate-100 border border-slate-200 py-1.5 px-1"><div class="text-[9.5px] text-slate-500">' + _t1100.total + '</div><div class="text-slate-900 font-black">₹' + Math.round(_bAll).toLocaleString('en-IN') + '</div></div>' +
-              '<div class="rounded-xl bg-emerald-50 border border-emerald-200 py-1.5 px-1"><div class="text-[9.5px] text-emerald-700">✓ ' + _t1100.paid + '</div><div class="text-emerald-800 font-black">₹' + Math.round(_bPaid).toLocaleString('en-IN') + '</div></div>' +
-              '<div class="rounded-xl bg-amber-50 border border-amber-200 py-1.5 px-1"><div class="text-[9.5px] text-amber-700">⏳ ' + _t1100.pending + '</div><div class="text-amber-800 font-black">₹' + Math.round(_bPend).toLocaleString('en-IN') + '</div></div>';
+              '<div class="rounded-xl bg-slate-100 border border-slate-200 py-1.5 px-1"><div class="text-[9.5px] text-slate-500">' + _t1100.total + '</div><div class="text-slate-900 font-black">₹' + _fmtMoneyV1271(_bAll, true) + '</div></div>' +
+              '<div class="rounded-xl bg-emerald-50 border border-emerald-200 py-1.5 px-1"><div class="text-[9.5px] text-emerald-700">✓ ' + _t1100.paid + '</div><div class="text-emerald-800 font-black">₹' + _fmtMoneyV1271(_bPaid, true) + '</div></div>' +
+              '<div class="rounded-xl bg-amber-50 border border-amber-200 py-1.5 px-1"><div class="text-[9.5px] text-amber-700">⏳ ' + _t1100.pending + '</div><div class="text-amber-800 font-black">₹' + _fmtMoneyV1271(_bPend, true) + '</div></div>';
             _bSumElV1100.classList.remove('hidden');
           } else {
             _bSumElV1100.classList.add('hidden');
@@ -13651,7 +13777,7 @@
         const _billPagesV1912 = Math.max(1, Math.ceil(_billTotalV1912 / _billPageSizeV1912));
         window._billPageV1912 = Math.min(Math.max(1, window._billPageV1912 || 1), _billPagesV1912);
         const _billStartV1912 = (window._billPageV1912 - 1) * _billPageSizeV1912;
-        const _billSliceV1912 = state.family.bills.slice(_billStartV1912, _billStartV1912 + _billPageSizeV1912);
+        const _billSliceV1912 = _bListFiltered1290.slice(_billStartV1912, _billStartV1912 + _billPageSizeV1912);
         const _pagerElV1912 = document.getElementById('fBillPagerV1912');
         if (_pagerElV1912) {
           if (_billTotalV1912 > _billPageSizeV1912) {
@@ -14112,6 +14238,8 @@
               'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
               'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
               'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।',
+              'v1.29.1: Utility Bills और Gas Cylinder Tracker से Month/All टॉगल हटाकर तीनों सेक्शन को साफ़ Month-wise (‹ Jan 2027 ›) रखा गया।',
+              'v1.29.0: Home (Today) सर्च से Examples हटाए गए; Monthly Budget का स्क्रॉल हटाया गया; Budget, Bills और Gas तीनों में Month-wise कैलेंडर स्विचर जोड़ा गया; Monthly Total Expenses में Monthly Budget, Utility Bills व Gas Cylinder अलग-अलग टैब किए गए।',
               'v1.28.0: टॉप हेडर में Milk जानकारी की जगह 6 भाषाओं वाली छोटी टैगलाइन ("आपका रोज़ाना का स्मार्ट साथी") जोड़ी गई और पूरे ऐप में ₹ राशि को अधिकतम 2 दशमलव तक फिक्स किया गया।',
               'v1.27.1: पूरे ऐप (My Focus Monthly Budget सहित) में floating-point ₹ राशि (जैसे .6999999999998) को अधिकतम 2 दशमलव तक राउंड कर फिक्स किया गया।',
               'v1.27.0: Bill/Expense डिलीट पर प्रॉपर कन्फर्मेशन पॉपअप, हाई-कॉन्ट्रास्ट Undo कार्ड, और Monthly Budget खर्च में 5-आइटम Prev/Next पेजिनेशन जोड़ा गया।',
@@ -14239,6 +14367,8 @@
               'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
               'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
               'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).',
+              'v1.29.1: Removed the Month/All toggle from Utility Bills and Gas Cylinder Tracker so all three sections stay strictly clean month-wise (‹ Jan 2027 ›).',
+              'v1.29.0: Removed Search Examples chips; removed inner scroll on Monthly Budget list; added independent Month-wise Calendar selectors for Budget, Utility Bills (with All toggle), and Gas Cylinder Tracker; renamed Today tab to Home; split Monthly Total Expenses into separate Monthly Budget, Utility Bills & Gas Cylinder tabs.',
               'v1.28.0: Replaced the header Milk line with a clean 6-language tagline ("Your smart daily companion") and fixed floating-point ₹ amounts across the entire app to max 2 decimals.',
               'v1.27.1: Fixed floating-point ₹ precision across the entire app (including My Focus Monthly Budget) so amounts always display up to 2 decimal places.',
               'v1.27.0: Added Delete confirmation popup for Bills & Expenses, high-contrast Undo card with close button, and 5-item Prev/Next pagination for Monthly Budget Expenses.',
@@ -14379,6 +14509,8 @@
               'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
               'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
               'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).',
+              'v1.29.1: Utility Bills aur Gas Cylinder Tracker se Month/All toggle hata kar teeno sections ko clean month-wise (‹ Jan 2027 ›) rakha gaya.',
+              'v1.29.0: Home (Today) search se Examples hataye gaye; Monthly Budget ka scroll hataya; Budget, Bills aur Gas teeno mein Month-wise selector joda; Today tab ka naam Home kiya; Monthly Total Expenses mein Monthly Budget, Utility Bills & Gas Cylinder alag tabs kiye.',
               'v1.28.0: Top header mein Milk line ki jagah 6-language tagline ("Aapka rozana ka smart saathi") jodi gayi aur poore app mein ₹ amounts ko max 2 decimals tak fix kiya gaya.',
               'v1.27.1: Poore app (My Focus Monthly Budget sahit) mein floating-point ₹ amounts (jaise .6999999999998) ko max 2 decimals tak fix kiya gaya.',
               'v1.27.0: Bill/Expense delete par proper confirmation popup, high-contrast Undo card, aur Monthly Budget Expenses mein 5-item Prev/Next pagination add kiya gaya.',
@@ -14530,6 +14662,8 @@
               'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
               'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
               'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.',
+              'v1.29.1: Utility Bills మరియు Gas Cylinder Tracker నుండి Month/All టోగుల్ తీసివేసి అన్నింటినీ నెలవారీగా (‹ Jan 2027 ›) సులభంగా ఉంచాము.',
+              'v1.29.0: సెర్చ్ Examples తొలగించాము; Monthly Budget స్క్రోల్ తీసేశాము; Budget, Bills, Gas మూడింటికీ Month-wise క్యాలెండర్ సెలెక్టర్; Today ట్యాబ్‌ను Home గా మార్చాము; Total Expenses లో Budget, Bills & Gas వేర్వేరు ట్యాబ్‌లుగా చేశాము.',
               'v1.28.0: టాప్ హెడర్‌లో Milk లైన్‌కు బదులుగా 6 భాషల ట్యాగ్‌లైన్ ("మీ రోజువారీ స్మార్ట్ సహాయకుడు") జోడించి, యాప్ మొత్తం ₹ మొత్తాలను గరిష్టంగా 2 దశాంశాలకే సరిచేశాము.',
               'v1.27.1: యాప్ మొత్తం (My Focus Monthly Budget తో కలిపి) ₹ మొత్తాలు ఎల్లప్పుడూ గరిష్టంగా 2 దశాంశాల వరకే చూపించేలా ఫ్లోటింగ్-పాయింట్ లోపం సరిచేశాము.',
               'v1.27.0: Bill/Expense తొలగించే ముందు కన్ఫర్మేషన్ పాప్‌అప్, స్పష్టమైన Undo కార్డు, మరియు Monthly Budget ఖర్చులకు 5-ఐటెమ్ Prev/Next పేజినేషన్ జోడించాము.',
@@ -14624,6 +14758,8 @@
               'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
               'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
               'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.',
+              'v1.29.1: Utility Bills અને Gas Cylinder Tracker માંથી Month/All ટોગલ હટાવીને ત્રણેય સેક્શન સરળ મહિના-વાર (‹ Jan 2027 ›) રાખ્યા.',
+              'v1.29.0: સર્ચ Examples હટાવ્યા; Monthly Budget સ્ક્રોલ હટાવ્યો; Budget, Bills અને Gas ત્રણેયમાં Month-wise કેલેન્ડર સિલેક્ટર; Today ટેબનું નામ Home કર્યું; Total Expenses માં Budget, Bills અને Gas અલગ ટેબ કર્યા.',
               'v1.28.0: ટોપ હેડરમાં Milk લાઇનને બદલે 6 ભાષાની ટેગલાઇન ("તમારો રોજિંદો સ્માર્ટ સાથી") ઉમેરી અને આખા એપમાં ₹ રકમ વધુમાં વધુ 2 દશાંશ સુધી સુધારી.',
               'v1.27.1: આખા એપમાં (My Focus Monthly Budget સહિત) ₹ રકમ હંમેશા વધુમાં વધુ 2 દશાંશ સુધી જ દેખાય તે રીતે ફ્લોટિંગ-પોઇન્ટ ભૂલ સુધારી.',
               'v1.27.0: Bill/Expense કાઢતાં પહેલાં કન્ફર્મેશન પોપઅપ, હાઇ-કોન્ટ્રાસ્ટ Undo કાર્ડ, અને Monthly Budget ખર્ચમાં 5-આઇટમ Prev/Next પેજિનેશન ઉમેર્યું.',
@@ -14706,6 +14842,8 @@
               'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
               'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
               'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।',
+              'v1.29.1: Utility Bills ਅਤੇ Gas Cylinder Tracker ਤੋਂ Month/All ਟੌਗਲ ਹਟਾ ਕੇ ਤਿੰਨਾਂ ਸੈਕਸ਼ਨਾਂ ਨੂੰ ਸਾਫ਼ ਮਹੀਨਾ-ਵਾਰ (‹ Jan 2027 ›) ਰੱਖਿਆ।',
+              'v1.29.0: ਸਰਚ Examples ਹਟਾਏ; Monthly Budget ਸਕ੍ਰੋਲ ਹਟਾਇਆ; Budget, Bills ਤੇ Gas ਤਿੰਨਾਂ ਵਿੱਚ Month-wise ਕੈਲੰਡਰ ਸਿਲੈਕਟਰ; Today ਟੈਬ ਦਾ ਨਾਮ Home ਕੀਤਾ; Total Expenses ਵਿੱਚ Budget, Bills ਤੇ Gas ਵੱਖਰੇ ਟੈਬ ਕੀਤੇ।',
               'v1.28.0: ਟੌਪ ਹੈਡਰ ਵਿੱਚ Milk ਲਾਈਨ ਦੀ ਥਾਂ 6-ਭਾਸ਼ਾ ਟੈਗਲਾਈਨ ("ਤੁਹਾਡਾ ਰੋਜ਼ਾਨਾ ਦਾ ਸਮਾਰਟ ਸਾਥੀ") ਜੋੜੀ ਅਤੇ ਪੂਰੇ ਐਪ ਵਿੱਚ ₹ ਰਕਮ ਵੱਧ ਤੋਂ ਵੱਧ 2 ਦਸ਼ਮਲਵ ਤੱਕ ਠੀਕ ਕੀਤੀ।',
               'v1.27.1: ਪੂਰੇ ਐਪ (My Focus Monthly Budget ਸਮੇਤ) ਵਿੱਚ ₹ ਰਕਮ ਹਮੇਸ਼ਾ ਵੱਧ ਤੋਂ ਵੱਧ 2 ਦਸ਼ਮਲਵ ਤੱਕ ਹੀ ਦਿਖੇ, ਫਲੋਟਿੰਗ-ਪੁਆਇੰਟ ਗਲਤੀ ਠੀਕ ਕੀਤੀ ਗਈ।',
               'v1.27.0: Bill/Expense ਹਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਪੌਪਅੱਪ, ਸਾਫ਼ ਦਿੱਖ ਵਾਲਾ Undo ਕਾਰਡ, ਅਤੇ Monthly Budget ਖਰਚਿਆਂ ਵਿੱਚ 5-ਆਈਟਮ Prev/Next ਪੇਜਿਨੇਸ਼ਨ ਜੋੜਿਆ।',
@@ -16306,8 +16444,9 @@
         cats: {
           milk: 'Milk & Dairy',
           services: 'Home Services',
-          budget: 'Daily Budget',
-          bills: 'Bills & Gas',
+          budget: 'Monthly Budget',
+          bills: 'Utility Bills',
+          gas: 'Gas Cylinder',
           fees: 'Kids & Fees'
         }
       },
@@ -16321,8 +16460,9 @@
         cats: {
           milk: 'दूध व डेयरी',
           services: 'घरेलू सर्विसेज़',
-          budget: 'रोज़ाना बजट',
-          bills: 'बिल व गैस',
+          budget: 'मंथली बजट',
+          bills: 'यूटिलिटी बिल',
+          gas: 'गैस सिलेंडर',
           fees: 'बच्चों की फीस'
         }
       },
@@ -16351,8 +16491,9 @@
         cats: {
           milk: 'పాలు & డెయిరీ',
           services: 'ఇంటి సేవలు',
-          budget: 'రోజువారీ బడ్జెట్',
-          bills: 'బిల్లులు & గ్యాస్',
+          budget: 'నెలవారీ బడ్జెట్',
+          bills: 'యుటిలిటీ బిల్లులు',
+          gas: 'గ్యాస్ సిలిండర్',
           fees: 'పిల్లల ఫీజులు'
         }
       },
@@ -16478,19 +16619,40 @@
         }
       }
 
-      budgetAmt = Math.round(budgetAmt);
-      billsAmt = Math.round(billsAmt);
-      billsPaidAmt = Math.round(typeof billsPaidAmt === 'number' ? billsPaidAmt : 0);
-      billsUpcomingAmt = Math.round(typeof billsUpcomingAmt === 'number' ? billsUpcomingAmt : 0);
-      feesAmt = Math.round(feesAmt);
-      feesPaidAmt = Math.round(typeof feesPaidAmt === 'number' ? feesPaidAmt : 0);
-      feesUpcomingAmt = Math.round(typeof feesUpcomingAmt === 'number' ? feesUpcomingAmt : 0);
+      var gasAmtV1290 = 0;
+      if (typeof state !== 'undefined' && state && state.gas && Array.isArray(state.gas.history)) {
+        state.gas.history.forEach(function(gh) {
+          if (gh && gh.type === 'refill' && (gh.date || '').startsWith(ym)) {
+            gasAmtV1290 += Number(gh.amt || 0);
+          }
+        });
+      }
+      if (gasAmtV1290 > 0 && typeof state !== 'undefined' && state && state.family && Array.isArray(state.family.bills)) {
+        var gasBillRe = /\bgas\b|lpg|cylinder|indane|bharatgas|hp\s*gas/i;
+        state.family.bills.forEach(function(b) {
+          if (b && gasBillRe.test(String(b.name || '')) && (b.date || '').startsWith(ym)) {
+            var ga = Number(b.amt || 0);
+            billsAmt = Math.max(0, billsAmt - ga);
+            if (b.paid) billsPaidAmt = Math.max(0, billsPaidAmt - ga);
+            else billsUpcomingAmt = Math.max(0, billsUpcomingAmt - ga);
+          }
+        });
+      }
+      budgetAmt = _roundAmtV1271(budgetAmt);
+      billsAmt = _roundAmtV1271(billsAmt);
+      gasAmtV1290 = _roundAmtV1271(gasAmtV1290);
+      billsPaidAmt = _roundAmtV1271(typeof billsPaidAmt === 'number' ? billsPaidAmt : 0);
+      billsUpcomingAmt = _roundAmtV1271(typeof billsUpcomingAmt === 'number' ? billsUpcomingAmt : 0);
+      feesAmt = _roundAmtV1271(feesAmt);
+      feesPaidAmt = _roundAmtV1271(typeof feesPaidAmt === 'number' ? feesPaidAmt : 0);
+      feesUpcomingAmt = _roundAmtV1271(typeof feesUpcomingAmt === 'number' ? feesUpcomingAmt : 0);
 
       var cats = [
         { id: 'milk', amt: milkAmt, color: '#0d9488' },
         { id: 'services', amt: svcAmt, color: '#6366f1' },
         { id: 'budget', amt: budgetAmt, color: '#f59e0b' },
         { id: 'bills', amt: billsAmt, color: '#ef4444' },
+        { id: 'gas', amt: gasAmtV1290, color: '#f97316' },
         { id: 'fees', amt: feesAmt, color: '#10b981' }
       ];
       var grandTotal = cats.reduce(function(s, c) { return s + c.amt; }, 0);
@@ -16506,7 +16668,7 @@
         if (typeof switchTab === 'function') switchTab('ledger');
       } else if (catId === 'services') {
         if (typeof switchTab === 'function') switchTab('services');
-      } else if (catId === 'budget' || catId === 'bills') {
+      } else if (catId === 'budget' || catId === 'bills' || catId === 'gas') {
         if (typeof switchTab === 'function') switchTab('family');
         if (typeof setFamilySubTab === 'function') setTimeout(function() { setFamilySubTab('budget'); }, 30);
       } else if (catId === 'fees') {
@@ -16554,8 +16716,8 @@
           var paidTotV170 = Math.max(0, Number(data.grandTotal || 0) - upAmtV170);
           var tSplitV170 = (typeof _v170T === 'function') ? _v170T() : { paidLbl: 'Paid', upcomingLbl: 'Upcoming' };
           splitElV170.innerHTML =
-            '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ' + tSplitV170.paidLbl + ': ₹' + paidTotV170.toLocaleString('en-IN') + '</span>' +
-            '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">⏳ ' + tSplitV170.upcomingLbl + ': ₹' + upAmtV170.toLocaleString('en-IN') + '</span>';
+            '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ' + tSplitV170.paidLbl + ': ₹' + _fmtMoneyV1271(paidTotV170, true) + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">⏳ ' + tSplitV170.upcomingLbl + ': ₹' + _fmtMoneyV1271(upAmtV170, true) + '</span>';
           splitElV170.classList.remove('hidden');
         } else {
           splitElV170.classList.add('hidden');
@@ -16778,7 +16940,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.28.0';
+    var APP_VERSION = '1.29.1';
 
 
 
@@ -17029,7 +17191,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.28.0 — Clean Header Tagline & 2-Decimal Precision', p: 'Replaced the header Milk info line under Dincharya Assistant with a clean 6-language tagline (Your smart daily companion); bundled with the global max 2-decimal ₹ precision fix across My Focus Monthly Budget, KPIs, and lists.' },
+            { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
+        { h: 'v1.29.0 — Home Tab, Month Selectors & Split Total Tabs', p: 'Removed Home search Examples chips; removed inner scroll on Monthly Budget Expenses; added independent Month-wise Calendar selectors to Monthly Budget, Utility Bills (with All toggle), and Gas Cylinder Tracker; renamed Today nav tab to Home; split Monthly Total Expenses into separate Monthly Budget, Utility Bills, and Gas Cylinder tabs.' },
+        { h: 'v1.28.0 — Clean Header Tagline & 2-Decimal Precision', p: 'Replaced the header Milk info line under Dincharya Assistant with a clean 6-language tagline (Your smart daily companion); bundled with the global max 2-decimal ₹ precision fix across My Focus Monthly Budget, KPIs, and lists.' },
         { h: 'v1.27.1 — Global 2-Decimal Currency Precision Fix', p: 'Fixed IEEE-754 floating-point tails (e.g. ₹1549.6999999999998) across My Focus Monthly Budget, Family Budget KPIs, Monthly Total Expenses dashboard, bills, expenses, and ledgers so all ₹ amounts round cleanly to max 2 decimal places.' },
         { h: 'v1.27.0 — Bill/Expense Delete Popup, High-Contrast Undo & Expense Pagination', p: 'Added styled confirmation modal before deleting Monthly Budget Expenses or Utility Bills; upgraded the Move Undo bar to a high-contrast bordered card with close button (8s); added 5-item Prev/Next pagination to Monthly Budget Expenses.' },
         { h: 'v1.26.0 — Drawer Shortcuts & 1-Tap Budget ↔ Bills Move with Undo', p: 'Added Saved Addresses and Gazetted Holidays shortcuts directly in the side menu; added 1-tap Move buttons (↘ Bill / ↗ Exp) between Monthly Budget Expenses and Utility Bills with a 6-second Undo bar and live total sync.' },
@@ -17147,7 +17311,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.28.0 — Clean Header Tagline & 2-Decimal Precision', p: 'Replaced the header Milk info line under Dincharya Assistant with a clean 6-language tagline (Your smart daily companion); bundled with the global max 2-decimal ₹ precision fix across My Focus Monthly Budget, KPIs, and lists.' },
+            { h: 'v1.29.1 — Pure Month-Wise Selectors (Removed All Toggle)', p: 'Removed the confusing Month/All toggle from Utility Bills and Gas Cylinder Tracker so Monthly Budget, Utility Bills, and Gas Cylinder Tracker all follow one clean month-wise (‹ Jan 2027 ›) view.' },
+        { h: 'v1.29.0 — Home Tab, Month Selectors & Split Total Tabs', p: 'Removed Home search Examples chips; removed inner scroll on Monthly Budget Expenses; added independent Month-wise Calendar selectors to Monthly Budget, Utility Bills (with All toggle), and Gas Cylinder Tracker; renamed Today nav tab to Home; split Monthly Total Expenses into separate Monthly Budget, Utility Bills, and Gas Cylinder tabs.' },
+        { h: 'v1.28.0 — Clean Header Tagline & 2-Decimal Precision', p: 'Replaced the header Milk info line under Dincharya Assistant with a clean 6-language tagline (Your smart daily companion); bundled with the global max 2-decimal ₹ precision fix across My Focus Monthly Budget, KPIs, and lists.' },
         { h: 'v1.27.1 — Global 2-Decimal Currency Precision Fix', p: 'Fixed IEEE-754 floating-point tails (e.g. ₹1549.6999999999998) across My Focus Monthly Budget, Family Budget KPIs, Monthly Total Expenses dashboard, bills, expenses, and ledgers so all ₹ amounts round cleanly to max 2 decimal places.' },
         { h: 'v1.27.0 — Bill/Expense Delete Popup, High-Contrast Undo & Expense Pagination', p: 'Added styled confirmation modal before deleting Monthly Budget Expenses or Utility Bills; upgraded the Move Undo bar to a high-contrast bordered card with close button (8s); added 5-item Prev/Next pagination to Monthly Budget Expenses.' },
         { h: 'v1.26.0 — Drawer Shortcuts & 1-Tap Budget ↔ Bills Move with Undo', p: 'Added Saved Addresses and Gazetted Holidays shortcuts directly in the side menu; added 1-tap Move buttons (↘ Bill / ↗ Exp) between Monthly Budget Expenses and Utility Bills with a 6-second Undo bar and live total sync.' },
@@ -18457,15 +18623,22 @@
         }).join('');
       }
 
-      // History Timeline
-      setTxt('gasHistBadgeV130', g.history.length + ' ' + t.cyclesUnit);
+      // History Timeline (v1.29.0 Month-wise filter + All toggle)
+      var _gYm1290 = (/^\d{4}-\d{2}$/.test(window._gasViewYmV1290 || '')) ? window._gasViewYmV1290 : _ymNowV1290();
+      var _gMode1290 = 'month';
+      var _gMB1290 = document.getElementById('gasMonthBarV1290');
+      if (_gMB1290) _gMB1290.innerHTML = _renderMonthBarHtmlV1290(_gYm1290, 'shiftGasMonthV1290', 'setGasMonthV1290');
+      var _gHistView1290 = (_gMode1290 === 'all') ? g.history : g.history.filter(function(h) {
+        return (h.date || '').startsWith(_gYm1290) || (h.finishedDate || '').startsWith(_gYm1290) || (h.installedDate || '').startsWith(_gYm1290);
+      });
+      setTxt('gasHistBadgeV130', _gHistView1290.length + ' ' + t.cyclesUnit);
       var listEl = document.getElementById('gasHistListV130');
       if (!listEl) return;
-      if (!g.history.length) {
-        listEl.innerHTML = '<div class="text-[11px] text-slate-400 italic text-center py-2.5 bg-slate-50 border border-dashed border-slate-200 rounded-xl">' + t.noHistory + '</div>';
+      if (!_gHistView1290.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-400 italic text-center py-2.5 bg-slate-50 border border-dashed border-slate-200 rounded-xl">' + (_gMode1290 === 'all' ? t.noHistory : _v1290T().noGas) + '</div>';
         return;
       }
-      listEl.innerHTML = g.history.map(function(h) {
+      listEl.innerHTML = _gHistView1290.map(function(h) {
         var title = '', sub = '';
         if (h.type === 'cycle') {
           title = '🔄 ' + h.installedDate + ' → ' + h.finishedDate + ' (' + t.lastedLbl + h.lastedDays + ' ' + t.daysUnit + ')';
@@ -18923,7 +19096,7 @@
     V140_BACKUP_I18N.te.rstSub = 'డెమో డేటా లోడ్ చేయడానికి లేదా అన్నీ తొలగించడానికి మాత్రమే';
 
     var V140_GU_NAV = {
-      navHome: 'આજ', navLedger: 'હિસાબ', navNotes: 'નોટ્સ', navPartner: 'પાર્ટનર', navSettings: 'સેટિંગ્સ'
+      navHome: 'હોમ', navLedger: 'હિસાબ', navNotes: 'નોટ્સ', navPartner: 'પાર્ટનર', navSettings: 'સેટિંગ્સ'
     };
 
     function applyV140LangSync() {
@@ -18991,7 +19164,7 @@
   <script>
     /* ===== v150: Punjabi (pa) Core Nav & Settings Sweep ===== */
     var V150_PA_NAV = {
-      navHome: 'ਅੱਜ', navLedger: 'ਹਿਸਾਬ', navNotes: 'ਨੋਟਸ', navPartner: 'ਪਾਰਟਨਰ', navSettings: 'ਸੈਟਿੰਗਜ਼'
+      navHome: 'ਹੋਮ', navLedger: 'ਹਿਸਾਬ', navNotes: 'ਨੋਟਸ', navPartner: 'ਪਾਰਟਨਰ', navSettings: 'ਸੈਟਿੰਗਜ਼'
     };
     function applyV150PaSweep() {
       var l = localStorage.getItem('dincharya_lang_customer') || (typeof currentLang !== 'undefined' ? currentLang : 'en');
