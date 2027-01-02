@@ -6549,8 +6549,12 @@
 
     // Event Listeners
     document.getElementById('langToggleBtn').addEventListener('click', () => {
-      const nextIdx = (LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length;
-      setLanguage(LANG_ORDER[nextIdx]);
+      if (typeof window.openLangPickerModalV1150 === 'function') {
+        window.openLangPickerModalV1150();
+      } else {
+        const nextIdx = (LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length;
+        setLanguage(LANG_ORDER[nextIdx]);
+      }
     });
     document.getElementById('setLangHiBtn').addEventListener('click', () => setLanguage('hi', 'customer'));
     document.getElementById('setLangEnBtn').addEventListener('click', () => setLanguage('en', 'customer'));
@@ -13640,7 +13644,7 @@
           return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
             `<div class="min-w-0"><p class="font-bold ${b.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(b.name)}</p>` +
             `<p class="text-[10px] ${!b.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-400'}">₹${b.amt || 0}${(b.cycleMonths && b.cycleMonths > 1) ? ` • ${b.cycleMonths}m (~₹${Math.round((b.amt || 0) / b.cycleMonths)}/mo)` : ''} • ${esc(b.date || '')}${b.payMode ? ` • ${esc(b.payMode)}` : ''}${(b.cycleMonths && b.cycleMonths > 1 && typeof _addMonthsV151 === 'function') ? ` • Next: ${_addMonthsV151(b.date, b.cycleMonths)}` : ''}${!b.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
-            `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-tog="bills|${b.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${b.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${b.paid ? 'Paid ✓' : 'Pay'}</button>` +
+            `<div class="flex items-center gap-1 shrink-0">${b.paid ? `<button type="button" onclick="cyclePaidByV1140('bills','${b.id}')" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200" title="Tap to change who paid">👤 ${esc(b.paidBy || 'UPI')}</button><a href="${typeof buildPaymentReceiptUrlV1140==='function'?buildPaymentReceiptUrlV1140(b):'#'}" target="_blank" rel="noopener noreferrer" onclick="if(!this.href||this.href.endsWith('#')){sendPaymentReceiptWAV1140('bills','${b.id}');return false;}" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center" title="Send WA Receipt">WA</a>` : ''}<button type="button" data-fam-tog="bills|${b.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${b.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${b.paid ? 'Paid ✓' : 'Pay'}</button>` +
             `<button type="button" data-fam-del="bills|${b.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No recurring bills added yet.</p>';
       }
@@ -13674,7 +13678,7 @@
           return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">` +
             `<div class="min-w-0"><p class="font-bold ${f.paid ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${esc(f.name)}</p>` +
             `<p class="text-[10px] ${!f.paid && dLeft <= 5 ? 'text-rose-600 font-bold' : 'text-slate-500'}">₹${f.amt || 0} • ${esc(f.date)}${!f.paid && dLeft <= 5 && dLeft >= 0 ? ` (${dLeft}d left)` : ''}</p></div>` +
-            `<div class="flex items-center gap-1 shrink-0"><button type="button" data-fam-tog="fees|${f.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${f.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${f.paid ? 'Paid ✓' : 'Pay'}</button>` +
+            `<div class="flex items-center gap-1 shrink-0">${f.paid ? `<button type="button" onclick="cyclePaidByV1140('fees','${f.id}')" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200" title="Tap to change who paid">👤 ${esc(f.paidBy || 'UPI')}</button><a href="${typeof buildPaymentReceiptUrlV1140==='function'?buildPaymentReceiptUrlV1140(f):'#'}" target="_blank" rel="noopener noreferrer" onclick="if(!this.href||this.href.endsWith('#')){sendPaymentReceiptWAV1140('fees','${f.id}');return false;}" class="px-1.5 py-1 rounded-lg text-[9.5px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center" title="Send WA Receipt">WA</a>` : ''}<button type="button" data-fam-tog="fees|${f.id}|paid" class="px-2 py-1 rounded-lg text-[10px] font-bold ${f.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-600 text-white'}">${f.paid ? 'Paid ✓' : 'Pay'}</button>` +
             `<button type="button" data-fam-del="fees|${f.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No fees added yet.</p>';
       }
@@ -13912,7 +13916,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.13.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.16.0</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13959,7 +13963,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.13.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.16.0',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -14071,7 +14075,10 @@
               'v1.10.0: Utility Bills में लाइव Total / Paid / Pending समरी, Vehicle/Warranty/AMC को Services & Contacts में शिफ्ट किया गया, Family Hub टैब बिना स्क्रॉल के पूरी तरह दिखेंगे, और Kids Fees Pay/Paid करने पर Home कुल में तुरंत Paid/Upcoming अपडेट होता है।',
               'v1.11.0: पूरे ऐप में saveState() पर लाइव सिंक फिक्स (Kids Fees / Bills / Gas / Milk कहीं भी अपडेट होने पर Home कुल तुरंत अपडेट), Customize Today में Staff & Services और Family Members जोड़े गए, Home पर अगले 7 दिनों के Birthdays & Anniversaries कार्ड, और Settings से पुराना Family Hub कार्ड हटाया गया।',
               'v1.12.0: Today पेज पर सर्च बार को सबसे ऊपर शिफ्ट करके लाइव Universal Quick Search बनाया गया (member, setting, bill, milk, fees, staff या किसी भी नाम से सीधे पेज खोलें) और Upcoming Birthdays & Anniversaries कार्ड को सबसे नीचे रखा गया।',
-              'v1.13.0: Upcoming Birthdays & Anniversaries कार्ड में 1-टैप WA Wish बटन जोड़ा गया — 5 अलग-अलग Birthday और Anniversary टेम्पलेट्स चुनें, मैसेज एडिट करें, कॉपी करें या सीधे WhatsApp पर भेजें (सभी 6 भाषाओं में)।'
+              'v1.13.0: Upcoming Birthdays & Anniversaries कार्ड में 1-टैप WA Wish बटन जोड़ा गया — 5 अलग-अलग Birthday और Anniversary टेम्पलेट्स चुनें, मैसेज एडिट करें, कॉपी करें या सीधे WhatsApp पर भेजें (सभी 6 भाषाओं में)।',
+              'v1.14.0: Home पर 10-Second First-Time Setup Card (3 1-टैप प्रीसेट), आज का Morning Check 1-टैप स्ट्रिप (दूध, अख़बार, पानी/टिफ़िन, सुबह की दवाई), और Paid Bills/Fees पर Who Paid? टैग + 1-टैप WhatsApp रसीद जोड़ी गई।',
+              'v1.15.0: ऊपर वाले Language बटन पर टैप करते ही अब बार-बार टैप करने के बजाय एक पॉपअप खुलेगा जिसमें सभी 6 भाषाएँ एक साथ दिखेंगी।',
+              'v1.16.0: Home से First-Time Setup कार्ड और Morning Check स्ट्रिप हटाई गई। Paid Bills/Fees पर WA रसीद बटन को डायरेक्ट लिंक के साथ फिक्स किया गया ताकि WhatsApp पर तुरंत खुले।'
             ]
           }
         ]
@@ -14083,7 +14090,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.13.0',
+        modalSub: 'Step-by-step guide for every feature · v1.16.0',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14182,7 +14189,10 @@
               'v1.10.0: Live Total / Paid / Pending summary in Utility Bills, Vehicle/Warranty/AMC moved to Services & Contacts, wrapped no-scroll Family Hub tabs, and live Kids & Fees Pay/Paid reflection on Home Monthly Total Expenses.',
               'v1.11.0: Fixed instant live sync everywhere (any Kids Fees / Bills / Gas / Milk change updates Home Monthly Total Expenses immediately), added Staff & Services and Family Members to Customize Today, added Upcoming Birthdays & Anniversaries (Next 7 Days) on Home, and removed the duplicate Family Hub Modules card from Settings.',
               'v1.12.0: Moved the Search bar to the very top of Today and upgraded it into a live Universal Quick Search (type member, setting, bill, milk, fees, staff, or any saved name to jump straight to that page). Moved Upcoming Birthdays & Anniversaries to the very bottom of Today.',
-              'v1.13.0: Added a 1-tap WA Wish button on Upcoming Birthdays & Anniversaries — pick from 5 Birthday or 5 Anniversary wish templates (all 6 languages), edit the message, copy, or send straight on WhatsApp.'
+              'v1.13.0: Added a 1-tap WA Wish button on Upcoming Birthdays & Anniversaries — pick from 5 Birthday or 5 Anniversary wish templates (all 6 languages), edit the message, copy, or send straight on WhatsApp.',
+              'v1.14.0: Added 10-Second First-Time Setup Card (3 1-tap presets), Morning Check 1-tap strip (Milk, Newspaper, Water/Tiffin, Morning Meds), and Paid By cycling tag + 1-tap WhatsApp Receipt on paid Kids Fees & Utility Bills.',
+              'v1.15.0: Tapping the top Language button now opens a clean popup showing all 6 languages at once so you can switch in a single tap instead of cycling.',
+              'v1.16.0: Removed the First-Time Setup card and Morning Check strip from Home. Fixed the WA Receipt button on paid Kids Fees & Utility Bills using a direct WhatsApp link with fallback.'
             ]
           },
 
@@ -14207,7 +14217,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.13.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.16.0',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14306,7 +14316,10 @@
               'v1.10.0: Utility Bills mein Total / Paid / Pending summary, Vehicle/Warranty/AMC ab Services & Contacts mein, Family Hub tabs bina scroll ke saaf, aur Kids Fees Pay/Paid pe Home total mein live Paid/Upcoming update.',
               'v1.11.0: Poore app mein instant live sync fix (Kids Fees / Bills / Gas / Milk kahin bhi change ho to Home total turant update), Customize Today mein Staff & Services aur Family Members add, Home pe Next 7 Days Birthdays & Anniversaries card, aur Settings se duplicate Family Hub card hataya.',
               'v1.12.0: Today page pe Search bar ko sabse upar karke live Universal Quick Search bana diya (member, setting, bill, milk, fees, staff ya koi bhi naam type karke seedha us page pe jao) aur Upcoming Birthdays & Anniversaries card ko sabse neeche rakha.',
-              'v1.13.0: Upcoming Birthdays & Anniversaries card mein 1-tap WA Wish button add kiya — 5 alag Birthday/Anniversary templates chuno, message edit karo, copy karo ya seedha WhatsApp pe bhejo (6 languages).'
+              'v1.13.0: Upcoming Birthdays & Anniversaries card mein 1-tap WA Wish button add kiya — 5 alag Birthday/Anniversary templates chuno, message edit karo, copy karo ya seedha WhatsApp pe bhejo (6 languages).',
+              'v1.14.0: Home pe 10-Second First-Time Setup Card (3 presets), Aaj ka Morning Check 1-tap strip (Doodh, Newspaper, Paani/Tiffin, Morning Dawai), aur Paid Bills/Fees pe Paid By tag + 1-tap WA Receipt add kiya.',
+              'v1.15.0: Upar wale Language button pe tap karte hi ab ek popup khulega jismein saari 6 languages ek saath dikhengi — 1 tap mein switch karein.',
+              'v1.16.0: Home se First-Time Setup card aur Morning Check strip hata di. Paid Bills/Fees pe WA receipt button ko direct link ke saath fix kar diya taaki WhatsApp pe turant khule.'
             ]
           },
 
@@ -14331,7 +14344,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.13.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.16.0',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14441,7 +14454,10 @@
               'v1.10.0: Utility Bills లో Total / Paid / Pending సారాంశం, Vehicle/Warranty/AMC ను Services & Contacts లోకి మార్చడం, స్క్రోల్ లేని Family Hub ట్యాబ్‌లు, మరియు Kids Fees Pay/Paid తో హోమ్ మొత్తంలో తక్షణ అప్‌డేట్.',
               'v1.11.0: యాప్ అంతటా తక్షణ లైవ్ సింక్ ఫిక్స్, Customize Today లో Staff & Services మరియు Family Members జోడింపు, హోమ్‌లో రాబోయే 7 రోజుల Birthdays & Anniversaries కార్డ్, మరియు Settings నుండి Family Hub కార్డ్ తొలగింపు.',
               'v1.12.0: Today పేజీలో సెర్చ్ బార్‌ను అగ్రభాగానికి మార్చి లైవ్ Universal Quick Search గా మార్చబడింది మరియు Upcoming Birthdays & Anniversaries కార్డ్‌ను దిగువన ఉంచడం జరిగింది.',
-              'v1.13.0: Upcoming Birthdays & Anniversaries కార్డ్‌లో 1-ట్యాప్ WA Wish బటన్ జోడించబడింది — 5 పుట్టినరోజు / వార్షికోత్సవ టెంప్లేట్ల నుండి ఎంచుకుని WhatsApp లో పంపండి.'
+              'v1.13.0: Upcoming Birthdays & Anniversaries కార్డ్‌లో 1-ట్యాప్ WA Wish బటన్ జోడించబడింది — 5 పుట్టినరోజు / వార్షికోత్సవ టెంప్లేట్ల నుండి ఎంచుకుని WhatsApp లో పంపండి.',
+              'v1.14.0: 10-సెకన్ల First-Time Setup Card, Morning Check 1-ట్యాప్ స్ట్రిప్ మరియు చెల్లించిన Fees/Bills పై Paid By ట్యాగ్ + WA రసీదు జోడించబడింది.',
+              'v1.15.0: పైనున్న Language బటన్ నొక్కితే అన్ని 6 భాషలతో కూడిన పాపప్ ఓపెన్ అవుతుంది — ఒక్క ట్యాప్‌లో మార్చుకోవచ్చు.',
+              'v1.16.0: హోమ్ నుండి First-Time Setup కార్డ్ మరియు Morning Check స్ట్రిప్ తొలగించబడ్డాయి. Paid Fees/Bills పై WA రసీదు బటన్ ఫిక్స్ చేయబడింది.'
             ]
           },
 
@@ -14460,7 +14476,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.13.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.16.0',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14519,14 +14535,17 @@
               'v1.10.0: Utility Bills માં Total / Paid / Pending સારાંશ, Vehicle/Warranty/AMC હવે Services & Contacts માં, સ્ક્રોલ વગરના Family Hub ટેબ, અને Kids Fees Pay/Paid પર હોમ ટોટલમાં લાઇવ અપડેટ.',
               'v1.11.0: સમગ્ર એપમાં ઇન્સ્ટન્ટ લાઇવ સિંક ફિક્સ, Customize Today માં Staff & Services અને Family Members ઉમેર્યા, હોમ પર આગામી 7 દિવસના Birthdays & Anniversaries કાર્ડ, અને Settings માંથી Family Hub કાર્ડ દૂર કર્યું.',
               'v1.12.0: Today પેજ પર સર્ચ બારને સૌથી ઉપર લાવી લાઇવ Universal Quick Search બનાવ્યું અને Upcoming Birthdays & Anniversaries કાર્ડને સૌથી નીચે રાખ્યું.',
-              'v1.13.0: Upcoming Birthdays & Anniversaries કાર્ડમાં 1-ટેપ WA Wish બટન ઉમેર્યું — 5 જન્મદિવસ / વર્ષગાંઠ ટેમ્પલેટમાંથી પસંદ કરીને સીધું WhatsApp પર મોકલો.'
+              'v1.13.0: Upcoming Birthdays & Anniversaries કાર્ડમાં 1-ટેપ WA Wish બટન ઉમેર્યું — 5 જન્મદિવસ / વર્ષગાંઠ ટેમ્પલેટમાંથી પસંદ કરીને સીધું WhatsApp પર મોકલો.',
+              'v1.14.0: 10-સેકન્ડ First-Time Setup Card, Morning Check 1-ટેપ સ્ટ્રીપ અને Paid Fees/Bills પર Paid By ટેગ + WA રસીદ ઉમેરી.',
+              'v1.15.0: ઉપરના Language બટન પર ટેપ કરતાં બધી 6 ભાષાઓનું પોપઅપ ખૂલશે — 1 ટેપમાં બદલો.',
+              'v1.16.0: હોમ પરથી First-Time Setup કાર્ડ અને Morning Check સ્ટ્રીપ દૂર કરી. Paid Fees/Bills પર WA રસીદ બટન ફિક્સ કર્યું.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.13.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.16.0',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14585,7 +14604,10 @@
               'v1.10.0: Utility Bills ਵਿੱਚ Total / Paid / Pending ਸਾਰ, Vehicle/Warranty/AMC ਹੁਣ Services & Contacts ਵਿੱਚ, ਬਿਨਾਂ ਸਕ੍ਰੋਲ Family Hub ਟੈਬ, ਅਤੇ Kids Fees Pay/Paid ਤੇ ਹੋਮ ਕੁੱਲ ਵਿੱਚ ਤੁਰੰਤ ਅਪਡੇਟ।',
               'v1.11.0: ਪੂਰੀ ਐਪ ਵਿੱਚ ਤੁਰੰਤ ਲਾਈਵ ਸਿੰਕ ਫਿਕਸ, Customize Today ਵਿੱਚ Staff & Services ਅਤੇ Family Members ਸ਼ਾਮਲ, ਹੋਮ ਤੇ ਅਗਲੇ 7 ਦਿਨਾਂ ਦੇ Birthdays & Anniversaries ਕਾਰਡ, ਅਤੇ Settings ਵਿੱਚੋਂ Family Hub ਕਾਰਡ ਹਟਾਇਆ।',
               'v1.12.0: Today ਪੇਜ ਤੇ ਸਰਚ ਬਾਰ ਨੂੰ ਸਭ ਤੋਂ ਉੱਪਰ ਕਰਕੇ ਲਾਈਵ Universal Quick Search ਬਣਾਇਆ ਅਤੇ Upcoming Birthdays & Anniversaries ਕਾਰਡ ਨੂੰ ਸਭ ਤੋਂ ਹੇਠਾਂ ਰੱਖਿਆ।',
-              'v1.13.0: Upcoming Birthdays & Anniversaries ਕਾਰਡ ਵਿੱਚ 1-ਟੈਪ WA Wish ਬਟਨ ਸ਼ਾਮਲ — 5 ਜਨਮਦਿਨ / ਵਰ੍ਹੇਗੰਢ ਟੈਂਪਲੇਟ ਚੁਣ ਕੇ ਸਿੱਧਾ WhatsApp ਤੇ ਭੇਜੋ।'
+              'v1.13.0: Upcoming Birthdays & Anniversaries ਕਾਰਡ ਵਿੱਚ 1-ਟੈਪ WA Wish ਬਟਨ ਸ਼ਾਮਲ — 5 ਜਨਮਦਿਨ / ਵਰ੍ਹੇਗੰਢ ਟੈਂਪਲੇਟ ਚੁਣ ਕੇ ਸਿੱਧਾ WhatsApp ਤੇ ਭੇਜੋ।',
+              'v1.14.0: 10-ਸਕਿੰਟ First-Time Setup Card, Morning Check 1-ਟੈਪ ਸਟ੍ਰਿਪ ਅਤੇ Paid Fees/Bills ਤੇ Paid By ਟੈਗ + WA ਰਸੀਦ ਸ਼ਾਮਲ ਕੀਤੀ।',
+              'v1.15.0: ਉੱਪਰ ਵਾਲੇ Language ਬਟਨ ਤੇ ਟੈਪ ਕਰਦਿਆਂ ਹੀ ਸਾਰੀਆਂ 6 ਭਾਸ਼ਾਵਾਂ ਦਾ ਪੌਪਅੱਪ ਖੁੱਲ੍ਹੇਗਾ — 1 ਟੈਪ ਵਿੱਚ ਬਦਲੋ।',
+              'v1.16.0: ਹੋਮ ਤੋਂ First-Time Setup ਕਾਰਡ ਅਤੇ Morning Check ਸਟ੍ਰਿਪ ਹਟਾਈ ਗਈ। Paid Fees/Bills ਤੇ WA ਰਸੀਦ ਬਟਨ ਫਿਕਸ ਕੀਤਾ ਗਿਆ।'
             ]
           }
         ]
@@ -16648,7 +16670,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.13.0';
+    var APP_VERSION = '1.16.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16878,6 +16900,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.16.0 — Cleaner Home & Fixed WA Receipt Button', p: 'Removed the First-Time Setup card and Morning Check strip from Home. Converted the WA Receipt button on paid Kids Fees & Utility Bills into a native WhatsApp link (with anchor + Web Share + clipboard fallback) so it opens reliably on Android Chrome & PWAs.' },
+            { h: 'v1.15.0 — 1-Tap Language Picker Popup', p: 'Replaced repeated cycling on the top header Language button with a clean popup modal listing all 6 languages (English, हिंदी, Hinglish, తెలుగు, ગુજરાતી, ਪੰਜਾਬੀ) with active checkmark so users can switch in 1 tap.' },
+            { h: 'v1.14.0 — First-Time Setup Card, Morning Check Strip & Pay-Day WA Receipt', p: 'Added 10-second First-Time Setup Card with 3 one-tap Home presets (Milk & Bills / Kids & Family / Parents Care), Aaj ka Morning Check 1-tap strip (Milk, Newspaper, Water/Tiffin, Morning Meds), and Paid By cycling tag (UPI/Cash/Husband/Wife/Bank) + 1-tap WhatsApp Receipt on paid Kids Fees & Utility Bills (all 6 languages).' },
             { h: 'v1.13.0 — WhatsApp Wish Templates for Upcoming Birthdays & Anniversaries', p: 'Added a 1-tap WA Wish button on every row inside Upcoming (Next 7 Days) with a clean in-app modal offering 5 distinct Birthday templates and 5 Anniversary/Special Date templates across all 6 languages, editable preview, Copy button, and direct WhatsApp send (auto-fills saved phone or lets you pick any contact).' },
             { h: 'v1.12.0 — Top Universal Live Search & Bottom Upcoming Birthdays', p: 'Moved the Search / Smart Command bar to the very top of Today and added instant live suggestions across all pages (members, settings, milk, bills, kids fees, staff, vehicle/AMC, notes, partner, vacation, backup, guide) plus live saved user items. Moved Upcoming Birthdays & Anniversaries (Next 7 Days) to the very bottom of Today.' },
             { h: 'v1.11.0 — Instant Live Sync Everywhere, Customize Today Upgrades, Next-7-Days Upcoming & Cleaner Settings', p: 'Fixed silent wrong function name (renderMonthlyAggregateV85 → renderMonthlyAggDashV85) and hooked global syncAllLiveTotalsV1110() into saveState() and switchTab(home) so Kids Fees, Bills, Gas, Milk, Staff & Family updates reflect instantly everywhere. Added Staff & Services and Family Members to Customize Today (now 6/6 languages). Added Upcoming Birthdays & Anniversaries (Next 7 Days) card on Home. Removed duplicate Family Hub Modules card from Settings.' },
@@ -16980,6 +17005,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.16.0 — Cleaner Home & Fixed WA Receipt Button', p: 'Removed the First-Time Setup card and Morning Check strip from Home. Converted the WA Receipt button on paid Kids Fees & Utility Bills into a native WhatsApp link (with anchor + Web Share + clipboard fallback) so it opens reliably on Android Chrome & PWAs.' },
+            { h: 'v1.15.0 — 1-Tap Language Picker Popup', p: 'Replaced repeated cycling on the top header Language button with a clean popup modal listing all 6 languages (English, हिंदी, Hinglish, తెలుగు, ગુજરાતી, ਪੰਜਾਬੀ) with active checkmark so users can switch in 1 tap.' },
+            { h: 'v1.14.0 — First-Time Setup Card, Morning Check Strip & Pay-Day WA Receipt', p: 'Added 10-second First-Time Setup Card with 3 one-tap Home presets (Milk & Bills / Kids & Family / Parents Care), Aaj ka Morning Check 1-tap strip (Milk, Newspaper, Water/Tiffin, Morning Meds), and Paid By cycling tag (UPI/Cash/Husband/Wife/Bank) + 1-tap WhatsApp Receipt on paid Kids Fees & Utility Bills (all 6 languages).' },
             { h: 'v1.13.0 — WhatsApp Wish Templates for Upcoming Birthdays & Anniversaries', p: 'Added a 1-tap WA Wish button on every row inside Upcoming (Next 7 Days) with a clean in-app modal offering 5 distinct Birthday templates and 5 Anniversary/Special Date templates across all 6 languages, editable preview, Copy button, and direct WhatsApp send (auto-fills saved phone or lets you pick any contact).' },
             { h: 'v1.12.0 — Top Universal Live Search & Bottom Upcoming Birthdays', p: 'Moved the Search / Smart Command bar to the very top of Today and added instant live suggestions across all pages (members, settings, milk, bills, kids fees, staff, vehicle/AMC, notes, partner, vacation, backup, guide) plus live saved user items. Moved Upcoming Birthdays & Anniversaries (Next 7 Days) to the very bottom of Today.' },
             { h: 'v1.11.0 — Instant Live Sync Everywhere, Customize Today Upgrades, Next-7-Days Upcoming & Cleaner Settings', p: 'Fixed silent wrong function name (renderMonthlyAggregateV85 → renderMonthlyAggDashV85) and hooked global syncAllLiveTotalsV1110() into saveState() and switchTab(home) so Kids Fees, Bills, Gas, Milk, Staff & Family updates reflect instantly everywhere. Added Staff & Services and Family Members to Customize Today (now 6/6 languages). Added Upcoming Birthdays & Anniversaries (Next 7 Days) card on Home. Removed duplicate Family Hub Modules card from Settings.' },
@@ -21452,6 +21480,319 @@
       var url = window.buildWishWhatsAppUrlV1130(ph ? ph.value : '', txt);
       window.open(url, '_blank', 'noopener');
       window.closeWishModalV1130();
+    };
+  </script>
+
+
+  <!-- v1.14.0: First-Time Setup Card, Morning Check Strip & Pay-Day Receipt/Tag -->
+  <script>
+    var V1140_I18N = {
+      en: {
+        ftTitle: 'What do you want to track first?', ftSub: 'Pick one to personalize your Home screen in 1 tap', skip: 'Skip',
+        pDaily: 'Milk & Bills', pFam: 'Kids & Family', pPar: 'Parents Care',
+        presetToast: 'Home screen personalized!',
+        mcTitle: 'Morning Check', mcDone: 'Done', mcSkip: 'Skip', mcPend: 'Tap',
+        milk: 'Milk', paper: 'Newspaper', water: 'Water / Tiffin', meds: 'Morning Meds',
+        rcptTitle: 'Payment Receipt', rcptPaidBy: 'Paid by', rcptAmt: 'Amount', rcptDate: 'Date', rcptNote: 'Logged via Dincharya Assistant'
+      },
+      hi: {
+        ftTitle: 'आप सबसे पहले क्या ट्रैक करना चाहते हैं?', ftSub: '1 टैप में अपना होम पेज अपने हिसाब से सेट करें', skip: 'छोड़ें',
+        pDaily: 'दूध व बिल', pFam: 'बच्चे व परिवार', pPar: 'पेरेंट्स केयर',
+        presetToast: 'होम पेज आपके हिसाब से सेट हो गया!',
+        mcTitle: 'आज का मॉर्निंग चेक', mcDone: 'हो गया', mcSkip: 'स्किप', mcPend: 'टैप करें',
+        milk: 'दूध', paper: 'अख़बार', water: 'पानी / टिफ़िन', meds: 'सुबह की दवाई',
+        rcptTitle: 'भुगतान रसीद', rcptPaidBy: 'भुगतान किया', rcptAmt: 'राशि', rcptDate: 'तारीख़', rcptNote: 'दिनचर्या असिस्टेंट से दर्ज'
+      },
+      hinglish: {
+        ftTitle: 'Aap sabse pehle kya track karna chahte hain?', ftSub: '1 tap mein apna Home screen set karein', skip: 'Skip',
+        pDaily: 'Milk & Bills', pFam: 'Kids & Family', pPar: 'Parents Care',
+        presetToast: 'Home screen set ho gayi!',
+        mcTitle: 'Aaj ka Morning Check', mcDone: 'Done', mcSkip: 'Skip', mcPend: 'Tap',
+        milk: 'Doodh', paper: 'Newspaper', water: 'Paani / Tiffin', meds: 'Morning Dawai',
+        rcptTitle: 'Payment Receipt', rcptPaidBy: 'Paid by', rcptAmt: 'Amount', rcptDate: 'Date', rcptNote: 'Dincharya Assistant se logged'
+      },
+      te: {
+        ftTitle: 'మీరు ముందుగా ఏమి ట్రాక్ చేయాలనుకుంటున్నారు?', ftSub: '1 ట్యాప్‌లో మీ హోమ్ స్క్రీన్‌ను సెట్ చేసుకోండి', skip: 'దాటవేయి',
+        pDaily: 'పాలు & బిల్లులు', pFam: 'పిల్లలు & కుటుంబం', pPar: 'తల్లిదండ్రుల కేర్',
+        presetToast: 'హోమ్ స్క్రీన్ అప్‌డేట్ అయింది!',
+        mcTitle: 'ఉదయం చెక్', mcDone: 'పూర్తి', mcSkip: 'స్కిప్', mcPend: 'ట్యాప్',
+        milk: 'పాలు', paper: 'పేపర్', water: 'నీళ్లు / టిఫిన్', meds: 'ఉదయం మందులు',
+        rcptTitle: 'చెల్లింపు రసీదు', rcptPaidBy: 'చెల్లించినవారు', rcptAmt: 'మొత్తం', rcptDate: 'తేదీ', rcptNote: 'దినచర్య అసిస్టెంట్ ద్వారా నమోదు'
+      },
+      gu: {
+        ftTitle: 'તમે પહેલા શું ટ્રેક કરવા માંગો છો?', ftSub: '1 ટેપમાં તમારી હોમ સ્ક્રીન સેટ કરો', skip: 'છોડો',
+        pDaily: 'દૂધ અને બિલ', pFam: 'બાળકો અને પરિવાર', pPar: 'માતા-પિતા કેર',
+        presetToast: 'હોમ સ્ક્રીન સેટ થઈ ગઈ!',
+        mcTitle: 'સવારનું ચેક', mcDone: 'થઈ ગયું', mcSkip: 'સ્કિપ', mcPend: 'ટેપ',
+        milk: 'દૂધ', paper: 'છાપું', water: 'પાણી / ટિફિન', meds: 'સવારની દવા',
+        rcptTitle: 'ચુકવણી રસીદ', rcptPaidBy: 'ચુકવનાર', rcptAmt: 'રકમ', rcptDate: 'તારીખ', rcptNote: 'દિનચર્યા આસિસ્ટન્ટ દ્વારા નોંધ'
+      },
+      pa: {
+        ftTitle: 'ਤੁਸੀਂ ਪਹਿਲਾਂ ਕੀ ਟਰੈਕ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?', ftSub: '1 ਟੈਪ ਵਿੱਚ ਆਪਣੀ ਹੋਮ ਸਕ੍ਰੀਨ ਸੈੱਟ ਕਰੋ', skip: 'ਛੱਡੋ',
+        pDaily: 'ਦੁੱਧ ਤੇ ਬਿੱਲ', pFam: 'ਬੱਚੇ ਤੇ ਪਰਿਵਾਰ', pPar: 'ਮਾਪਿਆਂ ਦੀ ਕੇਅਰ',
+        presetToast: 'ਹੋਮ ਸਕ੍ਰੀਨ ਸੈੱਟ ਹੋ ਗਈ!',
+        mcTitle: 'ਸਵੇਰ ਦਾ ਚੈੱਕ', mcDone: 'ਹੋ ਗਿਆ', mcSkip: 'ਸਕਿੱਪ', mcPend: 'ਟੈਪ',
+        milk: 'ਦੁੱਧ', paper: 'ਅਖ਼ਬਾਰ', water: 'ਪਾਣੀ / ਟਿਫ਼ਿਨ', meds: 'ਸਵੇਰ ਦੀ ਦਵਾਈ',
+        rcptTitle: 'ਭੁਗਤਾਨ ਰਸੀਦ', rcptPaidBy: 'ਭੁਗਤਾਨ ਕੀਤਾ', rcptAmt: 'ਰਕਮ', rcptDate: 'ਤਾਰੀਖ਼', rcptNote: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ ਰਾਹੀਂ ਦਰਜ'
+      }
+    };
+
+    var _SETUP_FLAG_V1140 = 'dincharya_setup_v1140';
+    var _MC_KEY_V1140 = 'dincharya_morning_check_v1140';
+    var _PAID_BY_OPTS_V1140 = ['UPI', 'Cash', 'Husband', 'Wife', 'Bank'];
+
+    function _v1140T() {
+      var l = (typeof getRoleLang === 'function') ? getRoleLang('customer') : 'en';
+      return V1140_I18N[l] ? V1140_I18N[l] : V1140_I18N.en;
+    }
+
+    function _todayKeyV1140() {
+      if (typeof TODAY_STR === 'string' && TODAY_STR) return TODAY_STR;
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    window.applyFirstTimeSetupV1140 = function() {
+      var card = document.getElementById('firstTimeSetupCardV1140');
+      if (!card) return;
+      var t = _v1140T();
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('ftSetupTitleV1140', t.ftTitle);
+      setTxt('ftSetupSubV1140', t.ftSub);
+      setTxt('ftSetupSkipBtnV1140', t.skip);
+      setTxt('ftPresetDailyV1140', t.pDaily);
+      setTxt('ftPresetFamV1140', t.pFam);
+      setTxt('ftPresetParV1140', t.pPar);
+      var done = false;
+      try { done = localStorage.getItem(_SETUP_FLAG_V1140) === '1'; } catch (e) {}
+      card.classList.toggle('hidden', done);
+    };
+
+    window.dismissFirstTimeSetupV1140 = function() {
+      try { localStorage.setItem(_SETUP_FLAG_V1140, '1'); } catch (e) {}
+      var card = document.getElementById('firstTimeSetupCardV1140');
+      if (card) card.classList.add('hidden');
+    };
+
+    window.applyHomePresetV1140 = function(presetName) {
+      var presets = {
+        daily: { order: ['milk', 'gas', 'budget', 'staff', 'kids', 'parents', 'home', 'members'], enabled: { milk: true, gas: true, budget: true, staff: true, kids: false, parents: false, home: false, members: false }, setupDone: true },
+        family: { order: ['milk', 'kids', 'budget', 'members', 'home', 'gas', 'parents', 'staff'], enabled: { milk: true, kids: true, budget: true, members: true, home: true, gas: false, parents: false, staff: false }, setupDone: true },
+        parents: { order: ['parents', 'members', 'staff', 'budget', 'milk', 'gas', 'kids', 'home'], enabled: { parents: true, members: true, staff: true, budget: true, milk: false, gas: false, kids: false, home: false }, setupDone: true }
+      };
+      var prefs = presets[presetName] || presets.daily;
+      if (typeof saveHomePrefsV76 === 'function') saveHomePrefsV76(prefs);
+      else try { localStorage.setItem('dincharya_home_prefs_v76', JSON.stringify(prefs)); } catch (e) {}
+      if (typeof renderHomeCustomV76 === 'function') renderHomeCustomV76();
+      window.dismissFirstTimeSetupV1140();
+      if (typeof showToast === 'function') showToast(_v1140T().presetToast);
+    };
+
+    function _loadMorningCheckV1140() {
+      var tk = _todayKeyV1140();
+      try {
+        var all = JSON.parse(localStorage.getItem(_MC_KEY_V1140) || '{}');
+        if (all && typeof all[tk] === 'object' && all[tk]) return all[tk];
+      } catch (e) {}
+      return { milk: 'pending', paper: 'pending', water: 'pending', meds: 'pending' };
+    }
+
+    function _saveMorningCheckV1140(dayObj) {
+      var tk = _todayKeyV1140();
+      try {
+        var all = JSON.parse(localStorage.getItem(_MC_KEY_V1140) || '{}');
+        all[tk] = dayObj;
+        localStorage.setItem(_MC_KEY_V1140, JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    window.toggleMorningCheckV1140 = function(key) {
+      var cur = _loadMorningCheckV1140();
+      var seq = ['pending', 'done', 'skip'];
+      var idx = seq.indexOf(cur[key] || 'pending');
+      cur[key] = seq[(idx + 1) % seq.length];
+      _saveMorningCheckV1140(cur);
+      window.renderMorningCheckV1140();
+    };
+
+    window.renderMorningCheckV1140 = function() {
+      var grid = document.getElementById('mcGridV1140');
+      if (!grid) return;
+      var t = _v1140T();
+      var tEl = document.getElementById('mcTitleV1140');
+      if (tEl) tEl.textContent = t.mcTitle;
+      var data = _loadMorningCheckV1140();
+      var items = [
+        { k: 'milk', icon: '🥛', lbl: t.milk },
+        { k: 'paper', icon: '📰', lbl: t.paper },
+        { k: 'water', icon: '💧', lbl: t.water },
+        { k: 'meds', icon: '💊', lbl: t.meds }
+      ];
+      var doneCnt = 0;
+      grid.innerHTML = items.map(function(it) {
+        var st = data[it.k] || 'pending';
+        if (st === 'done') doneCnt++;
+        var cls = st === 'done'
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+          : (st === 'skip' ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100');
+        var stTxt = st === 'done' ? ('✓ ' + t.mcDone) : (st === 'skip' ? ('✗ ' + t.mcSkip) : t.mcPend);
+        return '<button type="button" onclick="toggleMorningCheckV1140(\'' + it.k + '\')" class="rounded-xl border px-2 py-2 flex flex-col items-center justify-center gap-0.5 transition ' + cls + '">'
+          + '<span class="text-base leading-none">' + it.icon + '</span>'
+          + '<span class="text-[10.5px] font-bold truncate max-w-full">' + it.lbl + '</span>'
+          + '<span class="text-[9.5px] font-semibold opacity-80">' + stTxt + '</span></button>';
+      }).join('');
+      var bEl = document.getElementById('mcBadgeV1140');
+      if (bEl) bEl.textContent = doneCnt + '/4 ' + t.mcDone;
+    };
+
+    window.cyclePaidByV1140 = function(arrKey, itemId) {
+      if (typeof state === 'undefined' || !state || !state.family) return;
+      var arr = state.family[arrKey] || [];
+      var item = arr.find(function(x) { return x.id === itemId; });
+      if (!item) return;
+      var cur = item.paidBy || 'UPI';
+      var nextIdx = (_PAID_BY_OPTS_V1140.indexOf(cur) + 1) % _PAID_BY_OPTS_V1140.length;
+      item.paidBy = _PAID_BY_OPTS_V1140[nextIdx];
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderFamilyHub === 'function') renderFamilyHub();
+    };
+
+    window.buildPaymentReceiptUrlV1140 = function(item) {
+      var t = _v1140T();
+      var txt = '✅ ' + t.rcptTitle + '\n'
+        + '• ' + String(item.name || 'Payment') + '\n'
+        + '• ' + t.rcptAmt + ': ₹' + (item.amt || 0) + '\n'
+        + '• ' + t.rcptDate + ': ' + (item.date || _todayKeyV1140()) + '\n'
+        + '• ' + t.rcptPaidBy + ': ' + (item.paidBy || 'UPI') + '\n'
+        + '— ' + t.rcptNote;
+      return 'https://wa.me/?text=' + encodeURIComponent(txt);
+    };
+
+    window.buildPaymentReceiptTextV1160 = function(item) {
+      var t = _v1140T();
+      return '✅ ' + t.rcptTitle + '\n'
+        + '• ' + String(item.name || 'Payment') + '\n'
+        + '• ' + t.rcptAmt + ': ₹' + (item.amt || 0) + '\n'
+        + '• ' + t.rcptDate + ': ' + (item.date || _todayKeyV1140()) + '\n'
+        + '• ' + t.rcptPaidBy + ': ' + (item.paidBy || 'UPI') + '\n'
+        + '— ' + t.rcptNote;
+    };
+
+    window.buildPaymentReceiptUrlV1140 = function(item) {
+      return 'https://wa.me/?text=' + encodeURIComponent(window.buildPaymentReceiptTextV1160(item));
+    };
+
+    window.sendPaymentReceiptWAV1140 = function(arrKey, itemId) {
+      if (typeof state === 'undefined' || !state || !state.family) return;
+      var arr = state.family[arrKey] || [];
+      var item = arr.find(function(x) { return x.id === itemId; });
+      if (!item) return;
+      var text = window.buildPaymentReceiptTextV1160(item);
+      var url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      try {
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() { try { a.remove(); } catch (e) {} }, 250);
+        return;
+      } catch (e) {}
+      if (navigator.share) {
+        navigator.share({ title: _v1140T().rcptTitle, text: text }).catch(function() {
+          if (typeof showToast === 'function') showToast('Receipt copied!');
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      if (typeof showToast === 'function') showToast('Receipt copied! Paste in WhatsApp.');
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        window.applyFirstTimeSetupV1140();
+        window.renderMorningCheckV1140();
+      }, 150);
+    });
+    if (typeof window.applyLanguage === 'function') {
+      var _origLangV1140 = window.applyLanguage;
+      window.applyLanguage = function() {
+        var r = _origLangV1140.apply(this, arguments);
+        try {
+          window.applyFirstTimeSetupV1140();
+          window.renderMorningCheckV1140();
+        } catch (e) {}
+        return r;
+      };
+    }
+  </script>
+
+
+  <!-- v1.15.0: Instant 6-Language Picker Popup -->
+  <div id="langPickerModalV1150" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeLangPickerModalV1150()">
+    <div class="w-full max-w-xs bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">🌐</span>
+          <h3 id="lpTitleV1150" class="text-sm font-extrabold text-slate-900 truncate">Choose Language</h3>
+        </div>
+        <button type="button" onclick="closeLangPickerModalV1150()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0" aria-label="Close">✕</button>
+      </div>
+      <div id="lpListV1150" class="grid grid-cols-1 gap-1.5"></div>
+    </div>
+  </div>
+
+  <script>
+    var LANG_PICKER_OPTS_V1150 = [
+      { code: 'en', native: 'English', sub: 'English', badge: 'EN' },
+      { code: 'hi', native: 'हिंदी', sub: 'Hindi', badge: 'हिं' },
+      { code: 'hinglish', native: 'Hinglish', sub: 'Hindi + English', badge: 'HG' },
+      { code: 'te', native: 'తెలుగు', sub: 'Telugu', badge: 'తె' },
+      { code: 'gu', native: 'ગુજરાતી', sub: 'Gujarati', badge: 'ગુ' },
+      { code: 'pa', native: 'ਪੰਜਾਬੀ', sub: 'Punjabi', badge: 'ਪੰ' }
+    ];
+
+    var LANG_PICKER_TITLE_V1150 = {
+      en: 'Choose Language',
+      hi: 'भाषा चुनें',
+      hinglish: 'Language Chunein',
+      te: 'భాషను ఎంచుకోండి',
+      gu: 'ભાષા પસંદ કરો',
+      pa: 'ਭਾਸ਼ਾ ਚੁਣੋ'
+    };
+
+    window.openLangPickerModalV1150 = function() {
+      var modal = document.getElementById('langPickerModalV1150');
+      var list = document.getElementById('lpListV1150');
+      var title = document.getElementById('lpTitleV1150');
+      if (!modal || !list) return;
+      var cur = (typeof getRoleLang === 'function') ? getRoleLang('customer') : ((typeof state !== 'undefined' && state.lang) ? state.lang : 'en');
+      if (title) title.textContent = LANG_PICKER_TITLE_V1150[cur] || 'Choose Language';
+      list.innerHTML = LANG_PICKER_OPTS_V1150.map(function(opt) {
+        var active = opt.code === cur;
+        return '<button type="button" onclick="pickLangV1150(\'' + opt.code + '\')" class="w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-2 text-left transition ' + (active ? 'bg-teal-50 border-teal-400 text-teal-900' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800') + '">'
+          + '<span class="flex items-center gap-2.5 min-w-0">'
+          + '<span class="w-8 h-8 rounded-xl flex items-center justify-center text-[11px] font-black shrink-0 ' + (active ? 'bg-teal-600 text-white' : 'bg-white border border-slate-200 text-slate-600') + '">' + opt.badge + '</span>'
+          + '<span class="min-w-0"><span class="block text-xs font-extrabold truncate">' + opt.native + '</span>'
+          + '<span class="block text-[10px] text-slate-500 truncate">' + opt.sub + '</span></span></span>'
+          + (active ? '<span class="text-teal-700 font-black text-sm shrink-0">✓</span>' : '')
+          + '</button>';
+      }).join('');
+      modal.classList.remove('hidden');
+    };
+
+    window.closeLangPickerModalV1150 = function() {
+      var modal = document.getElementById('langPickerModalV1150');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.pickLangV1150 = function(code) {
+      if (typeof setLanguage === 'function') setLanguage(code, 'customer');
+      window.closeLangPickerModalV1150();
     };
   </script>
 
