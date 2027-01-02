@@ -1991,6 +1991,24 @@
         
         
 
+                <!-- v1.23.0: Compact Saved Addresses & Gazetted Holidays Card -->
+        <div id="addrHolCardV1230" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="min-w-0">
+              <h2 id="addrSetTitleV1230" class="text-sm font-bold text-slate-900 flex items-center gap-1.5"><span>📍</span><span>Saved Addresses</span></h2>
+              <p id="addrSetSubV1230" class="text-[11px] text-slate-500 truncate">0 saved • Copy or share on WhatsApp</p>
+            </div>
+            <button type="button" id="addrManageBtnV1230" onclick="openAddrModalV1230()" class="shrink-0 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Manage</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="holSetTitleV1230" class="text-sm font-bold text-slate-900 flex items-center gap-1.5"><span>🗓️</span><span>Gazetted Holidays</span></h2>
+              <p id="holSetSubV1230" class="text-[11px] text-slate-500 truncate">India 2027 • Festival wishes</p>
+            </div>
+            <button type="button" id="holViewBtnV1230" onclick="openHolModalV1230()" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold">View</button>
+          </div>
+        </div>
+
         <!-- v1.19.0: Security & 4-Digit App PIN Lock -->
         <div id="secCardV1190" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
@@ -2072,7 +2090,7 @@
               </div>
               <p id="aboutSubV110" class="text-[11px] text-slate-500">Offline-first daily routine & family tracker</p>
             </div>
-            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.21.1</span>
+            <span id="aboutVerBadgeV110" class="shrink-0 px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold">v1.23.0</span>
           </div>
 
           <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
@@ -2096,9 +2114,9 @@
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.21.1)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
+              <a id="aboutWaLinkV110" href="https://wa.me/919812367557?text=Hi%20Rahul%2C%20I%20need%20help%20with%20Dincharya%20Assistant%20(v1.23.0)." target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold text-center transition">WhatsApp</a>
               <a id="aboutCallLinkV110" href="tel:+919812367557" class="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[10.5px] font-bold text-center transition">Call</a>
-              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.21.1)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
+              <a id="aboutEmailLinkV110" href="mailto:Rahulbazad@gmail.com?subject=Dincharya%20Assistant%20Support%20(v1.23.0)" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-bold text-center transition">Email</a>
             </div>
           </div>
         </div>
@@ -4395,7 +4413,7 @@
         <!-- Drawer Footer (v1.1.0: Live Version + Tap to Open About) -->
         <button type="button" id="drawerFooterV110" onclick="openAboutFromDrawerV110()" class="w-full text-left border-t border-slate-100 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0 transition">
           <div class="min-w-0">
-            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.21.1</span></div>
+            <div class="font-bold text-slate-700 truncate">Dincharya Assistant • <span id="drawerVersionPillV110">v1.23.0</span></div>
             <div class="text-[10px] text-slate-400">Offline-First • Private • Tap for About</div>
           </div>
           <span id="drawerLangPill" class="font-bold text-teal-700 shrink-0">हिं</span>
@@ -4409,7 +4427,7 @@
         <div class="px-4 py-3.5 bg-teal-800 text-white flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 id="aboutModalTitleV110" class="text-sm font-extrabold truncate">About Dincharya</h3>
-            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.21.1</p>
+            <p id="aboutModalSubV110" class="text-[10.5px] text-teal-100 truncate">Dincharya Assistant • v1.23.0</p>
           </div>
           <button type="button" onclick="closeAboutPolicyModalV110()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" aria-label="Close">×</button>
         </div>
@@ -14029,6 +14047,8 @@
               'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
               'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
               'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।',
+              'v1.23.0: Settings में Saved Addresses (मल्टीपल पते, Copy व WhatsApp शेयर) और India Gazetted Holidays 2027 (नया साल आने पर ऑनलाइन ऑटो-सिंक + प्रमुख त्योहारों पर वन-टाइम विश पॉपअप) जोड़े गए।',
+              'v1.22.0: नए साल पर ऐप की तरफ़ से एक बार दिखने वाला शुभ कामना पॉपअप (Happy New Year) जोड़ा गया — Skip या बंद करने पर दोबारा नहीं दिखता।',
               'v1.21.0: मेन्यू व About में हार्डकोडेड v1.1.0 की जगह अब सही लाइव वर्ज़न दिखेगा और ऊपर वाला Reload बटन अब तुरंत स्टेटस दिखाकर नया अपडेट होने पर कैश क्लियर करके रीलोड करेगा (सभी 6 भाषाओं में)।'
             ]
           }
@@ -14148,6 +14168,8 @@
               'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
               'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
               'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).',
+              'v1.23.0: Added Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and India Gazetted Holidays 2027 (auto-syncs online when the year changes + one-time major festival wish popup) in Settings.',
+              'v1.22.0: Added a one-time Happy New Year greeting popup from Dincharya Assistant (Jan 1–7) that dismisses permanently for the year once skipped or closed.',
               'v1.21.0: Fixed hardcoded v1.1.0 labels in Drawer/About/Support links to show the live version, and upgraded the top header Reload button with instant status feedback (6/6 languages) and automatic cache-clear reload when a newer version is found.'
             ]
           },
@@ -14280,6 +14302,8 @@
               'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
               'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
               'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).',
+              'v1.23.0: Settings mein Saved Addresses (multiple addresses, Copy & WhatsApp share) aur India Gazetted Holidays 2027 (year change par auto online sync + major festival wish popup) jode gaye.',
+              'v1.22.0: Naye saal par app ki taraf se one-time Happy New Year popup joda gaya — Skip ya close karne par dobara nahi dikhega.',
               'v1.21.0: Drawer/About/Support mein hardcoded v1.1.0 hata kar live version dikhaya gaya, aur upar Reload button mein instant feedback (6 languages) + naya update milte hi auto cache-clear reload add kiya.'
             ]
           },
@@ -14423,6 +14447,8 @@
               'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
               'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
               'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.',
+              'v1.23.0: Settings లో Saved Addresses (బహుళ చిరునామాలు, Copy & WhatsApp షేర్) మరియు India Gazetted Holidays 2027 (సంవత్సరం మారగానే ఆటో ఆన్‌లైన్ సింక్ + పండుగ శుభాకాంక్షల పాప్‌అప్) జోడించాము.',
+              'v1.22.0: కొత్త సంవత్సరం కోసం ఒకసారి మాత్రమే కనిపించే Happy New Year శుభాకాంక్షల పాప్‌అప్ జోడించాము — స్కిప్ లేదా మూసివేస్తే మళ్లీ కనిపించదు.',
               'v1.21.0: పాత v1.1.0 లేబుళ్లను లైవ్ వెర్షన్‌కు అప్‌డేట్ చేసి, పైనున్న Reload బటన్‌ను 6 భాషల తక్షణ ఫీడ్‌బ్యాక్ & ఆటో రీలోడ్‌తో ఫిక్స్ చేశాము.'
             ]
           },
@@ -14509,6 +14535,8 @@
               'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
               'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
               'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.',
+              'v1.23.0: Settings માં Saved Addresses (બહુવિધ સરનામાં, Copy અને WhatsApp શેર) અને India Gazetted Holidays 2027 (નવા વર્ષે ઓટો ઓનલાઇન સિંક + તહેવાર શુભેચ્છા પોપઅપ) ઉમેર્યા.',
+              'v1.22.0: નવા વર્ષ પર એપ તરફથી એકવાર દેખાતું Happy New Year શુભેચ્છા પોપઅપ ઉમેર્યું — સ્કિપ અથવા બંધ કર્યા પછી ફરી નહીં દેખાય.',
               'v1.21.0: જૂના v1.1.0 લેબલ હટાવી લાઇવ વર્ઝન બતાવ્યું અને ઉપરનું Reload બટન 6 ભાષાના ફીડબેક અને ઓટો રીલોડ સાથે ફિક્સ કર્યું.'
             ]
           }
@@ -14583,6 +14611,8 @@
               'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
               'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
               'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।',
+              'v1.23.0: Settings ਵਿੱਚ Saved Addresses (ਕਈ ਪਤੇ, Copy ਤੇ WhatsApp ਸ਼ੇਅਰ) ਅਤੇ India Gazetted Holidays 2027 (ਸਾਲ ਬਦਲਣ ਤੇ ਆਟੋ ਆਨਲਾਈਨ ਸਿੰਕ + ਤਿਉਹਾਰ ਵਧਾਈ ਪੌਪਅੱਪ) ਜੋੜੇ ਗਏ।',
+              'v1.22.0: ਨਵੇਂ ਸਾਲ ਤੇ ਐਪ ਵੱਲੋਂ ਇੱਕ ਵਾਰ ਦਿਸਣ ਵਾਲਾ Happy New Year ਵਧਾਈ ਪੌਪਅੱਪ ਜੋੜਿਆ — ਸਕਿੱਪ ਜਾਂ ਬੰਦ ਕਰਨ ਤੇ ਦੁਬਾਰਾ ਨਹੀਂ ਦਿਸੇਗਾ।',
               'v1.21.0: ਪੁਰਾਣੇ v1.1.0 ਲੇਬਲਾਂ ਦੀ ਥਾਂ ਲਾਈਵ ਵਰਜ਼ਨ ਦਿਖਾਇਆ ਅਤੇ ਉੱਪਰ ਵਾਲੇ Reload ਬਟਨ ਨੂੰ 6 ਭਾਸ਼ਾਵਾਂ ਦੇ ਫੀਡਬੈਕ ਤੇ ਆਟੋ ਰੀਲੋਡ ਨਾਲ ਫਿਕਸ ਕੀਤਾ।'
             ]
           }
@@ -16646,7 +16676,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.21.1';
+    var APP_VERSION = '1.23.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16893,7 +16923,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.21.0 — Fixed Hardcoded v1.1.0 Labels & Upgraded Header Reload Button', p: 'Replaced all 5 hardcoded v1.1.0 static HTML strings (Drawer footer, About badge, modal subtitle, WhatsApp & email support links) with v1.21.0 and ensured applyAboutV110() always syncs live. Upgraded the top header Reload button with immediate feedback across all 6 languages and automatic cache-clear reload when a newer version is detected.' },
+            { h: 'v1.23.0 — Saved Addresses & Auto-Sync Gazetted Holidays', p: 'Added Settings → Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and Settings → Gazetted Holidays (2027 DoPT list offline, automatic online sync on year rollover, and one-time major festival wish popup with Share Wish button) in all 6 languages.' },
+        { h: 'v1.22.0 — One-Time Happy New Year Greeting Popup', p: 'Added a festive one-time Happy New Year popup from Dincharya Assistant (active Jan 1–7 each year) in all 6 languages; once skipped or closed, it will not reappear for that year.' },
+        { h: 'v1.21.0 — Fixed Hardcoded v1.1.0 Labels & Upgraded Header Reload Button', p: 'Replaced all 5 hardcoded v1.1.0 static HTML strings (Drawer footer, About badge, modal subtitle, WhatsApp & email support links) with v1.21.0 and ensured applyAboutV110() always syncs live. Upgraded the top header Reload button with immediate feedback across all 6 languages and automatic cache-clear reload when a newer version is detected.' },
             { h: 'v1.20.0 — Automatic Zero-Password Sealed Backup Files (.dch)', p: 'All exported and WhatsApp-shared backup files (Milk, Gas, Family Members, Selective & Full) are now automatically sealed/encoded with a random nonce and integrity checksum (.dch / .txt fallback) — unreadable in normal text viewers and restored seamlessly by the app with no password prompt. Older plain backups stay backward compatible.' },
             { h: 'v1.19.0 — Security & 4-Digit App PIN Lock, Headers & Backup Warning', p: 'Added Security & App Lock card in Settings (salted SHA-256 4-digit PIN lock + keypad overlay + auto-lock timer + Wipe All Data with styled confirmation popup), Backup privacy warning, Cloudflare _headers security policy, no-referrer meta tag, and Phase 2 security roadmap items under Upcoming Features (all 6 languages).' },
             { h: 'v1.18.0 — Removed More Tools & Recent Log from Today', p: 'Removed the More tools & recent log section (#homeMoreTools) from Today for a cleaner, faster home screen while safely guarding all legacy DOM listeners so zero runtime errors occur.' },
@@ -17003,7 +17035,9 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
-            { h: 'v1.21.0 — Fixed Hardcoded v1.1.0 Labels & Upgraded Header Reload Button', p: 'Replaced all 5 hardcoded v1.1.0 static HTML strings (Drawer footer, About badge, modal subtitle, WhatsApp & email support links) with v1.21.0 and ensured applyAboutV110() always syncs live. Upgraded the top header Reload button with immediate feedback across all 6 languages and automatic cache-clear reload when a newer version is detected.' },
+            { h: 'v1.23.0 — Saved Addresses & Auto-Sync Gazetted Holidays', p: 'Added Settings → Saved Addresses (multiple addresses with 1-tap Copy & WhatsApp Share) and Settings → Gazetted Holidays (2027 DoPT list offline, automatic online sync on year rollover, and one-time major festival wish popup with Share Wish button) in all 6 languages.' },
+        { h: 'v1.22.0 — One-Time Happy New Year Greeting Popup', p: 'Added a festive one-time Happy New Year popup from Dincharya Assistant (active Jan 1–7 each year) in all 6 languages; once skipped or closed, it will not reappear for that year.' },
+        { h: 'v1.21.0 — Fixed Hardcoded v1.1.0 Labels & Upgraded Header Reload Button', p: 'Replaced all 5 hardcoded v1.1.0 static HTML strings (Drawer footer, About badge, modal subtitle, WhatsApp & email support links) with v1.21.0 and ensured applyAboutV110() always syncs live. Upgraded the top header Reload button with immediate feedback across all 6 languages and automatic cache-clear reload when a newer version is detected.' },
             { h: 'v1.20.0 — Automatic Zero-Password Sealed Backup Files (.dch)', p: 'All exported and WhatsApp-shared backup files (Milk, Gas, Family Members, Selective & Full) are now automatically sealed/encoded with a random nonce and integrity checksum (.dch / .txt fallback) — unreadable in normal text viewers and restored seamlessly by the app with no password prompt. Older plain backups stay backward compatible.' },
             { h: 'v1.19.0 — Security & 4-Digit App PIN Lock, Headers & Backup Warning', p: 'Added Security & App Lock card in Settings (salted SHA-256 4-digit PIN lock + keypad overlay + auto-lock timer + Wipe All Data with styled confirmation popup), Backup privacy warning, Cloudflare _headers security policy, no-referrer meta tag, and Phase 2 security roadmap items under Upcoming Features (all 6 languages).' },
             { h: 'v1.18.0 — Removed More Tools & Recent Log from Today', p: 'Removed the More tools & recent log section (#homeMoreTools) from Today for a cleaner, faster home screen while safely guarding all legacy DOM listeners so zero runtime errors occur.' },
@@ -22252,6 +22286,792 @@
         try { window.renderSecurityCardV1190(); } catch (e) {}
         return r;
       };
+    }
+  </script>
+
+
+  <!-- v1.22.0: One-Time Festive New Year Greeting Popup -->
+  <div id="nyWishModalV1220" class="hidden fixed inset-0 z-[60] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) dismissNewYearWishV1220()">
+    <div class="w-full max-w-xs rounded-3xl overflow-hidden shadow-2xl border border-amber-200/70 bg-white text-center relative">
+      <button type="button" onclick="dismissNewYearWishV1220()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center justify-center z-10" aria-label="Close">✕</button>
+      <div class="bg-gradient-to-br from-teal-700 via-teal-600 to-amber-500 px-5 pt-7 pb-6 text-white">
+        <div class="text-4xl mb-2">🎉✨</div>
+        <div id="nyWishBadgeV1220" class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-bold tracking-wide uppercase mb-2">Dincharya Assistant</div>
+        <h3 id="nyWishTitleV1220" class="text-xl font-black tracking-tight">Happy New Year 2027!</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="nyWishBodyV1220" class="text-xs leading-relaxed text-slate-600">Wishing you and your family a joyful, healthy, and well-organized year ahead!</p>
+        <div class="flex gap-2">
+          <button type="button" id="nyWishSkipBtnV1220" onclick="dismissNewYearWishV1220()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Skip</button>
+          <button type="button" id="nyWishOkBtnV1220" onclick="dismissNewYearWishV1220()" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">Thank You! ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var NY_WISH_I18N_V1220 = {
+      en: {
+        badge: 'From Dincharya Assistant',
+        title: function(y) { return 'Happy New Year ' + y + '!'; },
+        body: 'Wishing you and your family a joyful, healthy, and well-organized year ahead. Thank you for being with us!',
+        skip: 'Skip',
+        ok: 'Thank You! ✨'
+      },
+      hi: {
+        badge: 'दिनचर्या असिस्टेंट की ओर से',
+        title: function(y) { return 'नव वर्ष ' + y + ' की हार्दिक शुभकामनाएँ!'; },
+        body: 'आपको और आपके पूरे परिवार को खुशहाल, स्वस्थ और सुव्यवस्थित नए साल की ढेरों शुभकामनाएँ। हमारे साथ जुड़ने के लिए धन्यवाद!',
+        skip: 'स्किप करें',
+        ok: 'धन्यवाद! ✨'
+      },
+      hinglish: {
+        badge: 'Dincharya Assistant ki taraf se',
+        title: function(y) { return 'Happy New Year ' + y + '!'; },
+        body: 'Aapko aur aapke poore parivar ko khushhaal, healthy aur well-organized naye saal ki dher saari shubhkamnayein!',
+        skip: 'Skip',
+        ok: 'Thank You! ✨'
+      },
+      te: {
+        badge: 'దినచర్య అసిస్టెంట్ తరఫున',
+        title: function(y) { return 'నూతన సంవత్సర శుభాకాంక్షలు ' + y + '!'; },
+        body: 'మీకు మరియు మీ కుటుంబానికి ఆనందం, ఆరోగ్యం మరియు చక్కని ప్రణాళికతో కూడిన కొత్త సంవత్సరం కలగాలని కోరుకుంటున్నాము!',
+        skip: 'స్కిప్',
+        ok: 'ధన్యవాదాలు! ✨'
+      },
+      gu: {
+        badge: 'દિનચર્યા આસિસ્ટન્ટ તરફથી',
+        title: function(y) { return 'નૂતન વર્ષાભિનંદન ' + y + '!'; },
+        body: 'તમને અને તમારા સમગ્ર પરિવારને આનંદમય, સ્વસ્થ અને સુવ્યવસ્થિત નવા વર્ષની હાર્દિક શુભેચ્છાઓ!',
+        skip: 'સ્કિપ',
+        ok: 'આભાર! ✨'
+      },
+      pa: {
+        badge: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ ਵੱਲੋਂ',
+        title: function(y) { return 'ਨਵੇਂ ਸਾਲ ' + y + ' ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ!'; },
+        body: 'ਤੁਹਾਨੂੰ ਅਤੇ ਤੁਹਾਡੇ ਪੂਰੇ ਪਰਿਵਾਰ ਨੂੰ ਖੁਸ਼ਹਾਲ, ਸਿਹਤਮੰਦ ਅਤੇ ਸੁਚੱਜੇ ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਦਿਲੋਂ ਸ਼ੁਭਕਾਮਨਾਵਾਂ!',
+        skip: 'ਸਕਿੱਪ',
+        ok: 'ਧੰਨਵਾਦ! ✨'
+      }
+    };
+
+    function _getNyWishYearV1220() {
+      return new Date().getFullYear();
+    }
+
+    function _getNyWishKeyV1220(yr) {
+      return 'dincharya_ny_wish_seen_' + (yr || _getNyWishYearV1220());
+    }
+
+    function _getNyWishLangV1220() {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : 'en';
+      return NY_WISH_I18N_V1220[l] ? l : 'en';
+    }
+
+    window.renderNewYearWishV1220 = function() {
+      var yr = _getNyWishYearV1220();
+      var t = NY_WISH_I18N_V1220[_getNyWishLangV1220()];
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set('nyWishBadgeV1220', t.badge);
+      set('nyWishTitleV1220', t.title(yr));
+      set('nyWishBodyV1220', t.body);
+      set('nyWishSkipBtnV1220', t.skip);
+      set('nyWishOkBtnV1220', t.ok);
+    };
+
+    window.openNewYearWishV1220 = function(force) {
+      var modal = document.getElementById('nyWishModalV1220');
+      if (!modal) return false;
+      var now = new Date();
+      var yr = now.getFullYear();
+      var isNewYearWindow = (now.getMonth() === 0 && now.getDate() >= 1 && now.getDate() <= 7);
+      if (!force) {
+        if (!isNewYearWindow) return false;
+        try { if (localStorage.getItem(_getNyWishKeyV1220(yr)) === '1') return false; } catch (e) {}
+      }
+      window.renderNewYearWishV1220();
+      modal.classList.remove('hidden');
+      return true;
+    };
+
+    window.dismissNewYearWishV1220 = function() {
+      var modal = document.getElementById('nyWishModalV1220');
+      if (modal) modal.classList.add('hidden');
+      try { localStorage.setItem(_getNyWishKeyV1220(), '1'); } catch (e) {}
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        try { window.openNewYearWishV1220(false); } catch (e) {}
+      }, 450);
+    });
+
+    if (typeof setLanguage === 'function' && !setLanguage._v1220Wrapped) {
+      var _origLangV1220 = setLanguage;
+      setLanguage = function() {
+        var r = _origLangV1220.apply(this, arguments);
+        try { window.renderNewYearWishV1220(); } catch (e) {}
+        return r;
+      };
+      setLanguage._v1220Wrapped = true;
+    }
+  </script>
+
+
+  <!-- v1.23.0: Saved Addresses Modal -->
+  <div id="addrModalV1230" class="hidden fixed inset-0 z-[55] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3" onclick="if(event.target===this) closeAddrModalV1230()">
+    <div class="w-full max-w-md max-h-[90vh] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-teal-700 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="addrModalTitleV1230" class="text-sm font-extrabold truncate">📍 Saved Addresses</h3>
+          <p id="addrPrivacyNoteV1230" class="text-[10px] text-teal-100 truncate">Stored locally on your device</p>
+        </div>
+        <button type="button" onclick="closeAddrModalV1230()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0" aria-label="Close">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 flex-1">
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p id="addrFormHeadingV1230" class="text-xs font-bold text-slate-800">Add New Address</p>
+            <button type="button" id="addrCancelEditV1230" onclick="resetAddrFormV1230()" class="hidden text-[10px] font-bold text-slate-500 hover:text-slate-700">Cancel</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="addrPresetsV1230">
+            <button type="button" onclick="setAddrLabelPresetV1230('Home')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-700">🏠 Home</button>
+            <button type="button" onclick="setAddrLabelPresetV1230('Office')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-700">🏢 Office</button>
+            <button type="button" onclick="setAddrLabelPresetV1230('Parents')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-700">👨‍👩‍👧 Parents</button>
+          </div>
+          <input type="text" id="addrLabelV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Label (e.g. Home, Office)">
+          <textarea id="addrFullV1230" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Complete address (House/Flat, Street, Area, City, PIN)"></textarea>
+          <input type="text" id="addrLandmarkV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Landmark (optional)">
+          <input type="url" id="addrMapV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Google Maps link (optional)">
+          <input type="text" id="addrContactV1230" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900" placeholder="Contact Name / Phone (optional)">
+          <button type="button" id="addrSaveBtnV1230" onclick="saveAddressV1230()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Save Address</button>
+        </div>
+        <div id="addrListV1230" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.23.0: Gazetted Holidays Modal -->
+  <div id="holModalV1230" class="hidden fixed inset-0 z-[55] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3" onclick="if(event.target===this) closeHolModalV1230()">
+    <div class="w-full max-w-md max-h-[90vh] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-r from-amber-600 to-teal-700 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="holModalTitleV1230" class="text-sm font-extrabold truncate">🗓️ India Gazetted Holidays</h3>
+          <p id="holSourceBadgeV1230" class="text-[10px] text-amber-50 truncate">Built-in 2027 (DoPT Official)</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="holSyncBtnV1230" onclick="syncHolidaysOnlineV1230(true)" class="px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold">↻ Sync</button>
+          <button type="button" onclick="closeHolModalV1230()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="px-4 pt-2.5 pb-1 shrink-0">
+        <p id="holNoteV1230" class="text-[10px] text-slate-500">Auto-checks online when the year changes. Moon-sighting dates may shift slightly by state.</p>
+      </div>
+      <div id="holListV1230" class="p-4 pt-2 overflow-y-auto space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- v1.23.0: One-Time Major Festival Wish Popup -->
+  <div id="festWishModalV1230" class="hidden fixed inset-0 z-[61] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) dismissFestWishV1230()">
+    <div class="w-full max-w-xs rounded-3xl overflow-hidden shadow-2xl border border-amber-200/70 bg-white text-center relative">
+      <button type="button" onclick="dismissFestWishV1230()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center justify-center z-10" aria-label="Close">✕</button>
+      <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-teal-600 px-5 pt-7 pb-6 text-white">
+        <div id="festWishEmojiV1230" class="text-4xl mb-2">🎉</div>
+        <div id="festWishBadgeV1230" class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-bold tracking-wide uppercase mb-2">Dincharya Assistant</div>
+        <h3 id="festWishTitleV1230" class="text-lg font-black tracking-tight">Happy Festival!</h3>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <p id="festWishBodyV1230" class="text-xs leading-relaxed text-slate-600"></p>
+        <a id="festWishWaBtnV1230" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">💬 Share Wish on WhatsApp</a>
+        <div class="flex gap-2">
+          <button type="button" id="festWishSkipBtnV1230" onclick="dismissFestWishV1230()" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Skip</button>
+          <button type="button" id="festWishOkBtnV1230" onclick="dismissFestWishV1230()" class="flex-1 py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Thank You! ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var ADDR_KEY_V1230 = 'dincharya_addresses_v1230';
+    var HOL_CACHE_KEY_V1230 = 'dincharya_holidays_cache_v1230';
+    var HOL_YEAR_KEY_V1230 = 'dincharya_holidays_year_v1230';
+    var HOL_SRC_KEY_V1230 = 'dincharya_holidays_src_v1230';
+    var _editingAddrIdV1230 = null;
+    var _confirmDelAddrIdV1230 = null;
+    var _activeFestKeyV1230 = null;
+
+    var ADDR_I18N_V1230 = {
+      en: {
+        setTitle: 'Saved Addresses', setSub: function(n){ return n + ' saved • Copy or share on WhatsApp'; },
+        manage: 'Manage', modalTitle: 'Saved Addresses', privacy: 'Stored locally on your device',
+        addHead: 'Add New Address', editHead: 'Edit Address', cancel: 'Cancel',
+        phLabel: 'Label (e.g. Home, Office)', phFull: 'Complete address (House/Flat, Street, Area, City, PIN)',
+        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact Name / Phone (optional)',
+        save: 'Save Address', update: 'Update Address', copy: 'Copy', share: 'WhatsApp',
+        edit: 'Edit', del: 'Delete', sure: 'Sure?', defBadge: 'Default', setDef: 'Set Default',
+        empty: 'No saved addresses yet. Add your home or office address above!',
+        needFields: 'Please enter a label and full address.', savedToast: 'Address saved!',
+        copiedToast: 'Complete address copied!', delToast: 'Address deleted.',
+        lblLandmark: 'Landmark', lblMap: 'Map', lblContact: 'Contact'
+      },
+      hi: {
+        setTitle: 'सेव किए गए पते', setSub: function(n){ return n + ' सेव • कॉपी या WhatsApp शेयर'; },
+        manage: 'मैनेज करें', modalTitle: 'सेव किए गए पते', privacy: 'डेटा सिर्फ़ आपके फ़ोन में सुरक्षित रहता है',
+        addHead: 'नया पता जोड़ें', editHead: 'पता बदलें', cancel: 'रद्द करें',
+        phLabel: 'नाम (जैसे घर, ऑफ़िस)', phFull: 'पूरा पता (मकान नं., गली, एरिया, शहर, पिनकोड)',
+        phLandmark: 'लैंडमार्क (ऑप्शनल)', phMap: 'Google Maps लिंक (ऑप्शनल)', phContact: 'संपर्क नाम / फ़ोन (ऑप्शनल)',
+        save: 'पता सेव करें', update: 'अपडेट करें', copy: 'कॉपी', share: 'WhatsApp',
+        edit: 'एडिट', del: 'हटाएँ', sure: 'पक्का?', defBadge: 'डिफ़ॉल्ट', setDef: 'डिफ़ॉल्ट बनाएँ',
+        empty: 'अभी कोई पता सेव नहीं है। ऊपर अपना घर या ऑफ़िस का पता जोड़ें!',
+        needFields: 'कृपया नाम और पूरा पता लिखें।', savedToast: 'पता सेव हो गया!',
+        copiedToast: 'पूरा पता कॉपी हो गया!', delToast: 'पता हटा दिया गया।',
+        lblLandmark: 'लैंडमार्क', lblMap: 'मैप', lblContact: 'संपर्क'
+      },
+      hinglish: {
+        setTitle: 'Saved Addresses', setSub: function(n){ return n + ' saved • Copy ya WhatsApp share'; },
+        manage: 'Manage', modalTitle: 'Saved Addresses', privacy: 'Sirf aapke phone mein locally saved',
+        addHead: 'Naya Address Jodein', editHead: 'Address Edit Karein', cancel: 'Cancel',
+        phLabel: 'Label (jaise Home, Office)', phFull: 'Poora address (House/Flat, Street, Area, City, PIN)',
+        phLandmark: 'Landmark (optional)', phMap: 'Google Maps link (optional)', phContact: 'Contact Name / Phone (optional)',
+        save: 'Address Save Karein', update: 'Update Karein', copy: 'Copy', share: 'WhatsApp',
+        edit: 'Edit', del: 'Delete', sure: 'Pakka?', defBadge: 'Default', setDef: 'Default Banayein',
+        empty: 'Abhi koi address saved nahi hai. Upar apna Home ya Office address jodein!',
+        needFields: 'Label aur poora address likhein.', savedToast: 'Address save ho gaya!',
+        copiedToast: 'Poora address copy ho gaya!', delToast: 'Address delete ho gaya.',
+        lblLandmark: 'Landmark', lblMap: 'Map', lblContact: 'Contact'
+      },
+      te: {
+        setTitle: 'సేవ్ చేసిన చిరునామాలు', setSub: function(n){ return n + ' సేవ్ • కాపీ లేదా WhatsApp షేర్'; },
+        manage: 'నిర్వహించు', modalTitle: 'సేవ్ చేసిన చిరునామాలు', privacy: 'మీ ఫోన్‌లోనే సురక్షితంగా సేవ్ అవుతుంది',
+        addHead: 'కొత్త చిరునామా జోడించండి', editHead: 'చిరునామా సవరించండి', cancel: 'రద్దు',
+        phLabel: 'పేరు (ఉదా: ఇల్లు, ఆఫీసు)', phFull: 'పూర్తి చిరునామా (ఇంటి నం., వీధి, ప్రాంతం, నగరం, PIN)',
+        phLandmark: 'గుర్తు (ఐచ్ఛికం)', phMap: 'Google Maps లింక్ (ఐచ్ఛికం)', phContact: 'పేరు / ఫోన్ (ఐచ్ఛికం)',
+        save: 'చిరునామా సేవ్ చేయండి', update: 'అప్‌డేట్ చేయండి', copy: 'కాపీ', share: 'WhatsApp',
+        edit: 'సవరించు', del: 'తొలగించు', sure: 'ఖాయమా?', defBadge: 'డిఫాల్ట్', setDef: 'డిఫాల్ట్‌గా సెట్',
+        empty: 'ఇంకా చిరునామాలు సేవ్ కాలేదు. పైన జోడించండి!',
+        needFields: 'పేరు మరియు పూర్తి చిరునామా నమోదు చేయండి.', savedToast: 'చిరునామా సేవ్ అయింది!',
+        copiedToast: 'పూర్తి చిరునామా కాపీ అయింది!', delToast: 'చిరునామా తొలగించబడింది.',
+        lblLandmark: 'గుర్తు', lblMap: 'మ్యాప్', lblContact: 'సంప్రదింపు'
+      },
+      gu: {
+        setTitle: 'સેવ કરેલા સરનામાં', setSub: function(n){ return n + ' સેવ • કોપી અથવા WhatsApp શેર'; },
+        manage: 'મેનેજ કરો', modalTitle: 'સેવ કરેલા સરનામાં', privacy: 'માત્ર તમારા ફોનમાં સુરક્ષિત રહે છે',
+        addHead: 'નવું સરનામું ઉમેરો', editHead: 'સરનામું બદલો', cancel: 'રદ કરો',
+        phLabel: 'લેબલ (દા.ત. ઘર, ઓફિસ)', phFull: 'સંપૂર્ણ સરનામું (મકાન નં., શેરી, વિસ્તાર, શહેર, PIN)',
+        phLandmark: 'લેન્ડમાર્ક (વૈકલ્પિક)', phMap: 'Google Maps લિંક (વૈકલ્પિક)', phContact: 'નામ / ફોન (વૈકલ્પિક)',
+        save: 'સરનામું સેવ કરો', update: 'અપડેટ કરો', copy: 'કોપી', share: 'WhatsApp',
+        edit: 'એડિટ', del: 'કાઢો', sure: 'પાક્કું?', defBadge: 'ડિફોલ્ટ', setDef: 'ડિફોલ્ટ બનાવો',
+        empty: 'હજુ કોઈ સરનામું સેવ નથી. ઉપરથી ઉમેરો!',
+        needFields: 'લેબલ અને સંપૂર્ણ સરનામું લખો.', savedToast: 'સરનામું સેવ થઈ ગયું!',
+        copiedToast: 'સંપૂર્ણ સરનામું કોપી થઈ ગયું!', delToast: 'સરનામું કાઢી નાખ્યું.',
+        lblLandmark: 'લેન્ડમાર્ક', lblMap: 'મેપ', lblContact: 'સંપર્ક'
+      },
+      pa: {
+        setTitle: 'ਸੇਵ ਕੀਤੇ ਪਤੇ', setSub: function(n){ return n + ' ਸੇਵ • ਕਾਪੀ ਜਾਂ WhatsApp ਸ਼ੇਅਰ'; },
+        manage: 'ਪ੍ਰਬੰਧ ਕਰੋ', modalTitle: 'ਸੇਵ ਕੀਤੇ ਪਤੇ', privacy: 'ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ',
+        addHead: 'ਨਵਾਂ ਪਤਾ ਜੋੜੋ', editHead: 'ਪਤਾ ਬਦਲੋ', cancel: 'ਰੱਦ ਕਰੋ',
+        phLabel: 'ਨਾਂ (ਜਿਵੇਂ ਘਰ, ਦਫ਼ਤਰ)', phFull: 'ਪੂਰਾ ਪਤਾ (ਮਕਾਨ ਨੰ., ਗਲੀ, ਇਲਾਕਾ, ਸ਼ਹਿਰ, PIN)',
+        phLandmark: 'ਲੈਂਡਮਾਰਕ (ਵਿਕਲਪਿਕ)', phMap: 'Google Maps ਲਿੰਕ (ਵਿਕਲਪਿਕ)', phContact: 'ਨਾਂ / ਫ਼ੋਨ (ਵਿਕਲਪਿਕ)',
+        save: 'ਪਤਾ ਸੇਵ ਕਰੋ', update: 'ਅੱਪਡੇਟ ਕਰੋ', copy: 'ਕਾਪੀ', share: 'WhatsApp',
+        edit: 'ਐਡਿਟ', del: 'ਹਟਾਓ', sure: 'ਪੱਕਾ?', defBadge: 'ਡਿਫਾਲਟ', setDef: 'ਡਿਫਾਲਟ ਬਣਾਓ',
+        empty: 'ਹਾਲੇ ਕੋਈ ਪਤਾ ਸੇਵ ਨਹੀਂ ਹੈ। ਉੱਪਰੋਂ ਜੋੜੋ!',
+        needFields: 'ਨਾਂ ਅਤੇ ਪੂਰਾ ਪਤਾ ਦਰਜ ਕਰੋ।', savedToast: 'ਪਤਾ ਸੇਵ ਹੋ ਗਿਆ!',
+        copiedToast: 'ਪੂਰਾ ਪਤਾ ਕਾਪੀ ਹੋ ਗਿਆ!', delToast: 'ਪਤਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।',
+        lblLandmark: 'ਲੈਂਡਮਾਰਕ', lblMap: 'ਮੈਪ', lblContact: 'ਸੰਪਰਕ'
+      }
+    };
+
+    var HOL_I18N_V1230 = {
+      en: {
+        setTitle: 'Gazetted Holidays', setSub: function(y, next){ return 'India ' + y + (next ? ' • Next: ' + next : ''); },
+        view: 'View', modalTitle: 'India Gazetted Holidays', sync: '↻ Sync',
+        note: 'Auto-checks online when the year changes. Moon-sighting dates may shift slightly by state.',
+        srcBuiltin: function(y){ return 'Built-in ' + y + ' (DoPT Official)'; },
+        srcOnline: function(y){ return 'Online Synced (' + y + ')'; },
+        srcFallback: function(y){ return 'Offline Fallback (' + y + ')'; },
+        syncing: 'Syncing holidays...', syncedOk: function(y){ return 'Holidays synced for ' + y + '!'; },
+        syncFail: 'Could not sync online (using offline list).',
+        wishShare: '💬 Share Wish on WhatsApp', skip: 'Skip', ok: 'Thank You! ✨',
+        wishBadge: 'From Dincharya Assistant',
+        wishMsg: function(n, y){ return 'Warm wishes on ' + n + ' ' + y + '! Wishing you and your family happiness, peace, and prosperity.'; },
+        wishTitle: function(n){ return 'Happy ' + n + '!'; },
+        moon: 'Moon sighting', wishTag: 'Wish Popup'
+      },
+      hi: {
+        setTitle: 'राजपत्रित अवकाश (Holidays)', setSub: function(y, next){ return 'भारत ' + y + (next ? ' • अगला: ' + next : ''); },
+        view: 'देखें', modalTitle: 'भारत की राजपत्रित छुट्टियाँ', sync: '↻ सिंक',
+        note: 'नया साल आते ही ऐप ऑनलाइन तारीख़ें चेक करती है। चाँद पर आधारित तारीख़ें राज्य के अनुसार बदल सकती हैं।',
+        srcBuiltin: function(y){ return 'इनबिल्ट ' + y + ' (DoPT आधिकारिक)'; },
+        srcOnline: function(y){ return 'ऑनलाइन सिंक (' + y + ')'; },
+        srcFallback: function(y){ return 'ऑफ़लाइन सूची (' + y + ')'; },
+        syncing: 'छुट्टियाँ सिंक हो रही हैं...', syncedOk: function(y){ return y + ' की छुट्टियाँ सिंक हो गईं!'; },
+        syncFail: 'ऑनलाइन सिंक नहीं हो सका (ऑफ़लाइन सूची दिख रही है)।',
+        wishShare: '💬 WhatsApp पर विश शेयर करें', skip: 'स्किप करें', ok: 'धन्यवाद! ✨',
+        wishBadge: 'दिनचर्या असिस्टेंट की ओर से',
+        wishMsg: function(n, y){ return n + ' ' + y + ' की हार्दिक शुभकामनाएँ! आपको और आपके परिवार को खुशियाँ, स्वास्थ्य और समृद्धि मिले।'; },
+        wishTitle: function(n){ return n + ' की शुभकामनाएँ!'; },
+        moon: 'चाँद के अनुसार', wishTag: 'विश पॉपअप'
+      },
+      hinglish: {
+        setTitle: 'Gazetted Holidays', setSub: function(y, next){ return 'India ' + y + (next ? ' • Next: ' + next : ''); },
+        view: 'View', modalTitle: 'India Gazetted Holidays', sync: '↻ Sync',
+        note: 'Naya saal aane par app online dates auto-check karti hai. Moon-sighting dates state ke hisaab se badal sakti hain.',
+        srcBuiltin: function(y){ return 'Built-in ' + y + ' (DoPT Official)'; },
+        srcOnline: function(y){ return 'Online Synced (' + y + ')'; },
+        srcFallback: function(y){ return 'Offline List (' + y + ')'; },
+        syncing: 'Holidays sync ho rahi hain...', syncedOk: function(y){ return y + ' ki holidays sync ho gayi!'; },
+        syncFail: 'Online sync nahi hua (offline list dikh rahi hai).',
+        wishShare: '💬 WhatsApp par Wish Share karein', skip: 'Skip', ok: 'Thank You! ✨',
+        wishBadge: 'Dincharya Assistant ki taraf se',
+        wishMsg: function(n, y){ return n + ' ' + y + ' ki dher saari shubhkamnayein! Aapko aur aapke parivar ko khushiyan aur swasthya mile.'; },
+        wishTitle: function(n){ return 'Happy ' + n + '!'; },
+        moon: 'Moon sighting', wishTag: 'Wish Popup'
+      },
+      te: {
+        setTitle: 'ప్రభుత్వ సెలవులు', setSub: function(y, next){ return 'భారత్ ' + y + (next ? ' • తదుపరి: ' + next : ''); },
+        view: 'చూడండి', modalTitle: 'భారత్ గెజిటెడ్ సెలవులు', sync: '↻ సింక్',
+        note: 'కొత్త సంవత్సరం రాగానే యాప్ ఆన్‌లైన్‌లో తేదీలను తనిఖీ చేస్తుంది.',
+        srcBuiltin: function(y){ return 'ఇన్‌బిల్ట్ ' + y + ' (DoPT అధికారిక)'; },
+        srcOnline: function(y){ return 'ఆన్‌లైన్ సింక్ (' + y + ')'; },
+        srcFallback: function(y){ return 'ఆఫ్‌లైన్ జాబితా (' + y + ')'; },
+        syncing: 'సెలవులు సింక్ అవుతున్నాయి...', syncedOk: function(y){ return y + ' సెలవులు సింక్ అయ్యాయి!'; },
+        syncFail: 'ఆన్‌లైన్ సింక్ కాలేదు (ఆఫ్‌లైన్ జాబితా).',
+        wishShare: '💬 WhatsApp లో శుభాకాంక్షలు షేర్', skip: 'స్కిప్', ok: 'ధన్యవాదాలు! ✨',
+        wishBadge: 'దినచర్య అసిస్టెంట్ తరఫున',
+        wishMsg: function(n, y){ return n + ' ' + y + ' శుభాకాంక్షలు! మీకు మరియు మీ కుటుంబానికి ఆనందం, ఆరోగ్యం కలగాలని కోరుకుంటున్నాము.'; },
+        wishTitle: function(n){ return n + ' శుభాకాంక్షలు!'; },
+        moon: 'చంద్ర దర్శనం', wishTag: 'విష్ పాప్‌అప్'
+      },
+      gu: {
+        setTitle: 'જાહેર રજાઓ (Holidays)', setSub: function(y, next){ return 'ભારત ' + y + (next ? ' • હવે પછી: ' + next : ''); },
+        view: 'જુઓ', modalTitle: 'ભારતની જાહેર રજાઓ', sync: '↻ સિંક',
+        note: 'નવું વર્ષ આવતા એપ ઓનલાઇન તારીખો ઓટો-ચેક કરે છે.',
+        srcBuiltin: function(y){ return 'ઇનબિલ્ટ ' + y + ' (DoPT સત્તાવાર)'; },
+        srcOnline: function(y){ return 'ઓનલાઇન સિંક (' + y + ')'; },
+        srcFallback: function(y){ return 'ઓફલાઇન યાદી (' + y + ')'; },
+        syncing: 'રજાઓ સિંક થઈ રહી છે...', syncedOk: function(y){ return y + ' ની રજાઓ સિંક થઈ!'; },
+        syncFail: 'ઓનલાઇન સિંક થઈ શક્યું નથી (ઓફલાઇન યાદી).',
+        wishShare: '💬 WhatsApp પર શુભેચ્છા શેર', skip: 'સ્કિપ', ok: 'આભાર! ✨',
+        wishBadge: 'દિનચર્યા આસિસ્ટન્ટ તરફથી',
+        wishMsg: function(n, y){ return n + ' ' + y + ' ની હાર્દિક શુભેચ્છાઓ! તમને અને તમારા પરિવારને સુખ અને સમૃદ્ધિ મળે.'; },
+        wishTitle: function(n){ return n + ' ની શુભેચ્છાઓ!'; },
+        moon: 'ચંદ્ર દર્શન', wishTag: 'વિશ પોપઅપ'
+      },
+      pa: {
+        setTitle: 'ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ (Holidays)', setSub: function(y, next){ return 'ਭਾਰਤ ' + y + (next ? ' • ਅਗਲੀ: ' + next : ''); },
+        view: 'ਵੇਖੋ', modalTitle: 'ਭਾਰਤ ਦੀਆਂ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ', sync: '↻ ਸਿੰਕ',
+        note: 'ਨਵਾਂ ਸਾਲ ਆਉਂਦੇ ਹੀ ਐਪ ਆਨਲਾਈਨ ਤਾਰੀਖਾਂ ਆਟੋ-ਚੈੱਕ ਕਰਦੀ ਹੈ।',
+        srcBuiltin: function(y){ return 'ਇਨਬਿਲਟ ' + y + ' (DoPT ਅਧਿਕਾਰਤ)'; },
+        srcOnline: function(y){ return 'ਆਨਲਾਈਨ ਸਿੰਕ (' + y + ')'; },
+        srcFallback: function(y){ return 'ਆਫ਼ਲਾਈਨ ਸੂਚੀ (' + y + ')'; },
+        syncing: 'ਛੁੱਟੀਆਂ ਸਿੰਕ ਹੋ ਰਹੀਆਂ ਹਨ...', syncedOk: function(y){ return y + ' ਦੀਆਂ ਛੁੱਟੀਆਂ ਸਿੰਕ ਹੋ ਗਈਆਂ!'; },
+        syncFail: 'ਆਨਲਾਈਨ ਸਿੰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ (ਆਫ਼ਲਾਈਨ ਸੂਚੀ)।',
+        wishShare: '💬 WhatsApp ਤੇ ਵਧਾਈ ਸ਼ੇਅਰ ਕਰੋ', skip: 'ਸਕਿੱਪ', ok: 'ਧੰਨਵਾਦ! ✨',
+        wishBadge: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ ਵੱਲੋਂ',
+        wishMsg: function(n, y){ return n + ' ' + y + ' ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! ਤੁਹਾਨੂੰ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਖੁਸ਼ੀਆਂ ਤੇ ਤਰੱਕੀ ਮਿਲੇ।'; },
+        wishTitle: function(n){ return n + ' ਦੀਆਂ ਵਧਾਈਆਂ!'; },
+        moon: 'ਚੰਦ ਅਨੁਸਾਰ', wishTag: 'ਵਿਸ਼ ਪੌਪਅੱਪ'
+      }
+    };
+
+    // Built-in 2027 DoPT Central Government Gazetted Holidays (OM F.No. 12/2/2023-JCA dated 16 July 2026)
+    var INDIA_HOLIDAYS_2027_V1230 = [
+      { date: '2027-01-26', name: 'Republic Day', emoji: '🇮🇳', wish: true },
+      { date: '2027-03-10', name: 'Id-ul-Fitr', emoji: '🌙', wish: true, moon: true },
+      { date: '2027-03-23', name: 'Holi', emoji: '🎨', wish: true },
+      { date: '2027-03-26', name: 'Good Friday', emoji: '✝️', wish: false },
+      { date: '2027-04-15', name: 'Ram Navami', emoji: '🙏', wish: true },
+      { date: '2027-04-19', name: 'Mahavir Jayanti', emoji: '🕉️', wish: false },
+      { date: '2027-05-17', name: 'Id-ul-Zuha (Bakrid)', emoji: '🌙', wish: true, moon: true },
+      { date: '2027-05-20', name: 'Buddha Purnima', emoji: '🪷', wish: false },
+      { date: '2027-06-16', name: 'Muharram', emoji: '🕌', wish: false, moon: true },
+      { date: '2027-08-15', name: 'Independence Day', emoji: '🇮🇳', wish: true },
+      { date: '2027-08-15', name: 'Milad-un-Nabi (Id-e-Milad)', emoji: '🌙', wish: false, moon: true },
+      { date: '2027-08-25', name: 'Janmashtami', emoji: '🦚', wish: true },
+      { date: '2027-10-02', name: 'Mahatma Gandhi Jayanti', emoji: '🕊️', wish: true },
+      { date: '2027-10-09', name: 'Dussehra (Vijaya Dashami)', emoji: '🏹', wish: true },
+      { date: '2027-10-29', name: 'Diwali (Deepavali)', emoji: '🪔', wish: true },
+      { date: '2027-11-14', name: 'Guru Nanak Jayanti', emoji: '🙏', wish: true },
+      { date: '2027-12-25', name: 'Christmas Day', emoji: '🎄', wish: true }
+    ];
+
+    function _escV1230(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function _getLangV1230(dict) {
+      var l = (typeof state !== 'undefined' && state && state.lang) ? state.lang : 'en';
+      return dict[l] ? l : 'en';
+    }
+    function _getAddressesV1230() {
+      try {
+        var raw = localStorage.getItem(ADDR_KEY_V1230);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function _saveAddressesV1230(arr) {
+      try { localStorage.setItem(ADDR_KEY_V1230, JSON.stringify(arr || [])); } catch (e) {}
+    }
+    function _formatAddrTextV1230(a) {
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var lines = [];
+      lines.push((a.label || 'Address') + ':');
+      if (a.full) lines.push(a.full);
+      if (a.landmark) lines.push(t.lblLandmark + ': ' + a.landmark);
+      if (a.contact) lines.push(t.lblContact + ': ' + a.contact);
+      if (a.map) lines.push(t.lblMap + ': ' + a.map);
+      return lines.join('\n');
+    }
+
+    function _fixedHolidaysForYearV1230(yr) {
+      return [
+        { date: yr + '-01-26', name: 'Republic Day', emoji: '🇮🇳', wish: true },
+        { date: yr + '-08-15', name: 'Independence Day', emoji: '🇮🇳', wish: true },
+        { date: yr + '-10-02', name: 'Mahatma Gandhi Jayanti', emoji: '🕊️', wish: true },
+        { date: yr + '-12-25', name: 'Christmas Day', emoji: '🎄', wish: true }
+      ];
+    }
+
+    function _getHolidaysDataV1230() {
+      var yr = new Date().getFullYear();
+      var cachedYr = null;
+      var cachedSrc = null;
+      try {
+        cachedYr = parseInt(localStorage.getItem(HOL_YEAR_KEY_V1230) || '', 10);
+        cachedSrc = localStorage.getItem(HOL_SRC_KEY_V1230);
+        var raw = localStorage.getItem(HOL_CACHE_KEY_V1230);
+        if (cachedYr === yr && raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return { year: yr, list: parsed, src: cachedSrc || 'online' };
+          }
+        }
+      } catch (e) {}
+      if (yr === 2027) return { year: 2027, list: INDIA_HOLIDAYS_2027_V1230, src: 'builtin' };
+      return { year: yr, list: _fixedHolidaysForYearV1230(yr), src: 'fallback' };
+    }
+
+    window.renderSettingsAddrHolCardV1230 = function() {
+      var at = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var ht = HOL_I18N_V1230[_getLangV1230(HOL_I18N_V1230)];
+      var addrs = _getAddressesV1230();
+      var hd = _getHolidaysDataV1230();
+      var todayStr = new Date().toISOString().slice(0, 10);
+      var nextHol = hd.list.find(function(h) { return h.date >= todayStr; });
+      var nextLabel = nextHol ? (nextHol.name + ' (' + nextHol.date.slice(5) + ')') : '';
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set('addrSetTitleV1230', '📍 ' + at.setTitle);
+      set('addrSetSubV1230', at.setSub(addrs.length));
+      set('addrManageBtnV1230', at.manage);
+      set('holSetTitleV1230', '🗓️ ' + ht.setTitle);
+      set('holSetSubV1230', ht.setSub(hd.year, nextLabel));
+      set('holViewBtnV1230', ht.view);
+    };
+
+    window.setAddrLabelPresetV1230 = function(lbl) {
+      var el = document.getElementById('addrLabelV1230');
+      if (el) el.value = lbl;
+    };
+
+    window.resetAddrFormV1230 = function() {
+      _editingAddrIdV1230 = null;
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      ['addrLabelV1230', 'addrFullV1230', 'addrLandmarkV1230', 'addrMapV1230', 'addrContactV1230'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.value = '';
+      });
+      var h = document.getElementById('addrFormHeadingV1230'); if (h) h.textContent = t.addHead;
+      var b = document.getElementById('addrSaveBtnV1230'); if (b) b.textContent = t.save;
+      var c = document.getElementById('addrCancelEditV1230'); if (c) c.classList.add('hidden');
+    };
+
+    window.renderAddrModalV1230 = function() {
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      var setPh = function(id, val) { var el = document.getElementById(id); if (el) el.placeholder = val; };
+      set('addrModalTitleV1230', '📍 ' + t.modalTitle);
+      set('addrPrivacyNoteV1230', t.privacy);
+      set('addrFormHeadingV1230', _editingAddrIdV1230 ? t.editHead : t.addHead);
+      set('addrCancelEditV1230', t.cancel);
+      set('addrSaveBtnV1230', _editingAddrIdV1230 ? t.update : t.save);
+      setPh('addrLabelV1230', t.phLabel);
+      setPh('addrFullV1230', t.phFull);
+      setPh('addrLandmarkV1230', t.phLandmark);
+      setPh('addrMapV1230', t.phMap);
+      setPh('addrContactV1230', t.phContact);
+
+      var listEl = document.getElementById('addrListV1230');
+      if (!listEl) return;
+      var arr = _getAddressesV1230();
+      if (!arr.length) {
+        listEl.innerHTML = '<div class="text-center py-6 px-3 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">' + _escV1230(t.empty) + '</div>';
+        return;
+      }
+      arr.sort(function(a, b) { return (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0); });
+      listEl.innerHTML = arr.map(function(a) {
+        var txt = _formatAddrTextV1230(a);
+        var waHref = 'https://wa.me/?text=' + encodeURIComponent(txt);
+        var isDelConfirm = (_confirmDelAddrIdV1230 === a.id);
+        return '<div class="rounded-2xl border ' + (a.isDefault ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200 bg-white') + ' p-3 space-y-2">'
+          + '<div class="flex items-start justify-between gap-2">'
+          + '<div class="min-w-0">'
+          + '<div class="flex items-center gap-1.5">'
+          + '<span class="text-xs font-extrabold text-slate-900 truncate">' + _escV1230(a.label) + '</span>'
+          + (a.isDefault ? '<span class="px-1.5 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-bold">★ ' + _escV1230(t.defBadge) + '</span>' : '')
+          + '</div>'
+          + '<p class="text-[11px] text-slate-700 whitespace-pre-line mt-1">' + _escV1230(a.full) + '</p>'
+          + (a.landmark ? '<p class="text-[10px] text-slate-500 mt-0.5">' + _escV1230(t.lblLandmark) + ': ' + _escV1230(a.landmark) + '</p>' : '')
+          + (a.contact ? '<p class="text-[10px] text-slate-500">' + _escV1230(t.lblContact) + ': ' + _escV1230(a.contact) + '</p>' : '')
+          + (a.map ? '<p class="text-[10px] text-teal-700 truncate">' + _escV1230(t.lblMap) + ': ' + _escV1230(a.map) + '</p>' : '')
+          + '</div></div>'
+          + '<div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">'
+          + '<button type="button" onclick="copyAddressV1230(\'' + _escV1230(a.id) + '\')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold">📋 ' + _escV1230(t.copy) + '</button>'
+          + '<a href="' + _escV1230(waHref) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold inline-flex items-center gap-1">💬 ' + _escV1230(t.share) + '</a>'
+          + (!a.isDefault ? '<button type="button" onclick="setDefaultAddrV1230(\'' + _escV1230(a.id) + '\')" class="px-2 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">☆ ' + _escV1230(t.setDef) + '</button>' : '')
+          + '<button type="button" onclick="editAddressV1230(\'' + _escV1230(a.id) + '\')" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold">✏️ ' + _escV1230(t.edit) + '</button>'
+          + '<button type="button" onclick="deleteAddressV1230(\'' + _escV1230(a.id) + '\')" class="px-2 py-1.5 rounded-xl ' + (isDelConfirm ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 border border-rose-200') + ' text-[10px] font-bold">' + (isDelConfirm ? _escV1230(t.sure) : '🗑️ ' + _escV1230(t.del)) + '</button>'
+          + '</div></div>';
+      }).join('');
+    };
+
+    window.openAddrModalV1230 = function() {
+      _confirmDelAddrIdV1230 = null;
+      window.renderAddrModalV1230();
+      var m = document.getElementById('addrModalV1230');
+      if (m) m.classList.remove('hidden');
+    };
+    window.closeAddrModalV1230 = function() {
+      _confirmDelAddrIdV1230 = null;
+      var m = document.getElementById('addrModalV1230');
+      if (m) m.classList.add('hidden');
+      window.renderSettingsAddrHolCardV1230();
+    };
+    window.saveAddressV1230 = function() {
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var lbl = (document.getElementById('addrLabelV1230')?.value || '').trim();
+      var full = (document.getElementById('addrFullV1230')?.value || '').trim();
+      var lm = (document.getElementById('addrLandmarkV1230')?.value || '').trim();
+      var mp = (document.getElementById('addrMapV1230')?.value || '').trim();
+      var ct = (document.getElementById('addrContactV1230')?.value || '').trim();
+      if (!lbl || !full) {
+        if (typeof showToast === 'function') showToast(t.needFields);
+        return false;
+      }
+      var arr = _getAddressesV1230();
+      if (_editingAddrIdV1230) {
+        var found = arr.find(function(x) { return x.id === _editingAddrIdV1230; });
+        if (found) { found.label = lbl; found.full = full; found.landmark = lm; found.map = mp; found.contact = ct; }
+      } else {
+        arr.push({ id: 'addr_' + Date.now() + '_' + Math.floor(Math.random()*999), label: lbl, full: full, landmark: lm, map: mp, contact: ct, isDefault: arr.length === 0 });
+      }
+      _saveAddressesV1230(arr);
+      window.resetAddrFormV1230();
+      window.renderAddrModalV1230();
+      window.renderSettingsAddrHolCardV1230();
+      if (typeof showToast === 'function') showToast(t.savedToast);
+      return true;
+    };
+    window.editAddressV1230 = function(id) {
+      var a = _getAddressesV1230().find(function(x) { return x.id === id; });
+      if (!a) return;
+      _editingAddrIdV1230 = id;
+      document.getElementById('addrLabelV1230').value = a.label || '';
+      document.getElementById('addrFullV1230').value = a.full || '';
+      document.getElementById('addrLandmarkV1230').value = a.landmark || '';
+      document.getElementById('addrMapV1230').value = a.map || '';
+      document.getElementById('addrContactV1230').value = a.contact || '';
+      var c = document.getElementById('addrCancelEditV1230'); if (c) c.classList.remove('hidden');
+      window.renderAddrModalV1230();
+    };
+    window.setDefaultAddrV1230 = function(id) {
+      var arr = _getAddressesV1230();
+      arr.forEach(function(x) { x.isDefault = (x.id === id); });
+      _saveAddressesV1230(arr);
+      window.renderAddrModalV1230();
+    };
+    window.deleteAddressV1230 = function(id) {
+      if (_confirmDelAddrIdV1230 !== id) {
+        _confirmDelAddrIdV1230 = id;
+        window.renderAddrModalV1230();
+        return;
+      }
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var arr = _getAddressesV1230().filter(function(x) { return x.id !== id; });
+      if (arr.length && !arr.some(function(x) { return x.isDefault; })) arr[0].isDefault = true;
+      _confirmDelAddrIdV1230 = null;
+      _saveAddressesV1230(arr);
+      if (_editingAddrIdV1230 === id) window.resetAddrFormV1230();
+      window.renderAddrModalV1230();
+      window.renderSettingsAddrHolCardV1230();
+      if (typeof showToast === 'function') showToast(t.delToast);
+    };
+    window.copyAddressV1230 = function(id) {
+      var a = _getAddressesV1230().find(function(x) { return x.id === id; });
+      if (!a) return false;
+      var t = ADDR_I18N_V1230[_getLangV1230(ADDR_I18N_V1230)];
+      var txt = _formatAddrTextV1230(a);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          if (typeof showToast === 'function') showToast(t.copiedToast);
+        }).catch(function() {
+          try { if (typeof fallbackCopy === 'function') fallbackCopy(txt); } catch (e) {}
+        });
+      } else {
+        try { if (typeof fallbackCopy === 'function') fallbackCopy(txt); } catch (e) {}
+      }
+      return true;
+    };
+
+    window.renderHolModalV1230 = function() {
+      var ht = HOL_I18N_V1230[_getLangV1230(HOL_I18N_V1230)];
+      var hd = _getHolidaysDataV1230();
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set('holModalTitleV1230', '🗓️ ' + ht.modalTitle + ' ' + hd.year);
+      set('holSyncBtnV1230', ht.sync);
+      set('holNoteV1230', ht.note);
+      set('holSourceBadgeV1230', hd.src === 'online' ? ht.srcOnline(hd.year) : (hd.src === 'builtin' ? ht.srcBuiltin(hd.year) : ht.srcFallback(hd.year)));
+      var listEl = document.getElementById('holListV1230');
+      if (!listEl) return;
+      var todayStr = new Date().toISOString().slice(0, 10);
+      listEl.innerHTML = hd.list.map(function(h) {
+        var isToday = (h.date === todayStr);
+        var isPast = (h.date < todayStr);
+        var dObj = new Date(h.date + 'T00:00:00');
+        var dDisp = isNaN(dObj.getTime()) ? h.date : dObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', weekday: 'short' });
+        var waMsg = ht.wishMsg(h.name, hd.year);
+        return '<div class="rounded-2xl border p-3 flex items-center justify-between gap-2 ' + (isToday ? 'bg-amber-50 border-amber-400' : (isPast ? 'bg-slate-50 border-slate-100 opacity-70' : 'bg-white border-slate-200')) + '">'
+          + '<div class="flex items-center gap-2.5 min-w-0">'
+          + '<span class="text-xl shrink-0">' + (h.emoji || '🎉') + '</span>'
+          + '<div class="min-w-0">'
+          + '<div class="text-xs font-extrabold text-slate-900 truncate">' + _escV1230(h.name) + '</div>'
+          + '<div class="text-[10px] text-slate-500 flex flex-wrap items-center gap-1">'
+          + '<span>' + _escV1230(dDisp) + '</span>'
+          + (h.moon ? '<span class="px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[9px] font-bold">' + _escV1230(ht.moon) + '</span>' : '')
+          + (h.wish ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">✨ ' + _escV1230(ht.wishTag) + '</span>' : '')
+          + '</div></div></div>'
+          + '<a href="https://wa.me/?text=' + encodeURIComponent(waMsg) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">WA</a>'
+          + '</div>';
+      }).join('');
+    };
+
+    window.openHolModalV1230 = function() {
+      window.renderHolModalV1230();
+      var m = document.getElementById('holModalV1230');
+      if (m) m.classList.remove('hidden');
+    };
+    window.closeHolModalV1230 = function() {
+      var m = document.getElementById('holModalV1230');
+      if (m) m.classList.add('hidden');
+    };
+
+    window.syncHolidaysOnlineV1230 = function(isManual) {
+      var yr = new Date().getFullYear();
+      var ht = HOL_I18N_V1230[_getLangV1230(HOL_I18N_V1230)];
+      if (isManual && typeof showToast === 'function') showToast(ht.syncing);
+      var url = 'https://date.nager.at/api/v3/PublicHolidays/' + yr + '/IN';
+      return fetch(url, { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (Array.isArray(data) && data.length > 0) {
+            var majorRe = /republic|independence|gandhi|christmas|diwali|deepavali|holi|eid|id-ul|ram navami|dussehra|janmashtami|guru nanak/i;
+            var mapped = data.map(function(item) {
+              var nm = item.name || item.localName || 'Holiday';
+              return {
+                date: item.date,
+                name: nm,
+                emoji: /christmas/i.test(nm) ? '🎄' : (/diwali|deepavali/i.test(nm) ? '🪔' : (/holi/i.test(nm) ? '🎨' : (/eid|id-ul|muharram/i.test(nm) ? '🌙' : (/republic|independence/i.test(nm) ? '🇮🇳' : '🎉')))),
+                wish: majorRe.test(nm)
+              };
+            });
+            try {
+              localStorage.setItem(HOL_CACHE_KEY_V1230, JSON.stringify(mapped));
+              localStorage.setItem(HOL_YEAR_KEY_V1230, String(yr));
+              localStorage.setItem(HOL_SRC_KEY_V1230, 'online');
+            } catch (e) {}
+            window.renderHolModalV1230();
+            window.renderSettingsAddrHolCardV1230();
+            if (isManual && typeof showToast === 'function') showToast(ht.syncedOk(yr));
+            return true;
+          }
+          if (isManual && typeof showToast === 'function') showToast(ht.syncFail);
+          return false;
+        })
+        .catch(function() {
+          if (isManual && typeof showToast === 'function') showToast(ht.syncFail);
+          return false;
+        });
+    };
+
+    window.checkAutoYearHolidaySyncV1230 = function() {
+      var yr = new Date().getFullYear();
+      var cachedYr = null;
+      try { cachedYr = parseInt(localStorage.getItem(HOL_YEAR_KEY_V1230) || '', 10); } catch (e) {}
+      if (cachedYr !== yr && yr !== 2027) {
+        return window.syncHolidaysOnlineV1230(false);
+      }
+      return Promise.resolve(false);
+    };
+
+    window.renderFestWishV1230 = function(fest) {
+      if (!fest) return;
+      var ht = HOL_I18N_V1230[_getLangV1230(HOL_I18N_V1230)];
+      var yr = new Date().getFullYear();
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set('festWishEmojiV1230', fest.emoji || '🎉');
+      set('festWishBadgeV1230', ht.wishBadge);
+      set('festWishTitleV1230', ht.wishTitle(fest.name));
+      set('festWishBodyV1230', ht.wishMsg(fest.name, yr));
+      set('festWishSkipBtnV1230', ht.skip);
+      set('festWishOkBtnV1230', ht.ok);
+      var waBtn = document.getElementById('festWishWaBtnV1230');
+      if (waBtn) {
+        waBtn.textContent = ht.wishShare;
+        waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(ht.wishMsg(fest.name, yr));
+      }
+    };
+
+    window.checkTodayFestWishV1230 = function(overrideDateStr) {
+      var modal = document.getElementById('festWishModalV1230');
+      if (!modal) return false;
+      var todayStr = overrideDateStr || new Date().toISOString().slice(0, 10);
+      var hd = _getHolidaysDataV1230();
+      var fest = hd.list.find(function(h) { return h.date === todayStr && h.wish; });
+      if (!fest) return false;
+      var seenKey = 'dincharya_fest_seen_' + fest.date;
+      try { if (localStorage.getItem(seenKey) === '1') return false; } catch (e) {}
+      _activeFestKeyV1230 = seenKey;
+      window._activeFestObjV1230 = fest;
+      window.renderFestWishV1230(fest);
+      modal.classList.remove('hidden');
+      return true;
+    };
+
+    window.dismissFestWishV1230 = function() {
+      var modal = document.getElementById('festWishModalV1230');
+      if (modal) modal.classList.add('hidden');
+      if (_activeFestKeyV1230) {
+        try { localStorage.setItem(_activeFestKeyV1230, '1'); } catch (e) {}
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        try { window.renderSettingsAddrHolCardV1230(); } catch (e) {}
+        try { window.checkAutoYearHolidaySyncV1230(); } catch (e) {}
+        try { window.checkTodayFestWishV1230(); } catch (e) {}
+      }, 350);
+    });
+
+    if (typeof setLanguage === 'function' && !setLanguage._v1230Wrapped) {
+      var _origLangV1230 = setLanguage;
+      setLanguage = function() {
+        var r = _origLangV1230.apply(this, arguments);
+        try { window.renderSettingsAddrHolCardV1230(); } catch (e) {}
+        try { window.renderAddrModalV1230(); } catch (e) {}
+        try { window.renderHolModalV1230(); } catch (e) {}
+        try { if (window._activeFestObjV1230) window.renderFestWishV1230(window._activeFestObjV1230); } catch (e) {}
+        return r;
+      };
+      setLanguage._v1230Wrapped = true;
     }
   </script>
 
