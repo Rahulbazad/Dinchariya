@@ -1251,6 +1251,21 @@
           </div>
         </section>
 
+        <!-- v1.11.0: Upcoming Birthdays & Anniversaries (Next 7 Days) -->
+        <section id="homeUpcomingCardV1110" class="bg-white rounded-2xl border border-rose-200/80 shadow-sm p-3.5 space-y-2.5" aria-label="Upcoming Birthdays and Anniversaries">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 text-base">🎉</span>
+              <div class="min-w-0">
+                <h3 id="homeUpcomingTitleV1110" class="text-xs font-extrabold text-slate-900 truncate">Upcoming (Next 7 Days)</h3>
+                <p id="homeUpcomingSubV1110" class="text-[10.5px] text-slate-500 truncate">Birthdays &amp; anniversaries</p>
+              </div>
+            </div>
+            <button type="button" id="homeUpcomingOpenBtnV1110" onclick="openHomeUpcomingMembersV1110()" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10.5px] font-bold transition">Members →</button>
+          </div>
+          <div id="homeUpcomingListV1110" class="space-y-1.5"></div>
+        </section>
+
         <!-- v31: Compact 1-Line Voice & Smart Command Bar (Chips collapsed by default!) -->
         <div class="bg-gradient-to-br from-teal-700 to-emerald-800 rounded-2xl p-2.5 text-white shadow-sm space-y-2">
           <div class="flex items-center gap-1.5">
@@ -2042,33 +2057,7 @@
         </div>
 
 
-        <!-- v67: Family Hub Module Switches (keep app simple!) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-          <div>
-            <div class="flex items-center justify-between gap-2"><h2 id="famModTitle" class="text-sm font-bold text-slate-900">Family Hub Modules</h2><button type="button" data-settings-info="famModules" class="settings-info-btn w-[18px] h-[18px] rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
-            <p id="famModSub" class="text-[11px] text-slate-500">Show only the sections your family needs</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
-              <span id="famModBudgetLbl" class="font-semibold text-slate-700 truncate">💰 Budget</span>
-              <input type="checkbox" id="famModBudget" class="w-4 h-4 accent-teal-600 shrink-0" />
-            </label>
-            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
-              <span id="famModParentsLbl" class="font-semibold text-slate-700 truncate">❤️ Parents</span>
-              <input type="checkbox" id="famModParents" class="w-4 h-4 accent-teal-600 shrink-0" />
-            </label>
-            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
-              <span id="famModKidsLbl" class="font-semibold text-slate-700 truncate">🎒 Kids</span>
-              <input type="checkbox" id="famModKids" class="w-4 h-4 accent-teal-600 shrink-0" />
-            </label>
-            <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
-              <span id="famModHomeLbl" class="font-semibold text-slate-700 truncate">🛒 Home</span>
-              <input type="checkbox" id="famModHome" class="w-4 h-4 accent-teal-600 shrink-0" />
-            </label>
-          </div>
-          <button type="button" id="openFamilyFromSettingsBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2 rounded-xl transition">Open Family Hub →</button>
-        </div>
-
+        <!-- v1.11.0: Family Hub Modules card removed from Settings -->
         <!-- v84: Family WhatsApp Milk Calendar Share & Import -->
         
 
@@ -5359,7 +5348,14 @@
       } catch (e) {}
       return createInitialState();
     }
-    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
+    const saveState = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!window._syncingV1110 && typeof window.syncAllLiveTotalsV1110 === 'function') {
+        window._syncingV1110 = true;
+        try { window.syncAllLiveTotalsV1110(); } catch (e) {}
+        finally { window._syncingV1110 = false; }
+      }
+    };
 
     let state = loadState();
     let currentTab = 'home';
@@ -6522,6 +6518,7 @@
       if (t === 'partner') composePartnerMessage();
       if (t === 'stock') renderStockReorder();
       if (t === 'services') renderServicesPage();
+      if (t === 'home' && typeof window.syncAllLiveTotalsV1110 === 'function') window.syncAllLiveTotalsV1110();
       if (t === 'family' && typeof renderFamilyHub === 'function') renderFamilyHub();
       if (t === 'manual') renderManualPage();
       if (t === 'vendor' && typeof renderVendorPage === 'function') renderVendorPage();
@@ -13715,7 +13712,7 @@
             `<button type="button" data-fam-del="maint|${m.id}" class="text-slate-400 hover:text-rose-600 font-bold px-1">×</button></div>`;
         }).join('') : '<p class="text-[11px] text-slate-400 text-center py-2">No vehicle/warranty dates added.</p>';
       }
-      if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+      if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
     }
 
@@ -13875,7 +13872,7 @@
               item[fld] = !item[fld];
               saveState();
               renderFamilyHub();
-              if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+              if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
             }
             return;
           }
@@ -13905,7 +13902,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.10.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.11.0</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13952,7 +13949,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.10.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.11.0',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -14061,7 +14058,8 @@
               'v1.7.0: Prepaid Online vs Pay on Delivery गैस बुकिंग (+ Cash/Online डिलीवरी, डबल बिल नहीं), 2/3/6/12m बिल स्प्रेड व Paid vs Upcoming स्प्लिट, Vehicle/Warranty/AMC में Type व ₹ अमाउंट, और डेली 9 PM .ics रिमाइंडर।',
               'v1.8.0: Family Hub → Members में परिवार के सदस्य (नाम, रिश्ता, जन्मतिथि व समय, ब्लड ग्रुप, नोट), लाइव सटीक उम्र (साल•महीने•दिन•घंटे + कुल दिन), अगला जन्मदिन काउंटडाउन, 1-टैप WhatsApp विश, सालाना .ics रिमाइंडर, और शादी की सालगिरह / खास तारीखें जोड़ें।',
               'v1.9.0: Selective Backup & Restore — Backup टैब में चेकबॉक्स से चुनें (Dairy Calendar, Gas Cylinder, Family Hub, Family Members, Services & Contacts, Notes, Settings) और WhatsApp पर सीधे बैकअप फ़ाइल शेयर या डाउनलोड करें। रिस्टोर करते समय सिर्फ़ चुने हुए सेक्शन ही अपडेट होंगे (Replace या Merge), बाकी डेटा सुरक्षित रहेगा।',
-              'v1.10.0: Utility Bills में लाइव Total / Paid / Pending समरी, Vehicle/Warranty/AMC को Services & Contacts में शिफ्ट किया गया, Family Hub टैब बिना स्क्रॉल के पूरी तरह दिखेंगे, और Kids Fees Pay/Paid करने पर Home कुल में तुरंत Paid/Upcoming अपडेट होता है।'
+              'v1.10.0: Utility Bills में लाइव Total / Paid / Pending समरी, Vehicle/Warranty/AMC को Services & Contacts में शिफ्ट किया गया, Family Hub टैब बिना स्क्रॉल के पूरी तरह दिखेंगे, और Kids Fees Pay/Paid करने पर Home कुल में तुरंत Paid/Upcoming अपडेट होता है।',
+              'v1.11.0: पूरे ऐप में saveState() पर लाइव सिंक फिक्स (Kids Fees / Bills / Gas / Milk कहीं भी अपडेट होने पर Home कुल तुरंत अपडेट), Customize Today में Staff & Services और Family Members जोड़े गए, Home पर अगले 7 दिनों के Birthdays & Anniversaries कार्ड, और Settings से पुराना Family Hub कार्ड हटाया गया।'
             ]
           }
         ]
@@ -14073,7 +14071,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.10.0',
+        modalSub: 'Step-by-step guide for every feature · v1.11.0',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14169,7 +14167,8 @@
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, and Daily Expense Prompt with 9 PM .ics reminder.',
               'v1.8.0: Family Hub → Members — track family members (Name, Relation, DOB + optional Birth Time, Blood Group, Phone, Notes) with live exact age (Years • Months • Days • Hours + Total Days), Next Birthday countdown, Zodiac & Birth Weekday, 1-tap WhatsApp Birthday Wish, Yearly .ics Calendar Reminders, Family Ages WA share, and Anniversaries / Special Dates.',
               'v1.9.0: Selective Backup & Restore — pick exact features with checkboxes (Dairy Calendar, Gas, Family Hub, Family Members, Services & Contacts, Notes, Contacts) to share as a backup file on WhatsApp or download. On restore, only checked sections update (Replace or Merge) while all other data stays untouched.',
-              'v1.10.0: Live Total / Paid / Pending summary in Utility Bills, Vehicle/Warranty/AMC moved to Services & Contacts, wrapped no-scroll Family Hub tabs, and live Kids & Fees Pay/Paid reflection on Home Monthly Total Expenses.'
+              'v1.10.0: Live Total / Paid / Pending summary in Utility Bills, Vehicle/Warranty/AMC moved to Services & Contacts, wrapped no-scroll Family Hub tabs, and live Kids & Fees Pay/Paid reflection on Home Monthly Total Expenses.',
+              'v1.11.0: Fixed instant live sync everywhere (any Kids Fees / Bills / Gas / Milk change updates Home Monthly Total Expenses immediately), added Staff & Services and Family Members to Customize Today, added Upcoming Birthdays & Anniversaries (Next 7 Days) on Home, and removed the duplicate Family Hub Modules card from Settings.'
             ]
           },
 
@@ -14194,7 +14193,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.10.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.11.0',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14290,7 +14289,8 @@
               'v1.7.0: Prepaid Online vs Pay on Delivery Gas Booking (+ Cash/Online delivery, no double bill), Multi-Month Bill Spread & Paid vs Upcoming split, Vehicle/Warranty/AMC Type & ₹ Amount, aur Daily 9 PM .ics reminder.',
               'v1.8.0: Family Hub → Members mein family members (Naam, Rishta, DOB + optional Birth Time, Blood Group, Note), live exact age (Saal•Mahine•Din•Ghante + Total Days), Next Birthday countdown, 1-tap WhatsApp Wish, Yearly .ics reminders, aur Anniversaries / Special Dates add karein.',
               'v1.9.0: Selective Backup & Restore — checkboxes se sirf chune hue features (Dairy Calendar, Gas, Family Hub, Members, Services & Contacts, Notes, Contacts) backup file ke roop mein WhatsApp pe share ya download karein. Restore mein sirf checked sections hi update honge (Replace ya Merge), baaki data untouched rahega.',
-              'v1.10.0: Utility Bills mein Total / Paid / Pending summary, Vehicle/Warranty/AMC ab Services & Contacts mein, Family Hub tabs bina scroll ke saaf, aur Kids Fees Pay/Paid pe Home total mein live Paid/Upcoming update.'
+              'v1.10.0: Utility Bills mein Total / Paid / Pending summary, Vehicle/Warranty/AMC ab Services & Contacts mein, Family Hub tabs bina scroll ke saaf, aur Kids Fees Pay/Paid pe Home total mein live Paid/Upcoming update.',
+              'v1.11.0: Poore app mein instant live sync fix (Kids Fees / Bills / Gas / Milk kahin bhi change ho to Home total turant update), Customize Today mein Staff & Services aur Family Members add, Home pe Next 7 Days Birthdays & Anniversaries card, aur Settings se duplicate Family Hub card hataya.'
             ]
           },
 
@@ -14315,7 +14315,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.10.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.11.0',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14422,7 +14422,8 @@
               'స్మార్ట్ Daily Expense Prompt (+Chai/+Petrol/+Grocery) & 1-ట్యాప్ 9 PM ఫోన్ క్యాలెండర్ రిమైండర్ (.ics).',
               'v1.8.0: Family Hub → Members — కుటుంబ సభ్యుల పేర్లు, బంధుత్వం, పుట్టిన తేదీ & సమయం, బ్లడ్ గ్రూప్, లైవ్ వయస్సు (సం.•నెలలు•రోజులు•గంటలు + మొత్తం రోజులు), పుట్టినరోజు కౌంట్‌డౌన్, WA విష్, వార్షిక .ics రిమైండర్లు మరియు వార్షికోత్సవాలు.',
               'v1.9.0: Selective Backup & Restore — చెక్‌బాక్స్‌లతో కావలసిన ఫీచర్లను మాత్రమే (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp‌లో బ్యాకప్ ఫైల్‌గా షేర్ చేయండి లేదా రీస్టోర్ చేయండి (Replace/Merge). మిగిలిన డేటా మారదు.',
-              'v1.10.0: Utility Bills లో Total / Paid / Pending సారాంశం, Vehicle/Warranty/AMC ను Services & Contacts లోకి మార్చడం, స్క్రోల్ లేని Family Hub ట్యాబ్‌లు, మరియు Kids Fees Pay/Paid తో హోమ్ మొత్తంలో తక్షణ అప్‌డేట్.'
+              'v1.10.0: Utility Bills లో Total / Paid / Pending సారాంశం, Vehicle/Warranty/AMC ను Services & Contacts లోకి మార్చడం, స్క్రోల్ లేని Family Hub ట్యాబ్‌లు, మరియు Kids Fees Pay/Paid తో హోమ్ మొత్తంలో తక్షణ అప్‌డేట్.',
+              'v1.11.0: యాప్ అంతటా తక్షణ లైవ్ సింక్ ఫిక్స్, Customize Today లో Staff & Services మరియు Family Members జోడింపు, హోమ్‌లో రాబోయే 7 రోజుల Birthdays & Anniversaries కార్డ్, మరియు Settings నుండి Family Hub కార్డ్ తొలగింపు.'
             ]
           },
 
@@ -14441,7 +14442,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.10.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.11.0',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14497,14 +14498,15 @@
               'v1.7.0: Prepaid Online vs Pay on Delivery ગેસ બુકિંગ (+ Cash/Online, ડબલ બિલ નહીં), Multi-Month બિલ સ્પ્રેડ અને Paid vs Upcoming સ્પ્લિટ, Vehicle/Warranty/AMC માં Type અને ₹ રકમ, અને 9 PM .ics રિમાઇન્ડર.',
               'v1.8.0: Family Hub → Members — પરિવારના સભ્યો, લાઇવ ઉંમર (વર્ષ•મહિના•દિવસ•કલાક + કુલ દિવસ), આગામી જન્મદિવસ કાઉન્ટડાઉન, બ્લડ ગ્રુપ, WA વિશ, વાર્ષિક .ics રિમાઇન્ડર અને એનિવર્સરી / ખાસ તારીખો.',
               'v1.9.0: Selective Backup & Restore — ચેકબોક્સથી ફક્ત પસંદ કરેલ ફીચર્સ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp પર બેકઅપ ફાઇલ તરીકે શેર કે રિસ્ટોર કરો (Replace/Merge). બાકીનો ડેટા સુરક્ષિત રહેશે.',
-              'v1.10.0: Utility Bills માં Total / Paid / Pending સારાંશ, Vehicle/Warranty/AMC હવે Services & Contacts માં, સ્ક્રોલ વગરના Family Hub ટેબ, અને Kids Fees Pay/Paid પર હોમ ટોટલમાં લાઇવ અપડેટ.'
+              'v1.10.0: Utility Bills માં Total / Paid / Pending સારાંશ, Vehicle/Warranty/AMC હવે Services & Contacts માં, સ્ક્રોલ વગરના Family Hub ટેબ, અને Kids Fees Pay/Paid પર હોમ ટોટલમાં લાઇવ અપડેટ.',
+              'v1.11.0: સમગ્ર એપમાં ઇન્સ્ટન્ટ લાઇવ સિંક ફિક્સ, Customize Today માં Staff & Services અને Family Members ઉમેર્યા, હોમ પર આગામી 7 દિવસના Birthdays & Anniversaries કાર્ડ, અને Settings માંથી Family Hub કાર્ડ દૂર કર્યું.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.10.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.11.0',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14560,7 +14562,8 @@
               'v1.7.0: Prepaid Online vs Pay on Delivery ਗੈਸ ਬੁਕਿੰਗ (+ Cash/Online, ਡਬਲ ਬਿੱਲ ਨਹੀਂ), Multi-Month ਬਿੱਲ ਸਪ੍ਰੈਡ ਅਤੇ Paid vs Upcoming ਸਪਲਿਟ, Vehicle/Warranty/AMC ਵਿੱਚ Type ਤੇ ₹ ਰਕਮ, ਅਤੇ 9 PM .ics ਰੀਮਾਈਂਡਰ.',
               'v1.8.0: Family Hub → Members — ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ, ਲਾਈਵ ਉਮਰ (ਸਾਲ•ਮਹੀਨੇ•ਦਿਨ•ਘੰਟੇ + ਕੁੱਲ ਦਿਨ), ਅਗਲਾ ਜਨਮਦਿਨ ਕਾਊਂਟਡਾਊਨ, ਬਲੱਡ ਗਰੁੱਪ, WA ਵਿਸ਼, ਸਾਲਾਨਾ .ics ਰੀਮਾਈਂਡਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ / ਖ਼ਾਸ ਤਾਰੀਖ਼ਾਂ।',
               'v1.9.0: Selective Backup & Restore — ਚੈਕਬਾਕਸ ਨਾਲ ਸਿਰਫ਼ ਚੁਣੇ ਫੀਚਰ (Dairy, Gas, Family Hub, Members, Services, Notes, Contacts) WhatsApp ਤੇ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਵਜੋਂ ਸ਼ੇਅਰ ਜਾਂ ਰੀਸਟੋਰ ਕਰੋ (Replace/Merge)। ਬਾਕੀ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।',
-              'v1.10.0: Utility Bills ਵਿੱਚ Total / Paid / Pending ਸਾਰ, Vehicle/Warranty/AMC ਹੁਣ Services & Contacts ਵਿੱਚ, ਬਿਨਾਂ ਸਕ੍ਰੋਲ Family Hub ਟੈਬ, ਅਤੇ Kids Fees Pay/Paid ਤੇ ਹੋਮ ਕੁੱਲ ਵਿੱਚ ਤੁਰੰਤ ਅਪਡੇਟ।'
+              'v1.10.0: Utility Bills ਵਿੱਚ Total / Paid / Pending ਸਾਰ, Vehicle/Warranty/AMC ਹੁਣ Services & Contacts ਵਿੱਚ, ਬਿਨਾਂ ਸਕ੍ਰੋਲ Family Hub ਟੈਬ, ਅਤੇ Kids Fees Pay/Paid ਤੇ ਹੋਮ ਕੁੱਲ ਵਿੱਚ ਤੁਰੰਤ ਅਪਡੇਟ।',
+              'v1.11.0: ਪੂਰੀ ਐਪ ਵਿੱਚ ਤੁਰੰਤ ਲਾਈਵ ਸਿੰਕ ਫਿਕਸ, Customize Today ਵਿੱਚ Staff & Services ਅਤੇ Family Members ਸ਼ਾਮਲ, ਹੋਮ ਤੇ ਅਗਲੇ 7 ਦਿਨਾਂ ਦੇ Birthdays & Anniversaries ਕਾਰਡ, ਅਤੇ Settings ਵਿੱਚੋਂ Family Hub ਕਾਰਡ ਹਟਾਇਆ।'
             ]
           }
         ]
@@ -14924,8 +14927,8 @@
   <script>
     var HOME_PREFS_KEY_V76 = 'dincharya_home_prefs_v76';
     var DEFAULT_HOME_PREFS_V76 = {
-      order: ['milk', 'parents', 'gas', 'budget', 'kids', 'home'],
-      enabled: { milk: true, parents: true, gas: true, budget: true, kids: true, home: false },
+      order: ['milk', 'parents', 'gas', 'budget', 'kids', 'home', 'staff', 'members'],
+      enabled: { milk: true, parents: true, gas: true, budget: true, kids: true, home: false, staff: false, members: false },
       setupDone: false
     };
 
@@ -14945,7 +14948,9 @@
           parents: { icon: '💊', title: 'पेरेंट्स की दवाइयाँ', desc: 'सुबह/दोपहर/रात और रिफ़िल' },
           gas: { icon: '🔥', title: 'गैस व बिल', desc: 'सिलेंडर और बिजली/वाई-फाई' },
           kids: { icon: '🎒', title: 'बच्चों का स्कूल', desc: 'फ़ीस, किताबें व यूनिफ़ॉर्म' },
-          home: { icon: '🛒', title: 'राशन व घर', desc: 'शॉपिंग लिस्ट और वारंटी' }
+          home: { icon: '🛒', title: 'राशन व घर', desc: 'शॉपिंग लिस्ट और वारंटी' },
+          staff: { icon: '🧑‍🔧', title: 'स्टाफ़ व सर्विसेज़', desc: 'मेड, रेंट, ड्राइवर व कॉन्टैक्ट्स' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'परिवार के सदस्य', desc: 'जन्मदिन, उम्र व सालगिरह' }
         }
       },
       en: {
@@ -14963,7 +14968,9 @@
           parents: { icon: '💊', title: 'Parents\' Meds', desc: 'Dose log & refill alerts' },
           gas: { icon: '🔥', title: 'Gas & Bills', desc: 'Cylinder & recurring bills' },
           kids: { icon: '🎒', title: 'Kids & School', desc: 'Fees, books & uniforms' },
-          home: { icon: '🛒', title: 'Home & Ration', desc: 'Shopping list & warranties' }
+          home: { icon: '🛒', title: 'Home & Ration', desc: 'Shopping list & warranties' },
+          staff: { icon: '🧑‍🔧', title: 'Staff & Services', desc: 'Maid, rent, driver & contacts' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'Family Members', desc: 'Birthdays, live age & dates' }
         }
       },
       hinglish: {
@@ -14981,7 +14988,9 @@
           parents: { icon: '💊', title: 'Parents\' Meds', desc: 'Dawaiyan & refill alert' },
           gas: { icon: '🔥', title: 'Gas & Bills', desc: 'Cylinder & monthly bills' },
           kids: { icon: '🎒', title: 'Kids & School', desc: 'Fees, books & uniform' },
-          home: { icon: '🛒', title: 'Home & Ration', desc: 'Shopping list & AMC' }
+          home: { icon: '🛒', title: 'Home & Ration', desc: 'Shopping list & AMC' },
+          staff: { icon: '🧑‍🔧', title: 'Staff & Services', desc: 'Maid, rent, driver & contacts' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'Family Members', desc: 'Birthdays, live age & dates' }
         }
       },
       te: {
@@ -14999,7 +15008,49 @@
           parents: { icon: '💊', title: 'తల్లిదండ్రుల మందులు', desc: 'మందులు & రిఫిల్ అలర్ట్' },
           gas: { icon: '🔥', title: 'గ్యాస్ & బిల్లులు', desc: 'సిలిండర్ & నెలవారీ బిల్లులు' },
           kids: { icon: '🎒', title: 'పిల్లల స్కూల్', desc: 'ఫీజులు, పుస్తకాలు & యూనిఫాం' },
-          home: { icon: '🛒', title: 'రేషన్ & ఇల్లు', desc: 'షాపింగ్ జాబితా & వారంటీ' }
+          home: { icon: '🛒', title: 'రేషన్ & ఇల్లు', desc: 'షాపింగ్ జాబితా & వారంటీ' },
+          staff: { icon: '🧑‍🔧', title: 'సిబ్బంది & సేవలు', desc: 'పనిమనిషి, అద్దె & కాంటాక్ట్స్' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'కుటుంబ సభ్యులు', desc: 'పుట్టినరోజులు, వయస్సు & తేదీలు' }
+        }
+      },
+      gu: {
+        barTitle: 'મારી પ્રાથમિકતાઓ',
+        customize: 'કસ્ટમાઇઝ',
+        modalTitle: 'તમારા માટે સૌથી મહત્વનું શું છે?',
+        modalSub: 'હોમ સ્ક્રીન પર દેખાતા કાર્ડ પસંદ કરો',
+        showAll: 'બધા બતાવો',
+        saveDone: 'સેવ કરો',
+        savedToast: 'હોમ સ્ક્રીન અપડેટ થઈ!',
+        emptyHint: 'કોઈ કાર્ડ પસંદ નથી — ઉપર Customize દબાવો.',
+        items: {
+          milk: { icon: '🥛', title: 'દૂધ અને દૈનિક', desc: 'રોજનું દૂધ અને ઝડપી એન્ટ્રી' },
+          budget: { icon: '💰', title: 'માસિક બજેટ', desc: 'લાઇવ ખર્ચ અને બાકી રકમ' },
+          parents: { icon: '💊', title: 'માતા-પિતાની દવાઓ', desc: 'ડોઝ લોગ અને રિફિલ એલર્ટ' },
+          gas: { icon: '🔥', title: 'ગેસ અને બિલ', desc: 'સિલિન્ડર અને માસિક બિલ' },
+          kids: { icon: '🎒', title: 'બાળકોની શાળા', desc: 'ફી, પુસ્તકો અને યુનિફોર્મ' },
+          home: { icon: '🛒', title: 'રાશન અને ઘર', desc: 'શોપિંગ લિસ્ટ અને વોરંટી' },
+          staff: { icon: '🧑‍🔧', title: 'સ્ટાફ અને સેવાઓ', desc: 'કામવાળી, ભાડું અને કોન્ટેક્ટ્સ' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'પરિવારના સભ્યો', desc: 'જન્મદિવસ, ઉંમર અને વર્ષગાંઠ' }
+        }
+      },
+      pa: {
+        barTitle: 'ਮੇਰੀਆਂ ਤਰਜੀਹਾਂ',
+        customize: 'ਕਸਟਮਾਈਜ਼',
+        modalTitle: 'ਤੁਹਾਡੇ ਲਈ ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਕੀ ਹੈ?',
+        modalSub: 'ਹੋਮ ਸਕ੍ਰੀਨ ਤੇ ਦਿਖਣ ਵਾਲੇ ਕਾਰਡ ਚੁਣੋ',
+        showAll: 'ਸਾਰੇ ਦਿਖਾਓ',
+        saveDone: 'ਸੇਵ ਕਰੋ',
+        savedToast: 'ਹੋਮ ਸਕ੍ਰੀਨ ਅੱਪਡੇਟ ਹੋ ਗਈ!',
+        emptyHint: 'ਕੋਈ ਕਾਰਡ ਨਹੀਂ ਚੁਣਿਆ — ਉੱਪਰ Customize ਦਬਾਓ।',
+        items: {
+          milk: { icon: '🥛', title: 'ਦੁੱਧ ਅਤੇ ਰੋਜ਼ਾਨਾ', desc: 'ਰੋਜ਼ ਦਾ ਦੁੱਧ ਅਤੇ ਤੁਰੰਤ ਐਂਟਰੀ' },
+          budget: { icon: '💰', title: 'ਮਹੀਨਾਵਾਰ ਬਜਟ', desc: 'ਲਾਈਵ ਖ਼ਰਚ ਅਤੇ ਬਾਕੀ ਰਕਮ' },
+          parents: { icon: '💊', title: 'ਮਾਪਿਆਂ ਦੀਆਂ ਦਵਾਈਆਂ', desc: 'ਖ਼ੁਰਾਕ ਅਤੇ ਰਿਫਿਲ ਅਲਰਟ' },
+          gas: { icon: '🔥', title: 'ਗੈਸ ਅਤੇ ਬਿੱਲ', desc: 'ਸਿਲੰਡਰ ਅਤੇ ਮਹੀਨਾਵਾਰ ਬਿੱਲ' },
+          kids: { icon: '🎒', title: 'ਬੱਚਿਆਂ ਦਾ ਸਕੂਲ', desc: 'ਫ਼ੀਸ, ਕਿਤਾਬਾਂ ਅਤੇ ਯੂਨੀਫਾਰਮ' },
+          home: { icon: '🛒', title: 'ਰਾਸ਼ਨ ਅਤੇ ਘਰ', desc: 'ਖ਼ਰੀਦਦਾਰੀ ਸੂਚੀ ਅਤੇ ਵਾਰੰਟੀ' },
+          staff: { icon: '🧑‍🔧', title: 'ਸਟਾਫ਼ ਅਤੇ ਸੇਵਾਵਾਂ', desc: 'ਕੰਮਵਾਲੀ, ਕਿਰਾਇਆ ਅਤੇ ਸੰਪਰਕ' },
+          members: { icon: '👨‍👩‍👧‍👦', title: 'ਪਰਿਵਾਰ ਦੇ ਮੈਂਬਰ', desc: 'ਜਨਮਦਿਨ, ਉਮਰ ਅਤੇ ਵਰ੍ਹੇਗੰਢ' }
         }
       }
     };
@@ -15014,7 +15065,7 @@
         var raw = localStorage.getItem(HOME_PREFS_KEY_V76);
         if (raw) {
           var p = JSON.parse(raw);
-          if (p && Array.isArray(p.order) && p.enabled) { if (!p.order.includes('gas')) p.order.splice(2, 0, 'gas'); if (typeof p.enabled.gas === 'undefined') p.enabled.gas = true; return p; }
+          if (p && Array.isArray(p.order) && p.enabled) { if (!p.order.includes('gas')) p.order.splice(2, 0, 'gas'); if (typeof p.enabled.gas === 'undefined') p.enabled.gas = true; if (!p.order.includes('staff')) p.order.push('staff'); if (typeof p.enabled.staff === 'undefined') p.enabled.staff = false; if (!p.order.includes('members')) p.order.push('members'); if (typeof p.enabled.members === 'undefined') p.enabled.members = false; return p; }
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_HOME_PREFS_V76));
@@ -15057,11 +15108,29 @@
           var left = (state.family.shopping || []).filter(function(it) { return !it.done; }).length;
           return _ml === 'hi' ? (left + ' सामान') : (_ml === 'te' ? (left + ' వస్తువులు') : (left + ' items'));
         }
+        if (key === 'staff' && typeof state !== 'undefined') {
+          var svcs = Array.isArray(state.services) ? state.services : [];
+          var sTot = svcs.reduce(function(a, x) { return a + (Number(x.amount || x.rate || 0) || 0); }, 0);
+          return sTot > 0 ? (svcs.length + ' • ₹' + sTot) : (svcs.length + ' saved');
+        }
+        if (key === 'members' && typeof state !== 'undefined' && state.family) {
+          var mbs = Array.isArray(state.family.members) ? state.family.members : [];
+          var sds = Array.isArray(state.family.specialDates) ? state.family.specialDates : [];
+          return mbs.length + ' • ' + (sds.length) + ' dates';
+        }
       } catch (e) {}
       return '';
     }
 
     function handlePinnedCardClickV76(key) {
+      if (key === 'staff') {
+        if (typeof switchTab === 'function') switchTab('services');
+        return;
+      }
+      if (key === 'members') {
+        if (typeof openHomeUpcomingMembersV1110 === 'function') openHomeUpcomingMembersV1110();
+        return;
+      }
       if (key === 'milk') {
         var el = document.getElementById('todayUnitLabel');
         if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -15175,8 +15244,8 @@
 
     function resetHomePrefsV76() {
       _draftHomePrefsV76 = {
-        order: ['milk', 'parents', 'gas', 'budget', 'kids', 'home'],
-        enabled: { milk: true, parents: true, gas: true, budget: true, kids: true, home: true },
+        order: ['milk', 'parents', 'gas', 'budget', 'kids', 'home', 'staff', 'members'],
+        enabled: { milk: true, parents: true, gas: true, budget: true, kids: true, home: true, staff: true, members: true },
         setupDone: true
       };
       _renderHomeCustomModalListV76();
@@ -16557,7 +16626,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.10.0';
+    var APP_VERSION = '1.11.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16787,6 +16856,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.11.0 — Instant Live Sync Everywhere, Customize Today Upgrades, Next-7-Days Upcoming & Cleaner Settings', p: 'Fixed silent wrong function name (renderMonthlyAggregateV85 → renderMonthlyAggDashV85) and hooked global syncAllLiveTotalsV1110() into saveState() and switchTab(home) so Kids Fees, Bills, Gas, Milk, Staff & Family updates reflect instantly everywhere. Added Staff & Services and Family Members to Customize Today (now 6/6 languages). Added Upcoming Birthdays & Anniversaries (Next 7 Days) card on Home. Removed duplicate Family Hub Modules card from Settings.' },
             { h: 'v1.10.0 — Bills Total/Paid/Pending, Vehicle Moved to Services, No-Scroll Tabs & Live Fees Sync', p: 'Added live Total / Paid / Pending summary pills inside Utility & Monthly Bills. Moved Vehicle, Warranty & AMC Dates out of Family Hub → Home into Services & Contacts (with working delete handler). Switched Family Hub sub-tabs to a clean wrapped no-scroll layout. Fixed Kids & Fees Pay/Paid toggle to immediately update Paid vs Upcoming on Home Monthly Total Expenses (all 6 languages).' },
             { h: 'v1.9.14 — File-Based Share & Import for Family Members', p: 'Switched Family Members Share WA button from text message to real backup file sharing (with automatic fallback download) and added a 1-tap Import File button right inside Family Hub → Members (all 6 languages, zero JSON jargon).' },
             { h: 'v1.9.13 — Fixed All Share File Buttons (Gas, Milk & Backup)', p: 'Fixed silent failure in shareSelectiveFileV190 when Android Chrome / WebView rejects application/json sharing: added automatic text/plain MIME retry + guaranteed file download fallback with toast instead of swallowing errors silently.' },
@@ -16886,6 +16956,7 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.11.0 — Instant Live Sync Everywhere, Customize Today Upgrades, Next-7-Days Upcoming & Cleaner Settings', p: 'Fixed silent wrong function name (renderMonthlyAggregateV85 → renderMonthlyAggDashV85) and hooked global syncAllLiveTotalsV1110() into saveState() and switchTab(home) so Kids Fees, Bills, Gas, Milk, Staff & Family updates reflect instantly everywhere. Added Staff & Services and Family Members to Customize Today (now 6/6 languages). Added Upcoming Birthdays & Anniversaries (Next 7 Days) card on Home. Removed duplicate Family Hub Modules card from Settings.' },
             { h: 'v1.10.0 — Bills Total/Paid/Pending, Vehicle Moved to Services, No-Scroll Tabs & Live Fees Sync', p: 'Added live Total / Paid / Pending summary pills inside Utility & Monthly Bills. Moved Vehicle, Warranty & AMC Dates out of Family Hub → Home into Services & Contacts (with working delete handler). Switched Family Hub sub-tabs to a clean wrapped no-scroll layout. Fixed Kids & Fees Pay/Paid toggle to immediately update Paid vs Upcoming on Home Monthly Total Expenses (all 6 languages).' },
             { h: 'v1.9.14 — File-Based Share & Import for Family Members', p: 'Switched Family Members Share WA button from text message to real backup file sharing (with automatic fallback download) and added a 1-tap Import File button right inside Family Hub → Members (all 6 languages, zero JSON jargon).' },
             { h: 'v1.9.13 — Fixed All Share File Buttons (Gas, Milk & Backup)', p: 'Fixed silent failure in shareSelectiveFileV190 when Android Chrome / WebView rejects application/json sharing: added automatic text/plain MIME retry + guaranteed file download fallback with toast instead of swallowing errors silently.' },
@@ -19481,7 +19552,7 @@
       window.applyFullLangSweepV77 = function() {
         var r = _origSweepV170.apply(this, arguments);
         window.applyV170Lang();
-        if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+        if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
         return r;
       };
     }
@@ -19497,7 +19568,7 @@
     document.addEventListener('DOMContentLoaded', function() {
       setTimeout(function() {
         window.applyV170Lang();
-        if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+        if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
       }, 250);
     });
   })();
@@ -20598,7 +20669,7 @@
       if (typeof renderGasCylinderV130 === 'function') renderGasCylinderV130();
       if (typeof renderHomeContactsV160 === 'function') renderHomeContactsV160();
       if (typeof renderFamMembersV180 === 'function') renderFamMembersV180();
-      if (typeof renderMonthlyAggregateV85 === 'function') renderMonthlyAggregateV85();
+      if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
       window.closeSelRestoreModalV190();
       if (typeof showToast === 'function') showToast(t.restoredOk);
     };
@@ -20757,6 +20828,133 @@
     };
   })();
 </script>
+
+
+  <!-- v1.11.0: Central Instant Live Sync + Upcoming Birthdays & Anniversaries (Next 7 Days) -->
+  <script>
+    var UPCOMING_I18N_V1110 = {
+      en: { title: 'Upcoming (Next 7 Days)', sub: 'Birthdays & anniversaries', btn: 'Members →', today: 'Today! 🎉', tomorrow: 'Tomorrow', inDays: 'in {d} days', bday: 'Birthday', anniv: 'Special Date', turns: 'Turns {n}', empty: 'No birthdays or anniversaries in the next 7 days.' },
+      hi: { title: 'आने वाले (अगले 7 दिन)', sub: 'जन्मदिन और सालगिरह', btn: 'सदस्य →', today: 'आज! 🎉', tomorrow: 'कल', inDays: '{d} दिन में', bday: 'जन्मदिन', anniv: 'खास तारीख', turns: '{n} साल के', empty: 'अगले 7 दिनों में कोई जन्मदिन या सालगिरह नहीं है।' },
+      hinglish: { title: 'Upcoming (Agle 7 Din)', sub: 'Birthdays & anniversaries', btn: 'Members →', today: 'Aaj! 🎉', tomorrow: 'Kal', inDays: '{d} din mein', bday: 'Birthday', anniv: 'Special Date', turns: '{n} saal ke', empty: 'Agle 7 din mein koi birthday ya anniversary nahi hai.' },
+      te: { title: 'రాబోయేవి (వచ్చే 7 రోజులు)', sub: 'పుట్టినరోజులు & వార్షికోత్సవాలు', btn: 'సభ్యులు →', today: 'ఈరోజే! 🎉', tomorrow: 'రేపు', inDays: '{d} రోజుల్లో', bday: 'పుట్టినరోజు', anniv: 'ప్రత్యేక తేదీ', turns: '{n} ఏళ్లు', empty: 'వచ్చే 7 రోజుల్లో పుట్టినరోజులు లేదా వార్షికోత్సవాలు లేవు.' },
+      gu: { title: 'આગામી (આગામી 7 દિવસ)', sub: 'જન્મદિવસ અને વર્ષગાંઠ', btn: 'સભ્યો →', today: 'આજે! 🎉', tomorrow: 'કાલે', inDays: '{d} દિવસમાં', bday: 'જન્મદિવસ', anniv: 'ખાસ તારીખ', turns: '{n} વર્ષના', empty: 'આગામી 7 દિવસમાં કોઈ જન્મદિવસ કે વર્ષગાંઠ નથી.' },
+      pa: { title: 'ਆਉਣ ਵਾਲੇ (ਅਗਲੇ 7 ਦਿਨ)', sub: 'ਜਨਮਦਿਨ ਅਤੇ ਵਰ੍ਹੇਗੰਢ', btn: 'ਮੈਂਬਰ →', today: 'ਅੱਜ! 🎉', tomorrow: 'ਕੱਲ੍ਹ', inDays: '{d} ਦਿਨਾਂ ਵਿੱਚ', bday: 'ਜਨਮਦਿਨ', anniv: 'ਖ਼ਾਸ ਤਾਰੀਖ਼', turns: '{n} ਸਾਲ ਦੇ', empty: 'ਅਗਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਜਨਮਦਿਨ ਜਾਂ ਵਰ੍ਹੇਗੰਢ ਨਹੀਂ ਹੈ।' }
+    };
+
+    function _upcomingLangV1110() {
+      var l = (typeof getRoleLang === 'function') ? getRoleLang('customer') : 'en';
+      return UPCOMING_I18N_V1110[l] ? l : 'en';
+    }
+
+    function _nextOccurDaysV1110(dateStr, refDate) {
+      if (!dateStr || typeof dateStr !== 'string') return null;
+      var parts = dateStr.split('-');
+      if (parts.length < 3) return null;
+      var yr = parseInt(parts[0], 10);
+      var mo = parseInt(parts[1], 10) - 1;
+      var dy = parseInt(parts[2], 10);
+      if (isNaN(mo) || isNaN(dy)) return null;
+      var base = refDate ? new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate()) : new Date();
+      base = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+      var occ = new Date(base.getFullYear(), mo, dy);
+      if (mo === 1 && dy === 29 && occ.getMonth() !== 1) occ = new Date(base.getFullYear(), 1, 28);
+      if (occ < base) {
+        occ = new Date(base.getFullYear() + 1, mo, dy);
+        if (mo === 1 && dy === 29 && occ.getMonth() !== 1) occ = new Date(base.getFullYear() + 1, 1, 28);
+      }
+      var daysLeft = Math.round((occ.getTime() - base.getTime()) / 86400000);
+      var years = (!isNaN(yr) && yr > 1900) ? (occ.getFullYear() - yr) : null;
+      return { daysLeft: daysLeft, occ: occ, years: years };
+    }
+
+    window.getUpcomingEventsNext7DaysV1110 = function(refDate) {
+      var out = [];
+      if (typeof ensureFamilyState === 'function') ensureFamilyState();
+      var fam = (typeof state !== 'undefined' && state && state.family) ? state.family : {};
+      var members = Array.isArray(fam.members) ? fam.members : [];
+      var specials = Array.isArray(fam.specialDates) ? fam.specialDates : [];
+      members.forEach(function(m) {
+        var r = _nextOccurDaysV1110(m.dob, refDate);
+        if (r && r.daysLeft >= 0 && r.daysLeft <= 7) {
+          out.push({ kind: 'bday', title: m.name || 'Member', relation: m.relation || '', daysLeft: r.daysLeft, years: r.years, date: r.occ });
+        }
+      });
+      specials.forEach(function(s) {
+        var r = _nextOccurDaysV1110(s.date, refDate);
+        if (r && r.daysLeft >= 0 && r.daysLeft <= 7) {
+          out.push({ kind: 'anniv', title: s.title || 'Special Date', relation: '', daysLeft: r.daysLeft, years: r.years, date: r.occ });
+        }
+      });
+      out.sort(function(a, b) { return a.daysLeft - b.daysLeft || String(a.title).localeCompare(String(b.title)); });
+      return out;
+    };
+
+    window.openHomeUpcomingMembersV1110 = function() {
+      if (typeof switchTab === 'function') switchTab('family');
+      setTimeout(function() {
+        var btn = document.querySelector('[data-fam-tab="members"]');
+        if (btn) btn.click();
+      }, 60);
+    };
+
+    window.renderUpcomingEventsHomeV1110 = function() {
+      var card = document.getElementById('homeUpcomingCardV1110');
+      var list = document.getElementById('homeUpcomingListV1110');
+      if (!card || !list) return;
+      var t = UPCOMING_I18N_V1110[_upcomingLangV1110()];
+      var tEl = document.getElementById('homeUpcomingTitleV1110');
+      var sEl = document.getElementById('homeUpcomingSubV1110');
+      var bEl = document.getElementById('homeUpcomingOpenBtnV1110');
+      if (tEl) tEl.textContent = t.title;
+      if (sEl) sEl.textContent = t.sub;
+      if (bEl) bEl.textContent = t.btn;
+
+      var items = window.getUpcomingEventsNext7DaysV1110();
+      if (!items.length) {
+        list.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-1.5">' + t.empty + '</p>';
+        return;
+      }
+      var _esc = (typeof esc === 'function') ? esc : function(x) { return String(x || '').replace(/[<>&"]/g, ''); };
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      list.innerHTML = items.map(function(ev) {
+        var when = ev.daysLeft === 0 ? t.today : (ev.daysLeft === 1 ? t.tomorrow : t.inDays.replace('{d}', ev.daysLeft));
+        var badgeCls = ev.daysLeft === 0 ? 'bg-rose-600 text-white' : (ev.daysLeft <= 2 ? 'bg-amber-100 text-amber-800' : 'bg-teal-50 text-teal-700');
+        var icon = ev.kind === 'bday' ? '🎂' : '💞';
+        var dLbl = ev.date.getDate() + ' ' + months[ev.date.getMonth()];
+        var meta = (ev.kind === 'bday' ? t.bday : t.anniv) + ' • ' + dLbl + (ev.relation ? ' • ' + _esc(ev.relation) : '') + (ev.years && ev.years > 0 ? ' • ' + t.turns.replace('{n}', ev.years) : '');
+        return '<div class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 border ' + (ev.daysLeft === 0 ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-200') + '">'
+          + '<div class="flex items-center gap-2 min-w-0">'
+          + '<span class="text-base shrink-0">' + icon + '</span>'
+          + '<div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 truncate">' + _esc(ev.title) + '</p>'
+          + '<p class="text-[10px] text-slate-500 truncate">' + meta + '</p></div></div>'
+          + '<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ' + badgeCls + '">' + when + '</span></div>';
+      }).join('');
+    };
+
+    // Global alias so any older/external call hits the real dashboard renderer
+    if (typeof renderMonthlyAggDashV85 === 'function') {
+      window.renderMonthlyAggregateV85 = renderMonthlyAggDashV85;
+    }
+
+    window.syncAllLiveTotalsV1110 = function() {
+      if (typeof renderMonthlyAggDashV85 === 'function') renderMonthlyAggDashV85();
+      if (typeof renderHomeCustomV76 === 'function') renderHomeCustomV76();
+      if (typeof window.renderUpcomingEventsHomeV1110 === 'function') window.renderUpcomingEventsHomeV1110();
+    };
+
+    // Keep Home upcoming widget & live totals refreshed on load and language switch
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(window.syncAllLiveTotalsV1110, 120);
+    });
+    if (typeof window.applyLanguage === 'function') {
+      var _origAppLangV1110 = window.applyLanguage;
+      window.applyLanguage = function() {
+        var r = _origAppLangV1110.apply(this, arguments);
+        try { window.syncAllLiveTotalsV1110(); } catch (e) {}
+        return r;
+      };
+    }
+  </script>
 
 </body>
 </html>
