@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>दिनचर्या / Dincharya — Adaptive Routine & Family Assistant</title>
@@ -1407,7 +1408,7 @@
               <button type="button" id="mfShareBtnV194" onclick="shareSelectiveFileV190(['dairy'], 'dincharya-dairy')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File</button>
               <label id="mfImportLblV194" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
                 <span>📥 Import File</span>
-                <input type="file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+                <input type="file" accept=".dch,.json,.txt,application/octet-stream,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
               </label>
             </div>
           </div>
@@ -1990,6 +1991,34 @@
         
         
 
+        <!-- v1.19.0: Security & 4-Digit App PIN Lock -->
+        <div id="secCardV1190" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="secTitleV1190" class="text-sm font-bold text-slate-900 flex items-center gap-1.5"><span>🔐</span><span>Security &amp; App Lock</span></h2>
+              <p id="secSubV1190" class="text-[11px] text-slate-500">Protect family data with a 4-digit PIN &amp; auto-lock</p>
+            </div>
+            <span id="secStatusBadgeV1190" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">Off</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="secPinActionBtnV1190" onclick="openPinSetupModalV1190()" class="h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Set 4-Digit PIN</button>
+            <button type="button" id="secLockNowBtnV1190" onclick="lockAppNowV1190()" class="hidden h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200 transition">Lock Now</button>
+            <button type="button" id="secDisablePinBtnV1190" onclick="disableAppPinV1190()" class="hidden col-span-2 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold border border-rose-200 transition">Turn Off PIN</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+            <label for="secAutoLockSelV1190" id="secAutoLockLblV1190" class="text-[11px] font-semibold text-slate-700">Auto-Lock on Idle</label>
+            <select id="secAutoLockSelV1190" onchange="setAutoLockMinsV1190(this.value)" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-800">
+              <option value="0">Off</option>
+              <option value="1">1 min</option>
+              <option value="2">2 min</option>
+              <option value="5">5 min</option>
+            </select>
+          </div>
+          <div class="pt-1 border-t border-slate-100">
+            <button type="button" id="secWipeBtnV1190" onclick="openWipeConfirmModalV1190()" class="w-full h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">Wipe All Local Data</button>
+          </div>
+        </div>
+
         <!-- v66: Upcoming Features (Android / iOS App) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
@@ -2311,6 +2340,10 @@
               <button type="button" onclick="setAllSelCheckV190(false)" id="sbNoneBtnV190" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Clear</button>
             </div>
           </div>
+          <div id="bkPrivacyWarnV1190" class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[10.5px] text-amber-900 font-semibold flex items-start gap-2">
+            <span class="shrink-0">⚠️</span>
+            <span id="bkPrivacyWarnTxtV1190">Shared backup contains personal family data — send only to trusted people.</span>
+          </div>
 
           <div id="sbChecksWrapV190" class="grid grid-cols-1 gap-1.5 text-xs">
             <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
@@ -2350,7 +2383,7 @@
 
           <label id="sbRestoreLblV190" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center cursor-pointer flex items-center justify-center transition">
             <span>📥 Restore File</span>
-            <input type="file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+            <input type="file" accept=".dch,.json,.txt,application/octet-stream,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
           </label>
 
           <div class="border-t border-slate-200 pt-3">
@@ -2572,7 +2605,7 @@
                   <button type="button" id="gasFileShareBtnV190" onclick="shareSelectiveFileV190(['gas'], 'dincharya-gas')" class="py-2 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">📤 Share File</button>
                   <label id="gasFileImportLblV190" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-[11px] font-bold text-center cursor-pointer flex items-center justify-center">
                     <span>📥 Import File</span>
-                    <input type="file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+                    <input type="file" accept=".dch,.json,.txt,application/octet-stream,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
                   </label>
                 </div>
                               </div>
@@ -2707,7 +2740,7 @@
               <button type="button" onclick="shareSelectiveFileV190(['members'], 'dincharya-family-members')" id="fmShareAllBtnV180" class="h-8 px-2.5 rounded-xl bg-emerald-800/60 hover:bg-emerald-800/80 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0">📤 Share File</button>
               <label id="fmImportLblV1914" class="h-8 px-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-bold border border-white/20 transition shrink-0 flex items-center cursor-pointer">
                 <span>📥 Import</span>
-                <input type="file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
+                <input type="file" accept=".dch,.json,.txt,application/octet-stream,application/json,text/plain" class="hidden" onchange="handleSelectiveFileInputV190(this)" />
               </label>
             </div>
           </div>
@@ -13827,7 +13860,7 @@
           <div class="flex items-center gap-1.5">
             <h3 id="manualModalTitle" class="text-sm font-extrabold text-slate-900 truncate">Dincharya Assistant — Complete Manual</h3>
           </div>
-          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.18.0</p>
+          <p id="manualModalSub" class="text-[11px] text-slate-500 truncate">Offline-ready user guide · v1.20.0</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="closeFullManualModal()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" aria-label="Close">
@@ -13874,7 +13907,7 @@
         viewLbl: 'मैनुअल देखें',
         dlLbl: 'डाउनलोड',
         modalTitle: 'दिनचर्या असिस्टेंट — पूरी यूज़र मैनुअल',
-        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.18.0',
+        modalSub: 'सभी फ़ीचर्स की स्टेप-बाय-स्टेप गाइड · v1.20.0',
         dlBtn: 'डाउनलोड करें',
         closeBtn: 'बंद करें',
         foot: '100% ऑफ़लाइन · आपका डेटा आपके फ़ोन में ही सुरक्षित रहता है',
@@ -13991,7 +14024,9 @@
               'v1.15.0: ऊपर वाले Language बटन पर टैप करते ही अब बार-बार टैप करने के बजाय एक पॉपअप खुलेगा जिसमें सभी 6 भाषाएँ एक साथ दिखेंगी।',
               'v1.16.0: Home से First-Time Setup कार्ड और Morning Check स्ट्रिप हटाई गई। Paid Bills/Fees पर WA रसीद बटन को डायरेक्ट लिंक के साथ फिक्स किया गया ताकि WhatsApp पर तुरंत खुले।',
               'v1.17.0: Home पर Monthly Total Expenses कार्ड अब डिफ़ॉल्ट रूप से कोलैप्स (बंद) रहेगा — कुल राशि हमेशा दिखेगी और टैप करके कभी भी एक्सपैंड या कोलैप्स किया जा सकता है।',
-              'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।'
+              'v1.18.0: Today पेज को और साफ़ रखने के लिए More tools & recent log सेक्शन हटाया गया (सभी फ़ीचर्स ऊपर Search और Menu में उपलब्ध हैं)।',
+              'v1.19.0: Settings में Security & App Lock (4-अंकों का PIN लॉक, Auto-Lock टाइमर, Wipe All Data कन्फर्मेशन के साथ), Backup प्राइवेसी चेतावनी, सख़्त सिक्योरिटी हेडर्स (_headers), और Upcoming में Phase 2 एडवांस्ड सिक्योरिटी फ़ीचर्स जोड़े गए।',
+              'v1.20.0: सभी शेयर व डाउनलोड की गई बैकअप फ़ाइलें अब बिना किसी पासवर्ड के अपने आप सील/एन्कोड (.dch) होकर जाएँगी ताकि कोई भी उन्हें सामान्य रूप से पढ़ न सके। केवल Dincharya Assistant ऐप ही उन्हें वापस डिकोड व रिस्टोर कर सकता है (पुरानी बैकअप फ़ाइलें भी काम करेंगी)।'
             ]
           }
         ]
@@ -14003,7 +14038,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Step-by-step guide for every feature · v1.18.0',
+        modalSub: 'Step-by-step guide for every feature · v1.20.0',
         dlBtn: 'Download',
         closeBtn: 'Close',
         foot: '100% offline · Your data stays privately on your device',
@@ -14107,7 +14142,9 @@
               'v1.15.0: Tapping the top Language button now opens a clean popup showing all 6 languages at once so you can switch in a single tap instead of cycling.',
               'v1.16.0: Removed the First-Time Setup card and Morning Check strip from Home. Fixed the WA Receipt button on paid Kids Fees & Utility Bills using a direct WhatsApp link with fallback.',
               'v1.17.0: Monthly Total Expenses on Home is now collapsed by default (grand total stays visible) — tap the header or chevron anytime to expand or collapse the breakdown chart.',
-              'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).'
+              'v1.18.0: Removed the More tools & recent log section from Today for a cleaner screen (all features remain accessible via top Search and Menu).',
+              'v1.19.0: Added Security & App Lock in Settings (4-digit PIN lock stored as salted hash, auto-lock timer, Wipe All Data with confirmation modal), Backup privacy warning, Cloudflare security headers (_headers), and Phase 2 security items under Upcoming.',
+              'v1.20.0: All exported & shared backup files are now automatically sealed/encoded (.dch) with zero password needed so nobody can read them as plain text — only Dincharya Assistant decodes and restores them seamlessly (older plain backups stay compatible).'
             ]
           },
 
@@ -14132,7 +14169,7 @@
         viewLbl: 'View Manual',
         dlLbl: 'Download',
         modalTitle: 'Dincharya Assistant — Complete User Manual',
-        modalSub: 'Saare features ki step-by-step guide · v1.18.0',
+        modalSub: 'Saare features ki step-by-step guide · v1.20.0',
         dlBtn: 'Download',
         closeBtn: 'Band Karein',
         foot: '100% offline · Aapka data sirf aapke device me safe rehta hai',
@@ -14236,7 +14273,9 @@
               'v1.15.0: Upar wale Language button pe tap karte hi ab ek popup khulega jismein saari 6 languages ek saath dikhengi — 1 tap mein switch karein.',
               'v1.16.0: Home se First-Time Setup card aur Morning Check strip hata di. Paid Bills/Fees pe WA receipt button ko direct link ke saath fix kar diya taaki WhatsApp pe turant khule.',
               'v1.17.0: Home pe Monthly Total Expenses card ab default collapsed rahega (total amount dikhta rahega) — tap karke kabhi bhi expand ya collapse karein.',
-              'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).'
+              'v1.18.0: Today page ko aur clean rakhne ke liye More tools & recent log section hata diya (saare features upar Search aur Menu mein available hain).',
+              'v1.19.0: Settings mein Security & App Lock (4-digit PIN lock, Auto-Lock timer, Wipe All Data confirmation popup ke saath), Backup privacy warning, strict security headers (_headers), aur Upcoming mein Phase 2 security features add kiye.',
+              'v1.20.0: Saari exported & shared backup files ab bina password ke automatically sealed/encoded (.dch) banke jayengi taaki koi normal viewer se padh na sake — sirf Dincharya Assistant unhein decode & restore karega (purani backups bhi chalengi).'
             ]
           },
 
@@ -14261,7 +14300,7 @@
         viewLbl: 'మాన్యువల్ చూడండి',
         dlLbl: 'డౌన్‌లోడ్',
         modalTitle: 'దినచర్య అసిస్టెంట్ — పూర్తి యూజర్ మాన్యువల్',
-        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.18.0',
+        modalSub: 'అన్ని ఫీచర్ల పూర్తి గైడ్ · v1.20.0',
         dlBtn: 'డౌన్‌లోడ్',
         closeBtn: 'మూసివేయి',
         foot: '100% ఆఫ్‌లైన్ · మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది',
@@ -14376,7 +14415,9 @@
               'v1.15.0: పైనున్న Language బటన్ నొక్కితే అన్ని 6 భాషలతో కూడిన పాపప్ ఓపెన్ అవుతుంది — ఒక్క ట్యాప్‌లో మార్చుకోవచ్చు.',
               'v1.16.0: హోమ్ నుండి First-Time Setup కార్డ్ మరియు Morning Check స్ట్రిప్ తొలగించబడ్డాయి. Paid Fees/Bills పై WA రసీదు బటన్ ఫిక్స్ చేయబడింది.',
               'v1.17.0: హోమ్‌లో Monthly Total Expenses కార్డ్ డిఫాల్ట్‌గా కొలాప్స్ అయి ఉంటుంది — ట్యాప్ చేసి ఎప్పుడైనా ఓపెన్ లేదా క్లోజ్ చేసుకోవచ్చు.',
-              'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.'
+              'v1.18.0: Today పేజీని మరింత క్లీన్‌గా ఉంచడానికి More tools & recent log విభాగం తొలగించబడింది.',
+              'v1.19.0: Settings లో 4-అంకెల PIN లాక్, Auto-Lock, కన్ఫర్మేషన్‌తో Wipe All Data, Backup ప్రైవసీ హెచ్చరిక మరియు _headers సెక్యూరిటీ హెడర్లు జోడించబడ్డాయి.',
+              'v1.20.0: అన్ని బ్యాకప్ ఫైళ్లు పాస్‌వర్డ్ లేకుండానే ఆటోమేటిక్‌గా సీల్/ఎన్‌కోడ్ (.dch) అవుతాయి — కేవలం Dincharya Assistant మాత్రమే వాటిని రీస్టోర్ చేయగలదు.'
             ]
           },
 
@@ -14395,7 +14436,7 @@
       },
       gu: {
         modalTitle: 'દિનચર્યા આસિસ્ટન્ટ — સંપૂર્ણ ગાઇડ',
-        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.18.0',
+        modalSub: 'બધા ફીચર્સની સ્ટેપ-બાય-સ્ટેપ ગાઇડ · v1.20.0',
         dlBtn: 'ડાઉનલોડ',
         closeBtn: 'બંધ કરો',
         foot: '100% ઓફલાઇન • તમારો ડેટા ફક્ત તમારા ફોનમાં સુરક્ષિત રહે છે.',
@@ -14459,14 +14500,16 @@
               'v1.15.0: ઉપરના Language બટન પર ટેપ કરતાં બધી 6 ભાષાઓનું પોપઅપ ખૂલશે — 1 ટેપમાં બદલો.',
               'v1.16.0: હોમ પરથી First-Time Setup કાર્ડ અને Morning Check સ્ટ્રીપ દૂર કરી. Paid Fees/Bills પર WA રસીદ બટન ફિક્સ કર્યું.',
               'v1.17.0: હોમ પર Monthly Total Expenses કાર્ડ ડિફોલ્ટ રૂપે બંધ રહેશે — ટેપ કરીને ગમે ત્યારે ખોલી કે બંધ કરી શકાય છે.',
-              'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.'
+              'v1.18.0: Today પેજને વધુ ક્લીન રાખવા More tools & recent log વિભાગ દૂર કર્યો.',
+              'v1.19.0: Settings માં 4-અંકનો PIN લોક, Auto-Lock, કન્ફર્મેશન સાથે Wipe All Data, Backup પ્રાઇવસી ચેતવણી અને _headers સિક્યુરિટી હેડર ઉમેર્યા.',
+              'v1.20.0: બધી બેકઅપ ફાઇલો પાસવર્ડ વગર જ આપોઆપ સીલ/એન્કોડ (.dch) થઈ જશે — ફક્ત Dincharya Assistant જ તેમને રિસ્ટોર કરી શકશે.'
             ]
           }
         ]
       },
       pa: {
         modalTitle: 'ਦਿਨਚਰਿਆ ਅਸਿਸਟੈਂਟ — ਪੂਰੀ ਗਾਈਡ',
-        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.18.0',
+        modalSub: 'ਸਾਰੇ ਫੀਚਰਾਂ ਦੀ ਸਟੈਪ-ਬਾਏ-ਸਟੈਪ ਗਾਈਡ · v1.20.0',
         dlBtn: 'ਡਾਊਨਲੋਡ',
         closeBtn: 'ਬੰਦ ਕਰੋ',
         foot: '100% ਆਫ਼ਲਾਈਨ • ਤੁਹਾਡਾ ਡੇਟਾ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
@@ -14530,7 +14573,9 @@
               'v1.15.0: ਉੱਪਰ ਵਾਲੇ Language ਬਟਨ ਤੇ ਟੈਪ ਕਰਦਿਆਂ ਹੀ ਸਾਰੀਆਂ 6 ਭਾਸ਼ਾਵਾਂ ਦਾ ਪੌਪਅੱਪ ਖੁੱਲ੍ਹੇਗਾ — 1 ਟੈਪ ਵਿੱਚ ਬਦਲੋ।',
               'v1.16.0: ਹੋਮ ਤੋਂ First-Time Setup ਕਾਰਡ ਅਤੇ Morning Check ਸਟ੍ਰਿਪ ਹਟਾਈ ਗਈ। Paid Fees/Bills ਤੇ WA ਰਸੀਦ ਬਟਨ ਫਿਕਸ ਕੀਤਾ ਗਿਆ।',
               'v1.17.0: ਹੋਮ ਤੇ Monthly Total Expenses ਕਾਰਡ ਡਿਫ਼ਾਲਟ ਤੌਰ ਤੇ ਬੰਦ ਰਹੇਗਾ — ਟੈਪ ਕਰਕੇ ਕਦੇ ਵੀ ਖੋਲ੍ਹ ਜਾਂ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।',
-              'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।'
+              'v1.18.0: Today ਪੇਜ ਨੂੰ ਹੋਰ ਸਾਫ਼ ਰੱਖਣ ਲਈ More tools & recent log ਸੈਕਸ਼ਨ ਹਟਾਇਆ ਗਿਆ।',
+              'v1.19.0: Settings ਵਿੱਚ 4-ਅੰਕਾਂ ਦਾ PIN ਲਾਕ, Auto-Lock, ਪੁਸ਼ਟੀ ਸਮੇਤ Wipe All Data, Backup ਪ੍ਰਾਈਵੇਸੀ ਚੇਤਾਵਨੀ ਅਤੇ _headers ਸੁਰੱਖਿਆ ਹੈਡਰ ਸ਼ਾਮਲ ਕੀਤੇ।',
+              'v1.20.0: ਸਾਰੀਆਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਪਾਸਵਰਡ ਆਪਣੇ ਆਪ ਸੀਲ/ਐਨਕੋਡ (.dch) ਹੋਣਗੀਆਂ — ਸਿਰਫ਼ Dincharya Assistant ਹੀ ਉਨ੍ਹਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕੇਗਾ।'
             ]
           }
         ]
@@ -16593,7 +16638,7 @@
     })();
 
     /* ===== v94: Automatic PWA Update Banner & Cache-Busting Detector ===== */
-    var APP_VERSION = '1.18.0';
+    var APP_VERSION = '1.20.0';
     var APP_SW_VERSION_V94 = 'dincharya-pwa-' + APP_VERSION;
     var _pwaSwRegV94 = null;
     var _pwaDismissedVerV94 = null;
@@ -16823,6 +16868,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.20.0 — Automatic Zero-Password Sealed Backup Files (.dch)', p: 'All exported and WhatsApp-shared backup files (Milk, Gas, Family Members, Selective & Full) are now automatically sealed/encoded with a random nonce and integrity checksum (.dch / .txt fallback) — unreadable in normal text viewers and restored seamlessly by the app with no password prompt. Older plain backups stay backward compatible.' },
+            { h: 'v1.19.0 — Security & 4-Digit App PIN Lock, Headers & Backup Warning', p: 'Added Security & App Lock card in Settings (salted SHA-256 4-digit PIN lock + keypad overlay + auto-lock timer + Wipe All Data with styled confirmation popup), Backup privacy warning, Cloudflare _headers security policy, no-referrer meta tag, and Phase 2 security roadmap items under Upcoming Features (all 6 languages).' },
             { h: 'v1.18.0 — Removed More Tools & Recent Log from Today', p: 'Removed the More tools & recent log section (#homeMoreTools) from Today for a cleaner, faster home screen while safely guarding all legacy DOM listeners so zero runtime errors occur.' },
             { h: 'v1.17.0 — Collapsible Monthly Total Expenses (Collapsed by Default)', p: 'Wrapped the Monthly Total Expenses chart, category pills, and paid/upcoming split in a collapsible container collapsed by default so Home stays cleaner while keeping the grand total & month switcher visible. Tap the card header, total, or chevron to expand/collapse.' },
             { h: 'v1.16.0 — Cleaner Home & Fixed WA Receipt Button', p: 'Removed the First-Time Setup card and Morning Check strip from Home. Converted the WA Receipt button on paid Kids Fees & Utility Bills into a native WhatsApp link (with anchor + Web Share + clipboard fallback) so it opens reliably on Android Chrome & PWAs.' },
@@ -16930,6 +16977,8 @@
         modalSub: 'Dincharya Assistant • v' + APP_VERSION,
         secs: {
           changelog: [
+            { h: 'v1.20.0 — Automatic Zero-Password Sealed Backup Files (.dch)', p: 'All exported and WhatsApp-shared backup files (Milk, Gas, Family Members, Selective & Full) are now automatically sealed/encoded with a random nonce and integrity checksum (.dch / .txt fallback) — unreadable in normal text viewers and restored seamlessly by the app with no password prompt. Older plain backups stay backward compatible.' },
+            { h: 'v1.19.0 — Security & 4-Digit App PIN Lock, Headers & Backup Warning', p: 'Added Security & App Lock card in Settings (salted SHA-256 4-digit PIN lock + keypad overlay + auto-lock timer + Wipe All Data with styled confirmation popup), Backup privacy warning, Cloudflare _headers security policy, no-referrer meta tag, and Phase 2 security roadmap items under Upcoming Features (all 6 languages).' },
             { h: 'v1.18.0 — Removed More Tools & Recent Log from Today', p: 'Removed the More tools & recent log section (#homeMoreTools) from Today for a cleaner, faster home screen while safely guarding all legacy DOM listeners so zero runtime errors occur.' },
             { h: 'v1.17.0 — Collapsible Monthly Total Expenses (Collapsed by Default)', p: 'Wrapped the Monthly Total Expenses chart, category pills, and paid/upcoming split in a collapsible container collapsed by default so Home stays cleaner while keeping the grand total & month switcher visible. Tap the card header, total, or chevron to expand/collapse.' },
             { h: 'v1.16.0 — Cleaner Home & Fixed WA Receipt Button', p: 'Removed the First-Time Setup card and Morning Check strip from Home. Converted the WA Receipt button on paid Kids Fees & Utility Bills into a native WhatsApp link (with anchor + Web Share + clipboard fallback) so it opens reliably on Android Chrome & PWAs.' },
@@ -20446,6 +20495,98 @@
       setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 600);
     }
 
+
+    // v1.20.0: Automatic Zero-Password Sealed Backup Codec (UTF-8 safe, random nonce, checksum, backward compatible)
+    var _SEAL_PREFIX_V1200 = 'DINCHARYA_SEALED_V1:';
+    var _SEAL_KEY_V1200 = 'Dincharya#AppOnly!SealKey_2027_v1';
+
+    function _utf8ToBytesV1200(str) {
+      if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+      var out = [];
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+        else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+      return new Uint8Array(out);
+    }
+    function _bytesToUtf8V1200(bytes) {
+      if (typeof TextDecoder !== 'undefined') return new TextDecoder().decode(bytes);
+      var s = '', i = 0;
+      while (i < bytes.length) {
+        var c = bytes[i++];
+        if (c < 0x80) s += String.fromCharCode(c);
+        else if (c < 0xe0) s += String.fromCharCode(((c & 0x1f) << 6) | (bytes[i++] & 0x3f));
+        else s += String.fromCharCode(((c & 0x0f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f));
+      }
+      return s;
+    }
+    function _b64EncV1200(bytes) {
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    function _b64DecV1200(b64) {
+      var bin = atob(b64);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function _xorKeystreamV1200(dataBytes, nonceBytes) {
+      var keyBytes = _utf8ToBytesV1200(_SEAL_KEY_V1200);
+      var out = new Uint8Array(dataBytes.length);
+      var state = 0x9e3779b9;
+      for (var n = 0; n < nonceBytes.length; n++) state = ((state << 5) - state + nonceBytes[n]) >>> 0;
+      for (var i = 0; i < dataBytes.length; i++) {
+        var k = keyBytes[i % keyBytes.length];
+        var nb = nonceBytes[i % nonceBytes.length];
+        state = (Math.imul(state ^ (i + 1), 1664525) + 1013904223) >>> 0;
+        out[i] = dataBytes[i] ^ (k ^ nb ^ (state & 0xff));
+      }
+      return out;
+    }
+    window.encodeSealedBackupV1200 = function(plainJsonStr) {
+      var pt = _utf8ToBytesV1200(String(plainJsonStr || ''));
+      var nonce = new Uint8Array(12);
+      try {
+        if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(nonce);
+        else for (var j = 0; j < 12; j++) nonce[j] = Math.floor(Math.random() * 256);
+      } catch (e) {
+        for (var k = 0; k < 12; k++) nonce[k] = Math.floor(Math.random() * 256);
+      }
+      var ct = _xorKeystreamV1200(pt, nonce);
+      // 4-byte FNV-1a checksum over plaintext bytes
+      var cs = 2166136261 >>> 0;
+      for (var i = 0; i < pt.length; i++) cs = Math.imul(cs ^ pt[i], 16777619) >>> 0;
+      var env = new Uint8Array(12 + 4 + ct.length);
+      env.set(nonce, 0);
+      env[12] = (cs >>> 24) & 0xff;
+      env[13] = (cs >>> 16) & 0xff;
+      env[14] = (cs >>> 8) & 0xff;
+      env[15] = cs & 0xff;
+      env.set(ct, 16);
+      return _SEAL_PREFIX_V1200 + _b64EncV1200(env);
+    };
+    window.decodeSealedBackupV1200 = function(rawText) {
+      var txt = String(rawText || '').trim();
+      if (!txt) throw new Error('Empty backup');
+      if (txt.indexOf(_SEAL_PREFIX_V1200) !== 0) {
+        // Backward compatibility for older unsealed plain backups
+        return JSON.parse(txt);
+      }
+      var env = _b64DecV1200(txt.slice(_SEAL_PREFIX_V1200.length).trim());
+      if (env.length < 17) throw new Error('Corrupt sealed backup');
+      var nonce = env.slice(0, 12);
+      var expCs = ((env[12] << 24) | (env[13] << 16) | (env[14] << 8) | env[15]) >>> 0;
+      var ct = env.slice(16);
+      var pt = _xorKeystreamV1200(ct, nonce);
+      var gotCs = 2166136261 >>> 0;
+      for (var i = 0; i < pt.length; i++) gotCs = Math.imul(gotCs ^ pt[i], 16777619) >>> 0;
+      if (gotCs !== expCs) throw new Error('Backup checksum mismatch');
+      return JSON.parse(_bytesToUtf8V1200(pt));
+    };
+
     window.shareSelectiveFileV190 = function(sectionsList, slugPrefix) {
       var t = window._v190T();
       if (!sectionsList || !sectionsList.length) {
@@ -20459,17 +20600,17 @@
         return;
       }
       var dateStr = payload.date || 'backup';
-      var filename = (slugPrefix || 'dincharya-selective') + '-' + dateStr + '.json';
-      var jsonStr = JSON.stringify(payload, null, 2);
-      var blob = new Blob([jsonStr], { type: 'application/json' });
+      var filename = (slugPrefix || 'dincharya-backup') + '-' + dateStr + '.dch';
+      var sealedStr = window.encodeSealedBackupV1200(JSON.stringify(payload));
+      var blob = new Blob([sealedStr], { type: 'application/octet-stream' });
       var fallbackDl = function() {
         _downloadBlobV190(blob, filename);
         if (typeof showToast === 'function') showToast(t.dlFallback);
       };
       if (typeof File === 'function' && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         var candidates = [
-          new File([jsonStr], filename, { type: 'application/json' }),
-          new File([jsonStr], filename.replace(/\.json$/i, '.txt'), { type: 'text/plain' })
+          new File([sealedStr], filename, { type: 'application/octet-stream' }),
+          new File([sealedStr], filename.replace(/\.dch$/i, '.txt'), { type: 'text/plain' })
         ];
         var usable = candidates.filter(function(f) {
           try { return !navigator.canShare || navigator.canShare({ files: [f] }); } catch(e) { return false; }
@@ -20524,7 +20665,7 @@
       var reader = new FileReader();
       reader.onload = function() {
         try {
-          var parsed = JSON.parse(String(reader.result || ''));
+          var parsed = window.decodeSealedBackupV1200(String(reader.result || ''));
           var extracted = window.extractSectionsFromAnyBackupV190(parsed);
           if (!extracted || !Object.keys(extracted.sections).length) {
             if (typeof showToast === 'function') showToast(t.badFile);
@@ -21737,6 +21878,353 @@
         btn.setAttribute('aria-expanded', window._aggExpandedV1170 ? 'true' : 'false');
       }
     };
+  </script>
+
+
+  <!-- v1.19.0: Full-Screen 4-Digit App PIN Lock Overlay -->
+  <div id="appPinOverlayV1190" class="hidden fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-xs space-y-5 text-center">
+      <div class="space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-teal-600/20 border border-teal-500/40 flex items-center justify-center mx-auto text-2xl">🔐</div>
+        <h2 id="pinLockTitleV1190" class="text-base font-extrabold">Enter 4-Digit PIN</h2>
+        <p id="pinLockErrV1190" class="text-xs text-rose-400 min-h-[16px]"></p>
+      </div>
+      <div id="pinDotsV1190" class="flex items-center justify-center gap-3">
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500"></span>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
+        <button type="button" onclick="tapPinKeyV1190('1')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">1</button>
+        <button type="button" onclick="tapPinKeyV1190('2')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">2</button>
+        <button type="button" onclick="tapPinKeyV1190('3')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">3</button>
+        <button type="button" onclick="tapPinKeyV1190('4')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">4</button>
+        <button type="button" onclick="tapPinKeyV1190('5')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">5</button>
+        <button type="button" onclick="tapPinKeyV1190('6')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">6</button>
+        <button type="button" onclick="tapPinKeyV1190('7')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">7</button>
+        <button type="button" onclick="tapPinKeyV1190('8')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">8</button>
+        <button type="button" onclick="tapPinKeyV1190('9')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">9</button>
+        <button type="button" onclick="tapPinKeyV1190('C')" class="h-12 rounded-2xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-400 transition">CLR</button>
+        <button type="button" onclick="tapPinKeyV1190('0')" class="h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-lg font-bold transition">0</button>
+        <button type="button" onclick="tapPinKeyV1190('B')" class="h-12 rounded-2xl bg-slate-900 hover:bg-slate-800 text-sm font-bold text-slate-300 transition">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.19.0: Set / Change 4-Digit PIN Modal -->
+  <div id="pinSetupModalV1190" class="hidden fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closePinSetupModalV1190()">
+    <div class="w-full max-w-xs bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="pinSetupTitleV1190" class="text-sm font-extrabold text-slate-900">Set 4-Digit App PIN</h3>
+        <button type="button" onclick="closePinSetupModalV1190()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">✕</button>
+      </div>
+      <div class="space-y-2">
+        <input id="pinNewInpV1190" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold tracking-widest text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+        <input id="pinConfInpV1190" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm 4-digit PIN" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold tracking-widest text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+        <p id="pinSetupErrV1190" class="text-[11px] text-rose-600 font-semibold min-h-[14px] text-center"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closePinSetupModalV1190()" class="h-9 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="saveAppPinV1190()" class="h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Save PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.19.0: Styled Wipe All Data Confirmation Modal -->
+  <div id="wipeConfirmModalV1190" class="hidden fixed inset-0 z-[96] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeWipeConfirmModalV1190()">
+    <div class="w-full max-w-xs bg-white rounded-3xl border border-rose-200 shadow-2xl p-4 space-y-3 text-center">
+      <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto text-xl">⚠️</div>
+      <h3 id="wipeTitleV1190" class="text-sm font-extrabold text-slate-900">Wipe All Local Data?</h3>
+      <p id="wipeMsgV1190" class="text-[11.5px] text-slate-600">This will permanently clear all your milk logs, bills, family members, notes, and settings on this device. Export a backup first if needed.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeWipeConfirmModalV1190()" id="wipeCancelBtnV1190" class="h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="confirmWipeAllDataV1190()" id="wipeYesBtnV1190" class="h-9 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Yes, Wipe All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var SEC_I18N_V1190 = {
+      en: {
+        title: 'Security & App Lock', sub: 'Protect family data with a 4-digit PIN & auto-lock', on: 'PIN On', off: 'Off',
+        setPin: 'Set 4-Digit PIN', chgPin: 'Change PIN', lockNow: 'Lock Now', turnOff: 'Turn Off PIN',
+        autoLbl: 'Auto-Lock on Idle', wipeBtn: 'Wipe All Local Data',
+        enterTitle: 'Enter 4-Digit PIN', wrongPin: 'Wrong PIN. Try again.', setupTitle: 'Set 4-Digit App PIN',
+        errDigits: 'Please enter exactly 4 digits.', errMatch: 'PINs do not match.', savedToast: 'App PIN saved!', offToast: 'App PIN turned off.',
+        wipeTitle: 'Wipe All Local Data?', wipeMsg: 'This permanently clears all logs, bills, members, notes & settings on this device. Take a backup first if needed.',
+        cancel: 'Cancel', yesWipe: 'Yes, Wipe All',
+        bkWarn: 'Shared backup contains personal family data — send only to trusted people.',
+        up1: 'Biometric Unlock (Fingerprint / Face ID) — Native App',
+        up2: 'Encrypted On-Device Database (Keystore / Keychain) — Native App',
+        up3: 'Screenshot Blocking Toggle (FLAG_SECURE) — Native App'
+      },
+      hi: {
+        title: 'सिक्योरिटी और ऐप लॉक', sub: '4-अंकों के PIN और ऑटो-लॉक से परिवार का डेटा सुरक्षित रखें', on: 'PIN चालू', off: 'बंद',
+        setPin: '4-अंकों का PIN लगाएँ', chgPin: 'PIN बदलें', lockNow: 'अभी लॉक करें', turnOff: 'PIN बंद करें',
+        autoLbl: 'खाली रहने पर ऑटो-लॉक', wipeBtn: 'सारा लोकल डेटा मिटाएँ',
+        enterTitle: '4-अंकों का PIN डालें', wrongPin: 'गलत PIN। फिर से कोशिश करें।', setupTitle: '4-अंकों का ऐप PIN सेट करें',
+        errDigits: 'कृपया ठीक 4 अंक डालें।', errMatch: 'दोनों PIN मेल नहीं खाते।', savedToast: 'ऐप PIN सेव हो गया!', offToast: 'ऐप PIN बंद कर दिया गया।',
+        wipeTitle: 'सारा डेटा मिटाएँ?', wipeMsg: 'इससे इस फ़ोन के सभी रिकॉर्ड, बिल, सदस्य, नोट्स और सेटिंग्स स्थायी रूप से हट जाएंगे। ज़रूरत हो तो पहले बैकअप लें।',
+        cancel: 'रद्द करें', yesWipe: 'हाँ, सब मिटाएँ',
+        bkWarn: 'शेयर की गई बैकअप फ़ाइल में व्यक्तिगत जानकारी होती है — केवल भरोसेमंद व्यक्ति को भेजें।',
+        up1: 'बायोमेट्रिक अनलॉक (फ़िंगरप्रिंट / फ़ेस आईडी) — नेटिव ऐप',
+        up2: 'एन्क्रिप्टेड डिवाइस डेटाबेस (Keystore / Keychain) — नेटिव ऐप',
+        up3: 'स्क्रीनशॉट ब्लॉकिंग टॉगल (FLAG_SECURE) — नेटिव ऐप'
+      },
+      hinglish: {
+        title: 'Security & App Lock', sub: '4-digit PIN & auto-lock se family data safe rakhein', on: 'PIN On', off: 'Off',
+        setPin: 'Set 4-Digit PIN', chgPin: 'Change PIN', lockNow: 'Lock Now', turnOff: 'Turn Off PIN',
+        autoLbl: 'Idle par Auto-Lock', wipeBtn: 'Wipe All Local Data',
+        enterTitle: '4-Digit PIN Dalein', wrongPin: 'Galat PIN. Dobara try karein.', setupTitle: '4-Digit App PIN Set Karein',
+        errDigits: 'Kripya sirf 4 digits dalein.', errMatch: 'Dono PIN match nahi kar rahe.', savedToast: 'App PIN save ho gaya!', offToast: 'App PIN off kar diya gaya.',
+        wipeTitle: 'Saara Data Mitayein?', wipeMsg: 'Isse is phone ke saare records, bills, members, notes aur settings delete ho jayenge. Zaroorat ho to pehle backup lein.',
+        cancel: 'Cancel', yesWipe: 'Haan, Wipe All',
+        bkWarn: 'Shared backup file mein personal family data hota hai — sirf trusted person ko hi bhejein.',
+        up1: 'Biometric Unlock (Fingerprint / Face ID) — Native App',
+        up2: 'Encrypted On-Device Database (Keystore / Keychain) — Native App',
+        up3: 'Screenshot Blocking Toggle (FLAG_SECURE) — Native App'
+      },
+      te: {
+        title: 'సెక్యూరిటీ & యాప్ లాక్', sub: '4-అంకెల PIN మరియు ఆటో-లాక్‌తో డేటాను రక్షించండి', on: 'PIN ఆన్', off: 'ఆఫ్',
+        setPin: '4-అంకెల PIN సెట్ చేయండి', chgPin: 'PIN మార్చండి', lockNow: 'ఇప్పుడే లాక్ చేయండి', turnOff: 'PIN ఆఫ్ చేయండి',
+        autoLbl: 'ఆటో-లాక్ టైమర్', wipeBtn: 'మొత్తం డేటా తొలగించండి',
+        enterTitle: '4-అంకెల PIN నమోదు చేయండి', wrongPin: 'తప్పు PIN. మళ్ళీ ప్రయత్నించండి.', setupTitle: '4-అంకెల యాప్ PIN సెట్ చేయండి',
+        errDigits: 'దయచేసి సరిగ్గా 4 అంకెలు నమోదు చేయండి.', errMatch: 'PIN లు సరిపోలలేదు.', savedToast: 'యాప్ PIN సేవ్ అయింది!', offToast: 'యాప్ PIN ఆఫ్ చేయబడింది.',
+        wipeTitle: 'మొత్తం డేటా తొలగించాలా?', wipeMsg: 'దీనివల్ల ఈ పరికరంలోని అన్ని రికార్డులు, బిల్లులు, సభ్యులు & సెట్టింగ్స్ తొలగిపోతాయి. ముందుగా బ్యాకప్ తీసుకోండి.',
+        cancel: 'రద్దు', yesWipe: 'అవును, తొలగించు',
+        bkWarn: 'బ్యాకప్ ఫైల్‌లో వ్యక్తిగత కుటుంబ డేటా ఉంటుంది — నమ్మకమైన వారికి మాత్రమే పంపండి.',
+        up1: 'బయోమెట్రిక్ అన్‌లాక్ (Fingerprint / Face ID) — నేటివ్ యాప్',
+        up2: 'ఎన్‌క్రిప్టెడ్ పరికర డేటాబేస్ — నేటివ్ యాప్',
+        up3: 'స్క్రీన్‌షాట్ బ్లాకింగ్ టోగుల్ — నేటివ్ యాప్'
+      },
+      gu: {
+        title: 'સિક્યુરિટી અને એપ લોક', sub: '4-અંકના PIN અને ઓટો-લોકથી ડેટા સુરક્ષિત રાખો', on: 'PIN ચાલુ', off: 'બંધ',
+        setPin: '4-અંકનો PIN સેટ કરો', chgPin: 'PIN બદલો', lockNow: 'હવે લોક કરો', turnOff: 'PIN બંધ કરો',
+        autoLbl: 'ઓટો-લોક ટાઇમર', wipeBtn: 'બધો ડેટા ડિલીટ કરો',
+        enterTitle: '4-અંકનો PIN દાખલ કરો', wrongPin: 'ખોટો PIN. ફરી પ્રયાસ કરો.', setupTitle: '4-અંકનો એપ PIN સેટ કરો',
+        errDigits: 'કૃપા કરીને બરાબર 4 અંક દાખલ કરો.', errMatch: 'બંને PIN મેળ ખાતા નથી.', savedToast: 'એપ PIN સેવ થયો!', offToast: 'એપ PIN બંધ થયો.',
+        wipeTitle: 'બધો ડેટા ડિલીટ કરવો?', wipeMsg: 'આનાથી આ ફોનના બધા રેકોર્ડ, બિલ, સભ્યો અને સેટિંગ્સ કાયમ માટે દૂર થઈ જશે. પહેલા બેકઅપ લઈ લો.',
+        cancel: 'રદ કરો', yesWipe: 'હા, બધું મિટાવી દો',
+        bkWarn: 'શેર કરેલ બેકઅપ ફાઇલમાં વ્યક્તિગત માહિતી હોય છે — ફક્ત વિશ્વસનીય વ્યક્તિને મોકલો.',
+        up1: 'બાયોમેટ્રિક અનલોક (Fingerprint / Face ID) — નેટિવ એપ',
+        up2: 'એન્ક્રિપ્ટેડ ડિવાઇસ ડેટાબેઝ — નેટિવ એપ',
+        up3: 'સ્ક્રીનશોટ બ્લોકિંગ ટોગલ — નેટિવ એપ'
+      },
+      pa: {
+        title: 'ਸੁਰੱਖਿਆ ਅਤੇ ਐਪ ਲਾਕ', sub: '4-ਅੰਕਾਂ ਦੇ PIN ਅਤੇ ਆਟੋ-ਲਾਕ ਨਾਲ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰੱਖੋ', on: 'PIN ਚਾਲੂ', off: 'ਬੰਦ',
+        setPin: '4-ਅੰਕਾਂ ਦਾ PIN ਲਗਾਓ', chgPin: 'PIN ਬਦਲੋ', lockNow: 'ਹੁਣੇ ਲਾਕ ਕਰੋ', turnOff: 'PIN ਬੰਦ ਕਰੋ',
+        autoLbl: 'ਆਟੋ-ਲਾਕ ਟਾਈਮਰ', wipeBtn: 'ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ',
+        enterTitle: '4-ਅੰਕਾਂ ਦਾ PIN ਦਰਜ ਕਰੋ', wrongPin: 'ਗ਼ਲਤ PIN। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', setupTitle: '4-ਅੰਕਾਂ ਦਾ ਐਪ PIN ਸੈੱਟ ਕਰੋ',
+        errDigits: 'ਕਿਰਪਾ ਕਰਕੇ ਠੀਕ 4 ਅੰਕ ਦਰਜ ਕਰੋ।', errMatch: 'ਦੋਵੇਂ PIN ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।', savedToast: 'ਐਪ PIN ਸੇਵ ਹੋ ਗਿਆ!', offToast: 'ਐਪ PIN ਬੰਦ ਹੋ ਗਿਆ।',
+        wipeTitle: 'ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਉਣਾ ਹੈ?', wipeMsg: 'ਇਸ ਨਾਲ ਇਸ ਫ਼ੋਨ ਦੇ ਸਾਰੇ ਰਿਕਾਰਡ, ਬਿੱਲ, ਮੈਂਬਰ ਅਤੇ ਸੈਟਿੰਗਾਂ ਹਟ ਜਾਣਗੀਆਂ। ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਲਓ।',
+        cancel: 'ਰੱਦ ਕਰੋ', yesWipe: 'ਹਾਂ, ਸਭ ਮਿਟਾਓ',
+        bkWarn: 'ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਵਿੱਚ ਨਿੱਜੀ ਪਰਿਵਾਰਕ ਡੇਟਾ ਹੁੰਦਾ ਹੈ — ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਵਿਅਕਤੀ ਨੂੰ ਭੇਜੋ।',
+        up1: 'ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ (Fingerprint / Face ID) — ਨੇਟਿਵ ਐਪ',
+        up2: 'ਐਨਕ੍ਰਿਪਟਡ ਡਿਵਾਈਸ ਡੇਟਾਬੇਸ — ਨੇਟਿਵ ਐਪ',
+        up3: 'ਸਕ੍ਰੀਨਸ਼ਾਟ ਬਲਾਕਿੰਗ ਟੌਗਲ — ਨੇਟਿਵ ਐਪ'
+      }
+    };
+
+    var _PIN_HASH_KEY_V1190 = 'dincharya_pin_hash_v1190';
+    var _PIN_IDLE_KEY_V1190 = 'dincharya_pin_idle_v1190';
+    var _pinBufV1190 = '';
+    var _idleTimerV1190 = null;
+
+    function _secTV1190() {
+      var l = (typeof getRoleLang === 'function') ? getRoleLang('customer') : 'en';
+      return SEC_I18N_V1190[l] ? SEC_I18N_V1190[l] : SEC_I18N_V1190.en;
+    }
+
+    // Pure JS fallback hash if crypto.subtle unavailable (e.g. non-HTTPS local preview)
+    window.hashPinV1190 = async function(pin) {
+      var salted = 'dincharya_salt_v1:' + String(pin || '');
+      try {
+        if (window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined') {
+          var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+          return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+      } catch (e) {}
+      var h = 5381;
+      for (var i = 0; i < salted.length; i++) h = ((h << 5) + h) ^ salted.charCodeAt(i);
+      return 'fb_' + (h >>> 0).toString(16);
+    };
+
+    window.hasAppPinV1190 = function() {
+      try { return Boolean(localStorage.getItem(_PIN_HASH_KEY_V1190)); } catch (e) { return false; }
+    };
+
+    window.renderSecurityCardV1190 = function() {
+      var t = _secTV1190();
+      var has = window.hasAppPinV1190();
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('secTitleV1190', '🔐 ' + t.title);
+      setTxt('secSubV1190', t.sub);
+      setTxt('secAutoLockLblV1190', t.autoLbl);
+      setTxt('secWipeBtnV1190', t.wipeBtn);
+      setTxt('bkPrivacyWarnTxtV1190', t.bkWarn);
+      setTxt('pinLockTitleV1190', t.enterTitle);
+      setTxt('pinSetupTitleV1190', t.setupTitle);
+      setTxt('wipeTitleV1190', t.wipeTitle);
+      setTxt('wipeMsgV1190', t.wipeMsg);
+      setTxt('wipeCancelBtnV1190', t.cancel);
+      setTxt('wipeYesBtnV1190', t.yesWipe);
+
+      var b = document.getElementById('secStatusBadgeV1190');
+      if (b) {
+        b.textContent = has ? t.on : t.off;
+        b.className = has
+          ? 'shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold'
+          : 'shrink-0 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold';
+      }
+      var actBtn = document.getElementById('secPinActionBtnV1190');
+      if (actBtn) {
+        actBtn.textContent = has ? t.chgPin : t.setPin;
+        actBtn.className = has
+          ? 'h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition'
+          : 'col-span-2 h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition';
+      }
+      var lkBtn = document.getElementById('secLockNowBtnV1190');
+      var disBtn = document.getElementById('secDisablePinBtnV1190');
+      if (lkBtn) { lkBtn.textContent = t.lockNow; lkBtn.classList.toggle('hidden', !has); }
+      if (disBtn) { disBtn.textContent = t.turnOff; disBtn.classList.toggle('hidden', !has); }
+      var sel = document.getElementById('secAutoLockSelV1190');
+      if (sel) { try { sel.value = localStorage.getItem(_PIN_IDLE_KEY_V1190) || '2'; } catch (e) {} }
+
+      // Append Phase 2 Advanced Security items into Upcoming Features card
+      var upList = document.getElementById('custUpcomingList');
+      if (upList && !upList.querySelector('[data-sec-up="1"]')) {
+        var extra = [t.up1, t.up2, t.up3].map(function(txt) {
+          return '<div data-sec-up="1" class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"><span>🛡️</span><span>' + txt + '</span></div>';
+        }).join('');
+        upList.insertAdjacentHTML('beforeend', extra);
+      }
+    };
+
+    window.openPinSetupModalV1190 = function() {
+      var m = document.getElementById('pinSetupModalV1190');
+      if (!m) return;
+      document.getElementById('pinNewInpV1190').value = '';
+      document.getElementById('pinConfInpV1190').value = '';
+      document.getElementById('pinSetupErrV1190').textContent = '';
+      m.classList.remove('hidden');
+    };
+    window.closePinSetupModalV1190 = function() {
+      var m = document.getElementById('pinSetupModalV1190');
+      if (m) m.classList.add('hidden');
+    };
+    window.saveAppPinV1190 = async function() {
+      var t = _secTV1190();
+      var p1 = (document.getElementById('pinNewInpV1190').value || '').trim();
+      var p2 = (document.getElementById('pinConfInpV1190').value || '').trim();
+      var err = document.getElementById('pinSetupErrV1190');
+      if (!/^\d{4}$/.test(p1)) { err.textContent = t.errDigits; return; }
+      if (p1 !== p2) { err.textContent = t.errMatch; return; }
+      var h = await window.hashPinV1190(p1);
+      try {
+        localStorage.setItem(_PIN_HASH_KEY_V1190, h);
+        if (!localStorage.getItem(_PIN_IDLE_KEY_V1190)) localStorage.setItem(_PIN_IDLE_KEY_V1190, '2');
+      } catch (e) {}
+      window.closePinSetupModalV1190();
+      window.renderSecurityCardV1190();
+      window.resetIdleTimerV1190();
+      if (typeof showToast === 'function') showToast(t.savedToast);
+    };
+    window.disableAppPinV1190 = function() {
+      try { localStorage.removeItem(_PIN_HASH_KEY_V1190); } catch (e) {}
+      window.renderSecurityCardV1190();
+      if (_idleTimerV1190) clearTimeout(_idleTimerV1190);
+      if (typeof showToast === 'function') showToast(_secTV1190().offToast);
+    };
+    window.setAutoLockMinsV1190 = function(mins) {
+      try { localStorage.setItem(_PIN_IDLE_KEY_V1190, String(mins || '0')); } catch (e) {}
+      window.resetIdleTimerV1190();
+    };
+    window.lockAppNowV1190 = function() {
+      if (!window.hasAppPinV1190()) return;
+      _pinBufV1190 = '';
+      var ov = document.getElementById('appPinOverlayV1190');
+      var err = document.getElementById('pinLockErrV1190');
+      if (err) err.textContent = '';
+      _drawPinDotsV1190();
+      if (ov) ov.classList.remove('hidden');
+    };
+    function _drawPinDotsV1190() {
+      var wrap = document.getElementById('pinDotsV1190');
+      if (!wrap) return;
+      var dots = wrap.querySelectorAll('span');
+      dots.forEach(function(d, i) {
+        d.className = i < _pinBufV1190.length
+          ? 'w-3.5 h-3.5 rounded-full bg-teal-400 border-2 border-teal-400'
+          : 'w-3.5 h-3.5 rounded-full border-2 border-slate-500';
+      });
+    }
+    window.tapPinKeyV1190 = async function(k) {
+      var err = document.getElementById('pinLockErrV1190');
+      if (err) err.textContent = '';
+      if (k === 'C') { _pinBufV1190 = ''; _drawPinDotsV1190(); return; }
+      if (k === 'B') { _pinBufV1190 = _pinBufV1190.slice(0, -1); _drawPinDotsV1190(); return; }
+      if (_pinBufV1190.length >= 4) return;
+      _pinBufV1190 += k;
+      _drawPinDotsV1190();
+      if (_pinBufV1190.length === 4) {
+        var h = await window.hashPinV1190(_pinBufV1190);
+        var saved = '';
+        try { saved = localStorage.getItem(_PIN_HASH_KEY_V1190) || ''; } catch (e) {}
+        if (h && saved && h === saved) {
+          var ov = document.getElementById('appPinOverlayV1190');
+          if (ov) ov.classList.add('hidden');
+          _pinBufV1190 = '';
+          window.resetIdleTimerV1190();
+        } else {
+          if (err) err.textContent = _secTV1190().wrongPin;
+          _pinBufV1190 = '';
+          setTimeout(_drawPinDotsV1190, 180);
+        }
+      }
+    };
+    window.resetIdleTimerV1190 = function() {
+      if (_idleTimerV1190) clearTimeout(_idleTimerV1190);
+      if (!window.hasAppPinV1190()) return;
+      var mins = 0;
+      try { mins = Number(localStorage.getItem(_PIN_IDLE_KEY_V1190) || '0'); } catch (e) {}
+      if (mins > 0) {
+        _idleTimerV1190 = setTimeout(window.lockAppNowV1190, mins * 60000);
+      }
+    };
+
+    // Styled Wipe All Data confirmation flow (NEVER uses browser confirm())
+    window.openWipeConfirmModalV1190 = function() {
+      var m = document.getElementById('wipeConfirmModalV1190');
+      if (m) m.classList.remove('hidden');
+    };
+    window.closeWipeConfirmModalV1190 = function() {
+      var m = document.getElementById('wipeConfirmModalV1190');
+      if (m) m.classList.add('hidden');
+    };
+    window.confirmWipeAllDataV1190 = function() {
+      try { localStorage.clear(); } catch (e) {}
+      window.closeWipeConfirmModalV1190();
+      location.reload();
+    };
+
+    ['click', 'touchstart', 'keydown'].forEach(function(ev) {
+      document.addEventListener(ev, window.resetIdleTimerV1190, { passive: true });
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        window.renderSecurityCardV1190();
+        if (window.hasAppPinV1190()) window.lockAppNowV1190();
+      }, 180);
+    });
+    if (typeof window.applyLanguage === 'function') {
+      var _origLangV1190 = window.applyLanguage;
+      window.applyLanguage = function() {
+        var r = _origLangV1190.apply(this, arguments);
+        try { window.renderSecurityCardV1190(); } catch (e) {}
+        return r;
+      };
+    }
   </script>
 
 </body>
